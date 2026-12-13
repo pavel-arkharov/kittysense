@@ -20,8 +20,8 @@
 #include "secrets.h"
 #include "sensor.h"
 
-#ifndef MQTT_PORT
-#define MQTT_PORT 1883
+#ifndef KS_MQTT_PORT
+#define KS_MQTT_PORT 1883
 #endif
 #ifndef MQTT_CLIENT_ID
 #define MQTT_CLIENT_ID "kittysense-bed1"
@@ -147,7 +147,7 @@ bool start_mqtt_connect() {
     } else {
         mqtt_disconnect(g_client);  // ensure clean state
     }
-    err_t err = g_client ? mqtt_client_connect(g_client, &g_broker_ip, MQTT_PORT, on_connection, nullptr, &ci)
+    err_t err = g_client ? mqtt_client_connect(g_client, &g_broker_ip, KS_MQTT_PORT, on_connection, nullptr, &ci)
                          : ERR_MEM;
     cyw43_arch_lwip_end();
     g_mqtt_connecting = (err == ERR_OK);
@@ -227,11 +227,11 @@ int main() {
         }
         if (g_config_pending) {
             char buf[sizeof g_config_buf];
-            uint32_t irq = save_and_disable_interrupts();
+            cyw43_arch_lwip_begin();  // callbacks run under the lwIP lock
             size_t n = g_config_len;
             std::memcpy(buf, g_config_buf, n);
             g_config_pending = false;
-            restore_interrupts(irq);
+            cyw43_arch_lwip_end();
             int old_n = cfg.avg_n, old_i = cfg.interval_s;
             if (ks::parse_config(buf, n, cfg)) {
                 if (cfg.avg_n != old_n) avg.setWindow(static_cast<size_t>(cfg.avg_n));

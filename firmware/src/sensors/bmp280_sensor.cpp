@@ -19,7 +19,8 @@ public:
         gpio_set_function(kScl, GPIO_FUNC_I2C);
         gpio_pull_up(kSda);
         gpio_pull_up(kScl);
-        for (uint8_t a : {uint8_t(0x76), uint8_t(0x77)}) {
+        const uint8_t addrs[] = {0x76, 0x77};
+        for (uint8_t a : addrs) {
             uint8_t id = 0;
             addr_ = a;
             if (readRegs(kRegId, &id, 1) && id == kChipId) { found_ = true; break; }
