@@ -1,0 +1,720 @@
+{
+  "uid": "kittysense-bed",
+  "title": "kittysense — cat bed",
+  "tags": [
+    "kittysense"
+  ],
+  "timezone": "Europe/Helsinki",
+  "schemaVersion": 39,
+  "version": 1,
+  "editable": true,
+  "refresh": "1m",
+  "time": {
+    "from": "now-7d",
+    "to": "now"
+  },
+  "templating": {
+    "list": []
+  },
+  "annotations": {
+    "list": []
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Bed temperature now",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "kittysense-influxql"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 6,
+        "h": 5
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "kittysense-influxql"
+          },
+          "refId": "A",
+          "rawQuery": true,
+          "resultFormat": "time_series",
+          "query": "SELECT last(\"value\") FROM \"°C\" WHERE \"entity_id\" = 'kittysense_bed_temperature' AND $timeFilter"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "celsius",
+          "decimals": 2,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "blue",
+                "value": null
+              },
+              {
+                "color": "yellow",
+                "value": 25.5
+              },
+              {
+                "color": "orange",
+                "value": 27
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "area",
+        "textMode": "value"
+      }
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Occupancy now",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "kittysense-influxql"
+      },
+      "gridPos": {
+        "x": 6,
+        "y": 0,
+        "w": 6,
+        "h": 5
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "kittysense-influxql"
+          },
+          "refId": "A",
+          "rawQuery": true,
+          "resultFormat": "time_series",
+          "query": "SELECT last(\"value\") FROM \"binary_sensor.kittysense_bed_occupied\" WHERE \"entity_id\" = 'kittysense_bed_occupied'"
+        }
+      ],
+      "description": "Last state change ever written (no time filter: HA writes only on change).",
+      "fieldConfig": {
+        "defaults": {
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": {
+                  "text": "vacant",
+                  "color": "blue",
+                  "index": 0
+                },
+                "1": {
+                  "text": "occupied",
+                  "color": "orange",
+                  "index": 1
+                }
+              }
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "blue",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 1
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "value"
+      }
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Last reading age",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "kittysense-influxql"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 6,
+        "h": 5
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "kittysense-influxql"
+          },
+          "refId": "A",
+          "rawQuery": true,
+          "resultFormat": "time_series",
+          "query": "SELECT last(\"value\") FROM \"°C\" WHERE \"entity_id\" = 'kittysense_bed_temperature' AND time > now() - 30d"
+        }
+      ],
+      "description": "Seconds since the last temperature point. Large = device offline / availability problem.",
+      "transformations": [],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "dateTimeFromNow"
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "Time",
+          "values": false
+        },
+        "colorMode": "none",
+        "graphMode": "none",
+        "textMode": "value"
+      }
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "Lost messages (range)",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "kittysense-influxql"
+      },
+      "gridPos": {
+        "x": 18,
+        "y": 0,
+        "w": 6,
+        "h": 5
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "kittysense-influxql"
+          },
+          "refId": "A",
+          "rawQuery": true,
+          "resultFormat": "time_series",
+          "query": "SELECT sum(\"gap\") FROM (SELECT difference(\"value\") - 1 AS \"gap\" FROM \"sensor.kittysense_bed_seq\" WHERE \"entity_id\" = 'kittysense_bed_seq' AND $timeFilter) WHERE \"gap\" > 0"
+        }
+      ],
+      "description": "Sum of seq gaps (difference-1>0) in the selected range. Reboots (seq reset) are excluded.",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 10
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value"
+      }
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "Temperature with T_on / T_off",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "kittysense-influxql"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 5,
+        "w": 24,
+        "h": 9
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "kittysense-influxql"
+          },
+          "refId": "A",
+          "rawQuery": true,
+          "resultFormat": "time_series",
+          "query": "SELECT mean(\"value\") FROM \"°C\" WHERE \"entity_id\" = 'kittysense_bed_temperature' AND $timeFilter GROUP BY time($__interval) fill(null)",
+          "alias": "temperature"
+        }
+      ],
+      "description": "Dashed lines: T_off 25.5 (blue) and T_on 27.0 (orange) = contract defaults of HA input_number helpers. If you change the helpers in HA, edit the panel thresholds (or see README for the live-threshold option).",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "celsius",
+          "custom": {
+            "lineWidth": 1,
+            "spanNulls": 60000,
+            "thresholdsStyle": {
+              "mode": "dashed"
+            }
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "transparent",
+                "value": null
+              },
+              {
+                "color": "blue",
+                "value": 25.5
+              },
+              {
+                "color": "orange",
+                "value": 27
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 6,
+      "type": "state-timeline",
+      "title": "Occupancy",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "kittysense-influxql"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 14,
+        "w": 24,
+        "h": 5
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "kittysense-influxql"
+          },
+          "refId": "A",
+          "rawQuery": true,
+          "resultFormat": "time_series",
+          "query": "SELECT last(\"value\") FROM \"binary_sensor.kittysense_bed_occupied\" WHERE \"entity_id\" = 'kittysense_bed_occupied' AND $timeFilter GROUP BY time($__interval) fill(previous)",
+          "alias": "occupancy"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": {
+                  "text": "vacant",
+                  "color": "blue",
+                  "index": 0
+                },
+                "1": {
+                  "text": "occupied",
+                  "color": "orange",
+                  "index": 1
+                }
+              }
+            }
+          ],
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "blue",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 1
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "showValue": "never",
+        "mergeValues": true,
+        "rowHeight": 0.8,
+        "legend": {
+          "showLegend": false
+        }
+      }
+    },
+    {
+      "id": 7,
+      "type": "barchart",
+      "title": "Hours in bed per day",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "kittysense-influxql"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 19,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "kittysense-influxql"
+          },
+          "refId": "A",
+          "rawQuery": true,
+          "resultFormat": "time_series",
+          "query": "SELECT sum(\"v\") / 60 FROM (SELECT last(\"value\") AS \"v\" FROM \"binary_sensor.kittysense_bed_occupied\" WHERE \"entity_id\" = 'kittysense_bed_occupied' AND $timeFilter GROUP BY time(1m) fill(previous)) GROUP BY time(1d) tz('Europe/Helsinki')",
+          "alias": "hours"
+        }
+      ],
+      "description": "Minutes occupied (1-min resample, fill previous) / 60, Europe/Helsinki days.",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "h",
+          "decimals": 1,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "orange"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "xTickLabelRotation": 0,
+        "showValue": "auto",
+        "legend": {
+          "showLegend": false
+        },
+        "xField": "Time"
+      }
+    },
+    {
+      "id": 8,
+      "type": "barchart",
+      "title": "Visits per day",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "kittysense-influxql"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 19,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "kittysense-influxql"
+          },
+          "refId": "A",
+          "rawQuery": true,
+          "resultFormat": "time_series",
+          "query": "SELECT count(\"d\") FROM (SELECT difference(last(\"value\")) AS \"d\" FROM \"binary_sensor.kittysense_bed_occupied\" WHERE \"entity_id\" = 'kittysense_bed_occupied' AND $timeFilter GROUP BY time(1m) fill(previous)) WHERE \"d\" > 0 GROUP BY time(1d) tz('Europe/Helsinki')",
+          "alias": "visits"
+        }
+      ],
+      "description": "Number of vacant->occupied transitions per Europe/Helsinki day.",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "purple"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "showValue": "auto",
+        "legend": {
+          "showLegend": false
+        },
+        "xField": "Time"
+      }
+    },
+    {
+      "id": 9,
+      "type": "timeseries",
+      "title": "RSSI & readings per 5 min (availability)",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "kittysense-influxql"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 27,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "kittysense-influxql"
+          },
+          "refId": "A",
+          "rawQuery": true,
+          "resultFormat": "time_series",
+          "query": "SELECT mean(\"value\") FROM \"dBm\" WHERE \"entity_id\" = 'kittysense_bed_rssi' AND $timeFilter GROUP BY time($__interval) fill(null)",
+          "alias": "rssi"
+        },
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "kittysense-influxql"
+          },
+          "refId": "B",
+          "rawQuery": true,
+          "resultFormat": "time_series",
+          "query": "SELECT count(\"value\") FROM \"°C\" WHERE \"entity_id\" = 'kittysense_bed_temperature' AND $timeFilter GROUP BY time(5m) fill(0)",
+          "alias": "readings/5min"
+        }
+      ],
+      "description": "Readings/5min dropping to 0 = device offline (expected 30 at 10 s interval).",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "spanNulls": 600000
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "rssi"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "dBm"
+              },
+              {
+                "id": "custom.axisPlacement",
+                "value": "left"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "yellow"
+                }
+              },
+              {
+                "id": "custom.drawStyle",
+                "value": "points"
+              },
+              {
+                "id": "custom.pointSize",
+                "value": 2
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "readings/5min"
+            },
+            "properties": [
+              {
+                "id": "custom.drawStyle",
+                "value": "line"
+              },
+              {
+                "id": "custom.fillOpacity",
+                "value": 10
+              },
+              {
+                "id": "custom.axisPlacement",
+                "value": "right"
+              },
+              {
+                "id": "min",
+                "value": 0
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "green"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 10,
+      "type": "timeseries",
+      "title": "Message seq gaps",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "kittysense-influxql"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 27,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "kittysense-influxql"
+          },
+          "refId": "A",
+          "rawQuery": true,
+          "resultFormat": "time_series",
+          "alias": "lost messages",
+          "query": "SELECT \"gap\" FROM (SELECT difference(\"value\") - 1 AS \"gap\" FROM \"sensor.kittysense_bed_seq\" WHERE \"entity_id\" = 'kittysense_bed_seq' AND $timeFilter) WHERE \"gap\" > 0"
+        },
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "kittysense-influxql"
+          },
+          "refId": "B",
+          "rawQuery": true,
+          "resultFormat": "time_series",
+          "alias": "reboot (seq reset)",
+          "query": "SELECT \"gap\" / abs(\"gap\") * -1 FROM (SELECT difference(\"value\") - 1 AS \"gap\" FROM \"sensor.kittysense_bed_seq\" WHERE \"entity_id\" = 'kittysense_bed_seq' AND $timeFilter) WHERE \"gap\" < 0"
+        }
+      ],
+      "description": "Per reading: lost messages = difference(seq)-1 when > 0. A seq reset (reboot) is drawn as a red bar of height 1.",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "min": 0,
+          "decimals": 0,
+          "custom": {
+            "drawStyle": "bars",
+            "barAlignment": 0,
+            "fillOpacity": 80,
+            "lineWidth": 2
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "lost messages"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "orange"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "reboot (seq reset)"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "red"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    }
+  ]
+}
