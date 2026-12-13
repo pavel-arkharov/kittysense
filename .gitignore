@@ -1,0 +1,8 @@
+.env
+firmware/secrets.h
+firmware/build/
+__pycache__/
+.venv/
+*.pyc
+eval/runs/
+ha/secrets.yaml
