@@ -109,3 +109,41 @@ def test_cli(tmp_path, capsys):
     b = make_run(tmp_path / "b", duration=60, verbose=True)
     A.main([str(a), str(b), "--out", str(tmp_path / "c")])
     assert "compare.md" in capsys.readouterr().out
+
+
+def test_events_to_intervals():
+    ev = [(100.0, "arrive"), (200.0, "leave"), (500.0, "arrive")]
+    assert A.events_to_intervals(ev, end=900.0) == [(100.0, 200.0), (500.0, 900.0)]
+    assert A.events_to_intervals([(50.0, "leave"), (80.0, "arrive")], start=10.0, end=99.0) == \
+        [(10.0, 50.0), (80.0, 99.0)]
+    with pytest.raises(ValueError):
+        A.events_to_intervals([(1.0, "jump")])
+
+
+def test_load_simulator_ground_truth(tmp_path):
+    (tmp_path / "ground_truth.csv").write_text(
+        "wall_ts,sim_t,event\n1000.5,30.000,arrive\n1100.0,1020.000,leave\n1200.0,2000.000,arrive\n")
+    assert A.load_ground_truth(tmp_path / "ground_truth.csv", end=1300.0) == \
+        [(1000.5, 1100.0), (1200.0, 1300.0)]
+    (tmp_path / "meta.json").write_text(json.dumps({"start_ts": 990.0}))
+    (tmp_path / "ground_truth.csv").write_text("wall_ts,sim_t,event\n1000.0,30.000,leave\n")
+    assert A.load_ground_truth(tmp_path / "ground_truth.csv") == [(990.0, 1000.0)]
+    (tmp_path / "bad.csv").write_text("a,b\n1,2\n")
+    with pytest.raises(ValueError):
+        A.load_ground_truth(tmp_path / "bad.csv")
+
+
+def test_analyze_with_simulator_ground_truth(tmp_path):
+    run = make_run(tmp_path / "r", interval=1, duration=600, seed=3)
+    truth = A.load_ground_truth(run / "ground_truth.csv")
+    gt = tmp_path / "sim_gt.csv"
+    gt.write_text("wall_ts,sim_t,event\n" + "".join(
+        f"{a},0,arrive\n{b},0,leave\n" for a, b in truth))
+    r = A.analyze_run(run, ground_truth=gt)
+    assert r["occupancy"]["detected"] == len(truth) and r["occupancy"]["false_detections"] == 0
+
+
+def test_influx_latency_ignores_seq_reused_after_reboot():
+    s = st([0, 1], t0=1_765_000_000.0)
+    late = pd.to_datetime([1_765_000_500.0], unit="s", utc=True).strftime("%Y-%m-%dT%H:%M:%S.%fZ")
+    assert A.influx_latency(s, pd.DataFrame({"_time": late, "_value": [1.0]})).empty

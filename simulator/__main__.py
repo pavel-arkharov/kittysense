@@ -30,7 +30,7 @@ def parse_args(argv=None):
     ap.add_argument("--mode", choices=("compact", "verbose"), default="compact")
     ap.add_argument("--duration", type=float, required=True, help="run length in wall-clock seconds")
     ap.add_argument("--test", action="store_true", help="start with test (echo/RTT) mode on")
-    ap.add_argument("--avg-n", type=int, default=5)
+    ap.add_argument("--avg-n", type=int, default=5, help="moving-average window (clamped to 1-32)")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--speed", type=float, default=1.0,
                     help="scenario time multiplier (e.g. 10 => 10 s of curve per wall second)")

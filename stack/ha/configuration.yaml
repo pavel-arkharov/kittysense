@@ -8,3 +8,6 @@ default_config:
 homeassistant:
   name: kittysense-dev
   packages: !include_dir_named kittysense/packages
+
+# InfluxDB entity filter only; the connection is added in the UI (see stack/README.md).
+influxdb: !include kittysense/influxdb.yaml

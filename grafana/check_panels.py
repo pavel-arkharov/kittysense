@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
 """Run every dashboard panel query through Grafana's /api/ds/query and assert data comes back."""
-import argparse, base64, json, os, sys, urllib.request
+import argparse
+import base64
+import json
+import os
+import sys
+import urllib.request
 
 p = argparse.ArgumentParser()
 p.add_argument("--grafana", default="http://localhost:13000")

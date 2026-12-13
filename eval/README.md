@@ -1,12 +1,12 @@
 # eval/ — evaluation runner and analysis
 
-Contract: `docs/CONTRACT.md` v1. Coordinates with other components only via MQTT topics.
+Contract: `docs/CONTRACT.md` v1.1. Coordinates with other components only via MQTT topics.
 
 ## Setup
 ```sh
 python3 -m venv .venv && .venv/bin/pip install -r eval/requirements.txt   # .venv is gitignored
 ```
-Broker credentials (if any) via env `MQTT_HOST`, `MQTT_PORT`, `MQTT_USER`, `MQTT_PASSWORD` (from `.env`, never args/commits).
+Broker settings via env `MQTT_HOST`, `MQTT_PORT`, `MQTT_USER`, `MQTT_PASS` (same names as `.env`; `MQTT_PASSWORD` is also accepted), never args/commits.
 
 ## 1. Record a scenario
 ```sh
@@ -16,14 +16,19 @@ python -m eval.run --scenario payload --duration 1800   # compact-qos0, verbose-
 ```
 Per variant: publish `config/set` (QoS 1, retained), wait `--settle` s, record **every** message on
 `kittysense/bed1/#` with the local receive timestamp for `--duration` s into
-`eval/runs/<id>-<variant>/` (`meta.json`, `messages.jsonl`; gitignored). Afterwards the runner
-publishes `{"interval_s":10,"mode":"compact","test":false}` to leave test mode off.
+`eval/runs/<id>-<variant>/` (`meta.json`, `messages.jsonl`; gitignored). Afterwards (also on error
+or Ctrl-C) the runner publishes `{"interval_s":10,"mode":"compact","test":false}` (not retained) and
+then clears the retained `config/set` with an empty retained payload (contract v1.1).
+
+**HA echo:** HA answers on `echo` only while its own helper `input_boolean.kittysense_test_mode`
+is on; HA does not read `config/set`. Turn it on in HA before a run that needs RTT (toggling it
+makes HA publish its own retained config, so do it *before* starting `eval.run`).
 Total wall time = variants × (settle + duration).
 
 ## 2. Analyse
 ```sh
 python -m eval.analyze eval/runs/<id>-1s eval/runs/<id>-10s \
-    [--ground-truth gt.csv] [--occ-tolerance 300] [--influx | --influx-csv export.csv] [--out DIR]
+    [--ground-truth simulator/runs/<run>/ground_truth.csv | gt.csv] [--occ-tolerance 300] [--influx | --influx-csv export.csv] [--out DIR]
 ```
 Per run → `RUN/analysis/`: `summary.md` (markdown tables), `rtt_hist.png`, `seq.png`, `rtt.csv`,
 optionally `occupancy.png`, `occupancy_events.csv`, `influx_latency.csv`.
@@ -44,8 +49,11 @@ Demo without hardware: `python -m eval.synth /tmp/s1 --interval 1 --duration 180
   observable part. All timestamps come from one clock, so no clock-sync issue.
 - **Throughput**: state msgs/s, payload bytes/s (MQTT payload only, no header/TCP overhead),
   inter-arrival mean/std (jitter).
-- **Occupancy accuracy**: ground-truth CSV header `start,end` (epoch s or ISO-8601; naive = UTC),
-  one row per real presence interval. Predicted intervals come from the `occupancy` topic receive
+- **Occupancy accuracy**: ground truth is either the simulator's `ground_truth.csv`
+  (`wall_ts,sim_t,event`, arrive/leave events; converted to intervals, a trailing arrive is open
+  until the run end, a leading leave starts at the simulator `meta.json` `start_ts`) or a CSV with
+  header `start,end` (epoch s or ISO-8601; naive = UTC), one row per real presence interval.
+  True intervals are clipped to the recorded window. Predicted intervals come from the `occupancy` topic receive
   times (`occupied`→`vacant`). A true interval is detected if a not-yet-matched predicted interval
   overlaps `[start − tol, end + tol]`; entry delay = pred.start − true.start, exit delay =
   pred.end − true.end. Unmatched true = missed, unmatched predicted = false detection. Delays
@@ -53,7 +61,8 @@ Demo without hardware: `python -m eval.synth /tmp/s1 --interval 1 --duration 180
 - **Influx timing** (HA → InfluxDB): queries points of the seq diagnostic entity
   (`entity_id == kittysense_bed_seq`, field `value`; override with `INFLUX_SEQ_ENTITY`) from
   bucket `kittysense` (env `INFLUX_URL`, `INFLUX_TOKEN`, `INFLUX_ORG`, `INFLUX_BUCKET`), joins on
-  seq and reports `influx _time − state_rx`. **Limits**: HA's InfluxDB integration stamps `_time`
+  seq and reports `influx _time − state_rx` (a point is only joined to a state received at most 60 s
+  before it, because seq values repeat after a reboot). **Limits**: HA's InfluxDB integration stamps `_time`
   with the HA state-change time, not the server ingest time, so this measures MQTT → HA state
   update (+ clock offset between HA host and eval host), *not* the batching/network delay to
   Influx Cloud; Influx v2 exposes no per-point ingest time. HA only writes on state *change*, so

@@ -10,14 +10,16 @@ RATE     ?= 10
 MODE     ?= compact
 DURATION ?= 300
 
-.PHONY: help env passwd up up-all down logs ps smoke sim test test-py
+.PHONY: help env passwd up up-all down logs ps smoke sim test test-py test-grafana test-ha e2e
 
 help:
 	@echo "make up [PROFILES='ha influx grafana']  start mosquitto (+ optional profiles)"
 	@echo "make down                               stop everything (all profiles)"
 	@echo "make smoke                              broker auth + contract topic smoke test"
 	@echo "make sim SCENARIO=.. RATE=.. MODE=.. DURATION=..   run simulator/ against the broker"
-	@echo "make test                               pytest simulator/ eval/ (skips if absent)"
+	@echo "make test                               pytest simulator/ eval/ + grafana unit tests"
+	@echo "make test-ha                            HA package check_config + occupancy run (docker, ~2 min)"
+	@echo "make e2e                                full end-to-end test in throwaway containers (docker, ~7 min)"
 	@echo "make passwd                             regenerate mosquitto passwd from .env"
 
 env:
@@ -56,10 +58,20 @@ sim: env
 	set -a; source $(ENV_FILE); set +a; \
 	  $(PYTHON) -m simulator --scenario $(SCENARIO) --rate $(RATE) --mode $(MODE) --duration $(DURATION)
 
-test: test-py
+test: test-py test-grafana
 
 test-py:
 	@dirs=""; for d in simulator eval; do \
 	  if [ -d $$d ] && find $$d \( -name 'test_*.py' -o -name '*_test.py' \) | grep -q .; then dirs="$$dirs $$d"; fi; \
 	done; \
 	if [ -z "$$dirs" ]; then echo "no tests found in simulator/ or eval/ - skipping"; else $(PYTHON) -m pytest -q $$dirs; fi
+
+test-grafana:
+	$(PYTHON) -m unittest discover -s grafana/tests
+
+test-ha:
+	ha/test/run_test.sh
+
+# self-contained: own containers/ports/credentials, does not need .env (see stack/README.md)
+e2e:
+	stack/scripts/e2e.sh

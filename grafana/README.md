@@ -1,6 +1,6 @@
 # grafana/ — kittysense dashboards
 
-Grafana dashboard and provisioning for the cat-bed data that Home Assistant writes to InfluxDB (bucket `kittysense`, contract v1).
+Grafana dashboard and provisioning for the cat-bed data that Home Assistant writes to InfluxDB (bucket `kittysense`, contract v1.1).
 The queries use **InfluxQL** through InfluxDB's v1-compatible `/query` endpoint. The same dashboard therefore works on a local `influxdb:2` and on InfluxDB Cloud Serverless.
 
 ![dashboard on local stack with seeded data](docs/dashboard-local.png)
@@ -49,7 +49,7 @@ HA's `influxdb` integration (`api_version: 2`) writes one point per state change
 | `sensor.kittysense_bed_seq` | `sensor.kittysense_bed_seq` (no unit) | `kittysense_bed_seq` |
 | `input_number.kittysense_t_on` / `_t_off` | `°C` | `kittysense_t_on` / `kittysense_t_off` |
 
-Every query filters on `entity_id`. If `ha/` sets `default_measurement`, or gives seq or occupancy a unit, change the `FROM` of those queries to match.
+Every query filters on `entity_id`. This naming is fixed by `docs/CONTRACT.md` v1.1 (`default_measurement` not set). If `ha/` ever sets `default_measurement`, or gives seq or occupancy a unit, change the `FROM` of those queries to match.
 
 ## Query language research (checked 2026-12-13)
 
@@ -93,15 +93,9 @@ grafana/verify_local.sh --keep                     # keep running; http://localh
 
 The script uses containers `ks-dgraf-*` and ports `IPORT=18086` / `GPORT=13000`; override the ports through env. The local token is a throwaway value.
 
-For `stack/` (ticket G), mount the provisioning into the grafana service:
-```yaml
-grafana:
-  image: grafana/grafana-oss
-  environment: [INFLUX_URL=http://influxdb:8086, INFLUX_DB=kittysense, INFLUX_TOKEN=${INFLUX_TOKEN}]
-  volumes:
-    - ../grafana/provisioning:/etc/grafana/provisioning:ro
-    - ../grafana/dashboards:/var/lib/grafana/dashboards/kittysense:ro
-```
+`stack/docker-compose.yml` mounts the provisioning the same way (`INFLUX_URL`, `INFLUX_DB`,
+`INFLUX_TOKEN` env; dashboards at `/var/lib/grafana/dashboards/kittysense`), and `make e2e`
+runs `check_panels.py` against real HA-written data (see `stack/README.md`).
 
 Screenshot (stack kept running, Chrome installed):
 `"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --window-size=1600,1420 --virtual-time-budget=20000 --screenshot=grafana/docs/dashboard-local.png "http://localhost:13000/d/kittysense-bed?orgId=1&kiosk&theme=dark"`

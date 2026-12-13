@@ -5,7 +5,8 @@
 For each variant of the scenario: publish config/set (QoS1, retained, per contract),
 wait --settle seconds, then record every message on kittysense/bed1/# with the local
 receive timestamp for --duration seconds into eval/runs/<id>-<variant>/.
-Broker credentials (optional) come from env MQTT_USER / MQTT_PASSWORD, never args.
+Broker credentials (optional) come from env MQTT_USER / MQTT_PASS (MQTT_PASSWORD also
+accepted), never args. Afterwards the default config is sent and the retained config/set cleared.
 """
 from __future__ import annotations
 
@@ -20,6 +21,8 @@ from pathlib import Path
 import paho.mqtt.client as mqtt
 
 from .common import PREFIX, SCENARIOS, T_CONFIG
+
+DEFAULT_CONFIG = {"interval_s": 10, "mode": "compact", "test": False}
 
 RUNS_DIR = Path(__file__).parent / "runs"
 
@@ -66,8 +69,12 @@ class Recorder:
                 self._fh.close()
             self._fh = None
 
-    def publish_config(self, cfg: dict):
-        self.client.publish(T_CONFIG, json.dumps(cfg), qos=1, retain=True).wait_for_publish(10)
+    def publish_config(self, cfg: dict, retain: bool = True):
+        self.client.publish(T_CONFIG, json.dumps(cfg), qos=1, retain=retain).wait_for_publish(10)
+
+    def clear_retained_config(self):
+        """Empty retained payload deletes the retained config/set on the broker (contract v1.1)."""
+        self.client.publish(T_CONFIG, b"", qos=1, retain=True).wait_for_publish(10)
 
     def close(self):
         self.client.loop_stop()
@@ -98,10 +105,14 @@ def run_scenario(scenario, duration, host, port, settle=5.0, variants=None, run_
             (d / "meta.json").write_text(json.dumps(meta, indent=2))
             print(f"[{name}] recorded {rec.count} messages", flush=True)
             out.append(d)
-        # leave the device in the contract default state (test mode off)
-        rec.publish_config({"interval_s": 10, "mode": "compact", "test": False})
     finally:
-        rec.close()
+        # contract v1.1: put the device back to defaults (live, not retained) and clear the
+        # retained config/set so no test config lingers for a later boot. Done even on error.
+        try:
+            rec.publish_config(DEFAULT_CONFIG, retain=False)
+            rec.clear_retained_config()
+        finally:
+            rec.close()
     return out
 
 
@@ -117,7 +128,8 @@ def main(argv=None):
     ap.add_argument("--runs-dir", default=str(RUNS_DIR))
     a = ap.parse_args(argv)
     for d in run_scenario(a.scenario, a.duration, a.host, a.port, a.settle, a.variant, a.run_id,
-                          os.environ.get("MQTT_USER"), os.environ.get("MQTT_PASSWORD"), Path(a.runs_dir)):
+                          os.environ.get("MQTT_USER"),
+                          os.environ.get("MQTT_PASS") or os.environ.get("MQTT_PASSWORD"), Path(a.runs_dir)):
         print(d)
 
 

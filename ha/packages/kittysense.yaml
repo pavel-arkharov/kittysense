@@ -1,4 +1,4 @@
-# kittysense — Home Assistant package (contract v1, docs/CONTRACT.md)
+# kittysense — Home Assistant package (contract v1.1, docs/CONTRACT.md)
 #
 # Loaded via configuration.yaml:
 #   homeassistant:
@@ -78,15 +78,18 @@ mqtt:
 # ---------------------------------------------------------------------------
 # Helpers
 # ---------------------------------------------------------------------------
-# `initial` pins the contract defaults: they are restored on every HA restart.
-# Remove `initial` if UI tweaks should survive restarts (see INSTALL.md).
+# Threshold/hold helpers have NO `initial:`, so UI changes survive restarts
+# (HA restores the last value). Contract defaults T_on 27.0, T_off 25.5,
+# hold_on_s 30, hold_off_s 120 are written once on first start by the
+# "seed defaults" step of kittysense_startup (guarded by
+# input_boolean.kittysense_defaults_seeded). To re-apply the defaults, turn
+# that boolean off and restart HA.
 input_number:
   kittysense_t_on:
     name: "Kittysense T_on"
     min: 15
     max: 40
     step: 0.1
-    initial: 27.0
     unit_of_measurement: "°C"
     mode: box
   kittysense_t_off:
@@ -94,7 +97,6 @@ input_number:
     min: 15
     max: 40
     step: 0.1
-    initial: 25.5
     unit_of_measurement: "°C"
     mode: box
   kittysense_hold_on_s:
@@ -102,7 +104,6 @@ input_number:
     min: 0
     max: 3600
     step: 1
-    initial: 30
     unit_of_measurement: "s"
     mode: box
   kittysense_hold_off_s:
@@ -110,18 +111,21 @@ input_number:
     min: 0
     max: 3600
     step: 1
-    initial: 120
     unit_of_measurement: "s"
     mode: box
   kittysense_avg_n:
     name: "Kittysense avg_n"
     min: 1
-    max: 50
+    max: 32       # contract v1.1: device clamps to 1..32
     step: 1
     initial: 5
     mode: box
 
 input_boolean:
+  # Set once the contract defaults were written to the threshold/hold helpers.
+  kittysense_defaults_seeded:
+    name: "Kittysense defaults seeded (internal)"
+    icon: mdi:check-decagram
   # Internal occupancy latch; binary_sensor.kittysense_bed_occupied mirrors it.
   kittysense_occupied_latch:
     name: "Kittysense occupied latch (internal)"
@@ -229,20 +233,58 @@ automation:
                 Kittysense: bed is {{ 'OCCUPIED' if occupied else 'VACANT' }}
                 ({{ states('sensor.kittysense_bed_temperature') }} °C)
 
-  # Re-publish retained occupancy after HA start so tools always see HA's view.
-  - id: kittysense_occupancy_republish_on_start
-    alias: "Kittysense: republish occupancy on start"
+  # HA start: (1) seed contract defaults on first install, (2) re-evaluate
+  # occupancy from the current temperature (no hold: >= T_on occupied,
+  # <= T_off vacant, in the band keep the restored latch), (3) republish the
+  # retained occupancy so tools always see HA's view.
+  - id: kittysense_startup
+    alias: "Kittysense: startup (seed defaults, evaluate, republish)"
+    mode: single
     trigger:
       - platform: homeassistant
         event: start
-    condition:
-      - condition: template
-        value_template: "{{ states('binary_sensor.kittysense_bed_occupied') in ['on', 'off'] }}"
     action:
+      - if:
+          - condition: state
+            entity_id: input_boolean.kittysense_defaults_seeded
+            state: "off"
+        then:
+          - service: input_number.set_value
+            target: { entity_id: input_number.kittysense_t_on }
+            data: { value: 27.0 }
+          - service: input_number.set_value
+            target: { entity_id: input_number.kittysense_t_off }
+            data: { value: 25.5 }
+          - service: input_number.set_value
+            target: { entity_id: input_number.kittysense_hold_on_s }
+            data: { value: 30 }
+          - service: input_number.set_value
+            target: { entity_id: input_number.kittysense_hold_off_s }
+            data: { value: 120 }
+          - service: input_boolean.turn_on
+            target: { entity_id: input_boolean.kittysense_defaults_seeded }
+      # MQTT state is not retained: give the device up to 30 s to send a reading.
+      - wait_template: "{{ states('sensor.kittysense_bed_temperature') | is_number }}"
+        timeout: "00:00:30"
+        continue_on_timeout: true
+      - variables:
+          t: "{{ states('sensor.kittysense_bed_temperature') }}"
+          t_on: "{{ states('input_number.kittysense_t_on') | float(27) }}"
+          t_off: "{{ states('input_number.kittysense_t_off') | float(25.5) }}"
+      - choose:
+          - conditions: "{{ t | is_number and t | float >= t_on }}"
+            sequence:
+              - service: input_boolean.turn_on
+                target: { entity_id: input_boolean.kittysense_occupied_latch }
+          - conditions: "{{ t | is_number and t | float <= t_off }}"
+            sequence:
+              - service: input_boolean.turn_off
+                target: { entity_id: input_boolean.kittysense_occupied_latch }
+      # read the latch (the binary_sensor template may not have re-rendered yet)
       - service: mqtt.publish
         data:
           topic: "kittysense/bed1/occupancy"
-          payload: "{{ 'occupied' if is_state('binary_sensor.kittysense_bed_occupied', 'on') else 'vacant' }}"
+          payload: "{{ 'occupied' if is_state('input_boolean.kittysense_occupied_latch', 'on') else 'vacant' }}"
           qos: 1
           retain: true
 

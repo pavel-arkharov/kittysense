@@ -46,3 +46,12 @@ def test_config_merge_and_validation():
     assert c.apply('{"interval_s": 0, "mode": "x", "test": "yes", "avg_n": true}') == []
     assert c.apply('{"interval_s": 3600}') == ["interval_s"]
     assert c.apply('{"unknown": 1}') == []
+
+
+def test_avg_n_clamped_1_32():
+    c = P.Config(avg_n=50)
+    assert c.avg_n == 32
+    assert c.apply('{"avg_n": 0}') == ["avg_n"] and c.avg_n == 1
+    assert c.apply('{"avg_n": 1000}') == ["avg_n"] and c.avg_n == 32
+    assert c.apply("") == [] and c.apply(b"  ") == []
+    assert P.MovingAverage(100).window.maxlen == 32

@@ -62,9 +62,35 @@ def test_offline_reading_not_published(tmp_path):
     d.connected.clear()
     d.sc.online = lambda t: False
     d.step(0)
-    assert not d.c.pubs and d.seq == 0
+    assert not d.c.pubs and d.seq == 1  # v1.1: seq counts readings taken
     d.readings.close()
-    assert rows(tmp_path / "readings.csv")[0]["published"] == "0"
+    r = rows(tmp_path / "readings.csv")[0]
+    assert r["published"] == "0" and r["seq"] == "0"
+
+
+def test_offline_readings_leave_seq_gap(tmp_path):
+    d = dev(tmp_path)
+    online = {"v": True}
+    d.sc.online = lambda t: online["v"]
+    d.drop = lambda t: setattr(d, "online", False)
+    d.restore = lambda t: setattr(d, "online", True)
+    for t, up in ((0, True), (10, True), (20, False), (30, False), (40, True)):
+        online["v"] = up
+        d.step(t)
+    sent = [json.loads(b)["seq"] for tp, b, _, _ in d.c.pubs if tp == P.T_STATE]
+    assert sent == [0, 1, 4]
+    d.readings.close()
+    rd = rows(tmp_path / "readings.csv")
+    assert [x["seq"] for x in rd] == ["0", "1", "2", "3", "4"]
+    assert [x["published"] for x in rd] == ["1", "1", "0", "0", "1"]
+
+
+def test_empty_config_payload_ignored(tmp_path):
+    d = dev(tmp_path)
+    d.handle_config(b"")
+    assert d.cfg.avg_n == 5
+    d.handle_config(b'{"avg_n": 100}')
+    assert d.cfg.avg_n == 32 and d.avg.window.maxlen == 32
 
 
 def test_ground_truth_csv(tmp_path):

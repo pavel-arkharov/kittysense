@@ -39,5 +39,6 @@ Developer tools > YAML > Check configuration (or `ha core check` on HA OS, or `d
 Settings > Devices & services > Add integration > Telegram bot (polling or webhook), paste `kittysense_telegram_bot_token`, allow the chat id. Then turn on `input_boolean.kittysense_notify_enabled`. Until then notifications are skipped.
 
 ## Notes
-- The threshold/hold helpers use `initial:` so the contract defaults come back on every restart. Remove the `initial:` lines in the package if UI changes should persist.
+- The threshold/hold helpers have no `initial:`, so changes made in the UI persist across restarts. On the first start the package writes the contract defaults (T_on 27.0, T_off 25.5, hold_on_s 30, hold_off_s 120) and turns on `input_boolean.kittysense_defaults_seeded`. To go back to the defaults, turn that boolean off and restart HA.
+- On every HA start, occupancy is re-evaluated from the current temperature (waits up to 30 s for a reading; ≥ T_on occupied, ≤ T_off vacant, in between the restored state is kept) and republished retained.
 - Rollback: delete `/config/packages/kittysense.yaml` and the `influxdb:` line, restart (or restore the backup).
