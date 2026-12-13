@@ -1,0 +1,22 @@
+# Grafana datasource provisioning: InfluxDB via InfluxQL (v1-compat /query + DBRP).
+# Works for local influxdb:2 and InfluxDB Cloud Serverless. Values come from env:
+#   INFLUX_URL   e.g. http://influxdb:8086  or https://eu-central-1-1.aws.cloud2.influxdata.com
+#   INFLUX_DB    DBRP database name mapped to the bucket (default mapping: kittysense)
+#   INFLUX_TOKEN read token (never commit; pass via .env / container env)
+apiVersion: 1
+datasources:
+  - name: kittysense InfluxDB (InfluxQL)
+    uid: kittysense-influxql
+    type: influxdb
+    access: proxy
+    url: ${INFLUX_URL}
+    isDefault: true
+    editable: true
+    jsonData:
+      version: InfluxQL
+      dbName: ${INFLUX_DB}
+      httpMode: POST
+      httpHeaderName1: Authorization
+      timeInterval: 10s
+    secureJsonData:
+      httpHeaderValue1: Token ${INFLUX_TOKEN}
