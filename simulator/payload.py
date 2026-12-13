@@ -1,4 +1,4 @@
-"""Contract v1 payload helpers (docs/CONTRACT.md)."""
+"""Contract v1.1 payload helpers (docs/CONTRACT.md)."""
 from __future__ import annotations
 
 import json
@@ -16,14 +16,20 @@ T_ECHO = PREFIX + "echo"
 T_OCC = PREFIX + "occupancy"
 
 SEQ_MAX = 2**32
+AVG_N_MIN, AVG_N_MAX = 1, 32
+
+
+def clamp_avg_n(n) -> int:
+    """Contract v1.1: avg_n is clamped to 1..32."""
+    return max(AVG_N_MIN, min(AVG_N_MAX, int(n)))
 
 
 class MovingAverage:
     def __init__(self, n: int = 5):
-        self.window: deque[float] = deque(maxlen=max(1, int(n)))
+        self.window: deque[float] = deque(maxlen=clamp_avg_n(n))
 
     def resize(self, n: int) -> None:
-        self.window = deque(self.window, maxlen=max(1, int(n)))
+        self.window = deque(self.window, maxlen=clamp_avg_n(n))
 
     def add(self, x: float) -> float:
         self.window.append(x)
@@ -44,9 +50,15 @@ class Config:
     test: bool = False
     avg_n: int = 5
 
+    def __post_init__(self) -> None:
+        self.avg_n = clamp_avg_n(self.avg_n)
+
     def apply(self, payload) -> list[str]:
         """Merge a config/set JSON payload; missing keys keep current value.
-        Invalid values are ignored. Returns names of changed keys."""
+        Invalid values are ignored, avg_n is clamped to 1..32. An empty payload
+        (retained message being cleared) is ignored. Returns names of changed keys."""
+        if not payload or not payload.strip():
+            return []
         data = json.loads(payload)
         if not isinstance(data, dict):
             raise ValueError("config payload must be a JSON object")
@@ -57,8 +69,9 @@ class Config:
             new["mode"] = data["mode"]
         if isinstance(data.get("test"), bool):
             new["test"] = data["test"]
-        if _int_in(data.get("avg_n"), 1, 1000):
-            new["avg_n"] = data["avg_n"]
+        v = data.get("avg_n")
+        if isinstance(v, int) and not isinstance(v, bool):
+            new["avg_n"] = clamp_avg_n(v)
         changed = [k for k, v in new.items() if getattr(self, k) != v]
         for k in changed:
             setattr(self, k, new[k])

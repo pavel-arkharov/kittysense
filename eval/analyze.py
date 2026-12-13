@@ -9,6 +9,7 @@ All tables are GitHub/pandoc markdown (convert for LaTeX with `pandoc -t latex`)
 from __future__ import annotations
 
 import argparse
+import json
 import os
 from pathlib import Path
 
@@ -22,6 +23,7 @@ import pandas as pd  # noqa: E402
 from .common import T_ECHO, T_OCC, T_STATE, load_run, parse_json  # noqa: E402
 
 ECHO_MATCH_WINDOW_S = 30.0
+INFLUX_MATCH_WINDOW_S = 60.0  # seq values repeat after a reboot: only join an Influx point to a recent state
 
 
 # ---------------------------------------------------------------- extraction
@@ -122,10 +124,47 @@ def _to_epoch(v) -> float:
         return pd.Timestamp(v).timestamp() if pd.Timestamp(v).tzinfo else pd.Timestamp(v, tz="UTC").timestamp()
 
 
-def load_ground_truth(path) -> list[tuple[float, float]]:
-    """CSV with header `start,end` (epoch s or ISO-8601; naive ISO = UTC): one row per presence interval."""
+def events_to_intervals(events, start: float | None = None, end: float | None = None
+                        ) -> list[tuple[float, float]]:
+    """Convert (epoch, 'arrive'|'leave') events to presence intervals.
+    A leading `leave` starts at `start` (or at the leave itself if unknown); a trailing
+    `arrive` stays open until `end` (or +inf; closed later at the run end)."""
+    out, cur = [], None
+    for i, (ts, ev) in enumerate(sorted(events)):
+        ev = str(ev).strip().lower()
+        if ev == "arrive":
+            if cur is None:
+                cur = ts
+        elif ev == "leave":
+            if cur is not None:
+                out.append((cur, ts))
+            elif not out and i == 0:
+                out.append((start if start is not None else ts, ts))
+            cur = None
+        else:
+            raise ValueError(f"unknown ground-truth event {ev!r}")
+    if cur is not None:
+        out.append((cur, end if end is not None else float("inf")))
+    return out
+
+
+def load_ground_truth(path, end: float | None = None) -> list[tuple[float, float]]:
+    """Ground truth CSV in either format (docs/CONTRACT.md v1.1):
+    - intervals: header `start,end` (epoch s or ISO-8601; naive ISO = UTC), one row per presence;
+    - events (simulator ground_truth.csv): header `wall_ts,sim_t,event`, event arrive/leave.
+      A leading leave starts at `start_ts` of a sibling meta.json (simulator run), if present."""
+    path = Path(path)
     g = pd.read_csv(path)
-    return sorted((_to_epoch(a), _to_epoch(b)) for a, b in zip(g["start"], g["end"]))
+    if {"start", "end"} <= set(g.columns):
+        return sorted((_to_epoch(a), _to_epoch(b)) for a, b in zip(g["start"], g["end"]))
+    if {"wall_ts", "event"} <= set(g.columns):
+        start = None
+        meta = path.parent / "meta.json"
+        if meta.is_file():
+            start = json.loads(meta.read_text()).get("start_ts")
+        return events_to_intervals([(_to_epoch(t), e) for t, e in zip(g["wall_ts"], g["event"])],
+                                   start=start, end=end)
+    raise ValueError(f"{path}: expected columns start,end or wall_ts,event; got {list(g.columns)}")
 
 
 def occupancy_intervals(df: pd.DataFrame, end: float) -> list[tuple[float, float]]:
@@ -183,7 +222,7 @@ def influx_query_seq(start: float, end: float) -> pd.DataFrame:
     import requests
     ent = os.environ.get("INFLUX_SEQ_ENTITY", "kittysense_bed_seq")
     bucket = os.environ.get("INFLUX_BUCKET", "kittysense")
-    flux = (f'from(bucket:"{bucket}") |> range(start: {int(start) - 60}, stop: {int(end) + 600}) '
+    flux = (f'from(bucket:"{bucket}") |> range(start: {int(start) - 60}, stop: {int(end) + 120}) '
             f'|> filter(fn:(r) => r.entity_id == "{ent}" and r._field == "value") '
             f'|> keep(columns:["_time","_value"])')
     r = requests.post(os.environ["INFLUX_URL"].rstrip("/") + "/api/v2/query",
@@ -209,7 +248,7 @@ def influx_latency(st: pd.DataFrame, influx: pd.DataFrame) -> pd.DataFrame:
         c = by_seq.get(r.seq)
         if c is None:
             continue
-        c = c[c <= r.influx_time + 5]  # tolerate small clock skew
+        c = c[(c <= r.influx_time + 5) & (c >= r.influx_time - INFLUX_MATCH_WINDOW_S)]  # ±skew, no stale seq
         if len(c):
             rx = c[-1]
             out.append({"seq": r.seq, "state_rx": rx, "influx_time": r.influx_time,
@@ -297,8 +336,12 @@ def analyze_run(run_dir, ground_truth=None, influx_df=None, use_influx=False, oc
 
     # occupancy
     if ground_truth is not None:
-        truth = load_ground_truth(ground_truth)
-        pred = occupancy_intervals(df, meta.get("end") or df.rx.max())
+        run_end = meta.get("end") or df.rx.max()
+        run_start = meta.get("start") or df.rx.min()
+        # keep only presence that overlaps the recorded window, clipped to it
+        truth = [(max(a, run_start), min(b, run_end))
+                 for a, b in load_ground_truth(ground_truth, end=run_end) if a < run_end and b > run_start]
+        pred = occupancy_intervals(df, run_end)
         oc = occupancy_accuracy(truth, pred, occ_tol)
         res["occupancy"] = oc
         pd.DataFrame(oc["rows"]).to_csv(out / "occupancy_events.csv", index=False)
@@ -358,7 +401,7 @@ def compare(results: list[dict], out: Path) -> Path:
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("runs", nargs="+")
-    ap.add_argument("--ground-truth", help="CSV start,end of true presence intervals")
+    ap.add_argument("--ground-truth", help="CSV: start,end intervals or simulator ground_truth.csv (wall_ts,sim_t,event)")
     ap.add_argument("--occ-tolerance", type=float, default=300.0)
     g = ap.add_mutually_exclusive_group()
     g.add_argument("--influx", action="store_true", help="query InfluxDB (env INFLUX_URL/TOKEN/ORG)")

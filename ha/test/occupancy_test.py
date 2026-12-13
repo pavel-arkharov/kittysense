@@ -5,7 +5,10 @@ Minimal paho publisher (stand-in for simulator/). Expects the test copy of the
 package with hold_on_s = hold_off_s = HOLD seconds and test mode on.
 Usage: occupancy_test.py <broker-host> [port]
 """
-import json, sys, threading, time
+import json
+import sys
+import threading
+import time
 import paho.mqtt.client as mqtt
 
 HOST = sys.argv[1] if len(sys.argv) > 1 else "localhost"

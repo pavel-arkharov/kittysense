@@ -26,7 +26,8 @@ def fake_device_and_ha(port, stop):
 
     def on_msg(cl, u, m):
         if m.topic == T_CONFIG:
-            cfg.update(json.loads(m.payload))
+            if m.payload:  # empty retained payload = cleared config, ignore (contract v1.1)
+                cfg.update(json.loads(m.payload))
         elif m.topic == T_STATE and cfg["test"]:
             cl.publish(T_ECHO, json.dumps({"seq": json.loads(m.payload)["seq"]}), qos=0)
     c.on_message = on_msg
@@ -52,6 +53,13 @@ def test_rate_scenario_smoke(tmp_path):
                             variants=["1s"], runs_dir=tmp_path)
     finally:
         stop.set(); th.join(5)
+    # retained config/set must be cleared after the run (contract v1.1)
+    got = []
+    c = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2, client_id="late-sub")
+    c.on_message = lambda cl, u, m: got.append(m.payload)
+    c.connect("localhost", int(PORT)); c.subscribe(T_CONFIG, 1); c.loop_start(); time.sleep(1.5)
+    c.loop_stop(); c.disconnect()
+    assert got == []
     r = A.analyze_run(dirs[0])
     assert r["loss"]["received"] > 5 and r["loss"]["lost"] > 0
     assert r["rtt"]["n"] > 5 and r["rtt"]["p50"] < 200

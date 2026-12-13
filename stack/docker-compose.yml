@@ -64,15 +64,15 @@ services:
       - "${GRAFANA_PORT:-3000}:3000"
     environment:
       GF_SECURITY_ADMIN_PASSWORD: ${LOCAL_GRAFANA_PASSWORD:-}
-      # for grafana/ provisioning (ticket D) to reference as $${INFLUX_*}
+      # read by grafana/provisioning/datasources/influxdb.yaml (InfluxQL via DBRP)
       INFLUX_URL: http://influxdb:8086
-      INFLUX_ORG: ${LOCAL_INFLUX_ORG:-kittysense}
-      INFLUX_BUCKET: ${INFLUX_BUCKET:-kittysense}
+      INFLUX_DB: ${INFLUX_BUCKET:-kittysense}   # DBRP db name = bucket (auto-mapped by influxdb:2 init)
       INFLUX_TOKEN: ${LOCAL_INFLUX_TOKEN:-}
     volumes:
       - grafana-data:/var/lib/grafana
-      - ../grafana/provisioning:/etc/grafana/provisioning:ro   # ticket D
-      - ../grafana/dashboards:/var/lib/grafana/dashboards:ro   # ticket D
+      - ../grafana/provisioning:/etc/grafana/provisioning:ro
+      # path expected by grafana/provisioning/dashboards/kittysense.yaml
+      - ../grafana/dashboards:/var/lib/grafana/dashboards/kittysense:ro
 
 volumes:
   mosquitto-data:

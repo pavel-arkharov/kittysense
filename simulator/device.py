@@ -1,4 +1,4 @@
-"""Simulated Pico W: implements the device side of docs/CONTRACT.md v1."""
+"""Simulated Pico W: implements the device side of docs/CONTRACT.md v1.1."""
 from __future__ import annotations
 
 import csv
@@ -163,9 +163,11 @@ class SimDevice:
         truth, _ = self.sc.truth(sim_t)
         now = time.time()
         published = self.online and self.connected.is_set()
-        seq = ""
+        # v1.1: seq counts readings *taken*; a reading taken while offline is
+        # dropped (not queued), so the outage shows up as a gap in seq.
+        seq = self.seq
+        self.seq = (self.seq + 1) % P.SEQ_MAX
         if published:
-            seq = self.seq
             body = P.build_state(seq, avg, self.cfg.mode, raw=self.avg.raw(), p=s.p,
                                  rssi=self.rng.randint(-72, -55),
                                  up_ms=int((time.monotonic() - self.boot) * 1000))
@@ -174,7 +176,6 @@ class SimDevice:
                 if len(self.pub_ts) > 10000:  # bound memory if echoes never come
                     self.pub_ts.pop(next(iter(self.pub_ts)))
             self.c.publish(P.T_STATE, body, qos=self.cfg.qos)
-            self.seq = (self.seq + 1) % P.SEQ_MAX
         self.readings.row(f"{now:.6f}", f"{sim_t:.3f}", seq, f"{s.t:.3f}", f"{avg:.3f}",
                           f"{truth:.3f}", int(s.occupied), int(published),
                           self.cfg.mode, self.cfg.qos, self.cfg.interval_s)
@@ -219,5 +220,5 @@ class SimDevice:
         meta = {"scenario": self.sc.name, "seed": self.sc.seed, "speed": self.speed,
                 "start_ts": start, "duration_s": duration_s,
                 "initial_config": vars(self.cfg).copy(), "device": P.DEVICE,
-                "contract": "v1"}
+                "contract": "v1.1"}
         (self.out / "meta.json").write_text(json.dumps(meta, indent=2))

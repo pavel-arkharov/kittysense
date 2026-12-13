@@ -10,3 +10,10 @@ Contract: [docs/CONTRACT.md](docs/CONTRACT.md). Tickets: [docs/tickets](docs/tic
 | ha/ | Home Assistant package (live instance) |
 | grafana/ | Grafana dashboards + datasource provisioning |
 | eval/ | evaluation runner + analysis |
+
+## Quick checks
+```sh
+make test     # simulator + eval pytest, grafana unit tests (no docker)
+make test-ha  # HA package: check_config + occupancy run (docker)
+make e2e      # simulator -> mosquitto -> HA -> InfluxDB -> Grafana + eval, throwaway containers (docker, ~7 min)
+```

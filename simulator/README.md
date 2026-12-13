@@ -1,6 +1,6 @@
 # simulator — Pico W simulator
 
-Python stand-in for the firmware. Implements the device side of [`docs/CONTRACT.md`](../docs/CONTRACT.md) v1 and writes ground-truth / timing CSVs for `eval/`.
+Python stand-in for the firmware. Implements the device side of [`docs/CONTRACT.md`](../docs/CONTRACT.md) v1.1 and writes ground-truth / timing CSVs for `eval/`.
 
 ## Setup
 ```sh
@@ -24,7 +24,7 @@ python -m simulator --scenario dropout --rate 1 --test --duration 120
 | `--mode` | `compact` (QoS 0) / `verbose` (QoS 1) |
 | `--duration` | wall-clock seconds |
 | `--test` | start with test mode on (record echo RTT) |
-| `--avg-n` | moving-average window (default 5) |
+| `--avg-n` | moving-average window (default 5, clamped 1–32) |
 | `--seed` | RNG seed (noise + visit schedule); same seed ⇒ same ground truth |
 | `--speed` | scenario-time multiplier; 4 ⇒ curves run 4× faster than wall clock |
 | `--out` | output dir (default `simulator/runs/<scenario>-<timestamp>/`, gitignored) |
@@ -42,17 +42,17 @@ A **retained** `config/set` on the broker overrides the CLI flags as soon as the
 | `dropout` | `cat_arrives` + network down 20 s of every 60 s (socket killed ⇒ broker fires LWT `offline`, then reconnect ⇒ `online`) | `arrive` @30 s |
 
 ## Contract behaviour
-- `state`: `{"seq","t"}` compact / + `raw,p,rssi,up` verbose; `t` = mean of last `avg_n` raw samples, 2 decimals; seq uint32 from 0, +1 per published reading.
+- `state`: `{"seq","t"}` compact / + `raw,p,rssi,up` verbose; `t` = mean of last `avg_n` raw samples, 2 decimals; seq uint32 from 0, +1 per reading *taken* (also while offline, so a dropout shows as a seq gap). Simplification vs firmware: the simulator takes one sample per publish tick (the Pico samples every 2 s), so `avg_n` averages over publish ticks.
 - `availability`: `online` retained on (re)connect; LWT `offline` (retained, QoS 1); clean shutdown publishes `offline` too.
 - `led/set` `ON`/`OFF` → logged + `led/state` retained confirm. Invalid commands ignored.
-- `config/set` merged live (missing keys keep value, invalid values ignored): `interval_s`, `mode` (switches QoS), `test`, `avg_n`.
+- `config/set` merged live (missing keys keep value, invalid values ignored, empty payload = cleared retained message, ignored): `interval_s`, `mode` (switches QoS), `test`, `avg_n` (clamped 1–32).
 - `echo` `{"seq"}` matched to the publish time of that seq ⇒ RTT row.
 
 ## Output files (`--out` dir)
 | file | columns | notes |
 |---|---|---|
 | `ground_truth.csv` | `wall_ts,sim_t,event` | `event` ∈ `arrive`/`leave`; `wall_ts` = run start + sim_t/speed. **Use for occupancy accuracy.** Written before the run. |
-| `readings.csv` | `wall_ts,sim_t,seq,raw_t,avg_t,true_t,occupied,published,mode,qos,interval_s` | one row per reading; `seq` empty and `published=0` while offline |
+| `readings.csv` | `wall_ts,sim_t,seq,raw_t,avg_t,true_t,occupied,published,mode,qos,interval_s` | one row per reading taken; `published=0` while offline (that `seq` is never sent) |
 | `rtt.csv` | `seq,publish_ts,echo_ts,rtt_ms` | only when test mode on |
 | `network.csv` | `wall_ts,sim_t,event` | `drop` / `reconnect` (dropout) |
 | `led.csv` | `wall_ts,command` | received `led/set` |

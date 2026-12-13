@@ -1,0 +1,8 @@
+# Pin the lint rule set: ruff >= 0.17 enables a much larger default selection.
+# Classic pyflakes + pycodestyle errors; one-line `a; b` statements are an accepted style here.
+target-version = "py311"
+line-length = 120
+
+[lint]
+select = ["E4", "E7", "E9", "F"]
+ignore = ["E701", "E702", "E741"]

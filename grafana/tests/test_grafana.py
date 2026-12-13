@@ -1,5 +1,9 @@
 """Stdlib unit tests: python3 -m unittest discover -s grafana/tests"""
-import json, os, re, sys, unittest
+import json
+import os
+import re
+import sys
+import unittest
 HERE = os.path.dirname(__file__)
 sys.path.insert(0, os.path.dirname(HERE))
 import seed_influx as s  # noqa: E402

@@ -31,7 +31,7 @@ jobs:
         if: steps.detect.outputs.present == 'true'
         run: |
           d=${{ matrix.component }}
-          python -m pip install --upgrade pip ruff pytest
+          python -m pip install --upgrade pip 'ruff==0.17.7' pytest
           if [ -f "$d/requirements.txt" ]; then pip install -r "$d/requirements.txt"; fi
           if [ -f "$d/requirements-dev.txt" ]; then pip install -r "$d/requirements-dev.txt"; fi
           if [ -f "$d/pyproject.toml" ]; then pip install -e "$d"; fi
@@ -41,6 +41,16 @@ jobs:
       - name: Pytest
         if: steps.detect.outputs.tests == 'true'
         run: python -m pytest -q ${{ matrix.component }}
+
+  grafana:
+    name: grafana unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m unittest discover -s grafana/tests
 
   stack-smoke:
     name: mosquitto auth + contract smoke test

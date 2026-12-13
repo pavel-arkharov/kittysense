@@ -30,13 +30,22 @@ YAML
 cp "$HA_DIR/influxdb.yaml" "$CFG/influxdb.yaml"
 # dummy secrets from the template (influx host unreachable; that's fine)
 cp "$HA_DIR/secrets.yaml.example" "$CFG/secrets.yaml"
-# test copy: short holds, test mode on so echo signals readiness
-sed -e 's/initial: 30$/initial: 3/' -e 's/initial: 120$/initial: 3/' \
-    "$HA_DIR/packages/kittysense.yaml" > "$CFG/packages/kittysense.yaml"
-python3 - "$CFG/packages/kittysense.yaml" <<'PY'
-import sys; p=sys.argv[1]; s=open(p).read()
-s=s.replace('  kittysense_test_mode:\n    name:', '  kittysense_test_mode:\n    initial: true\n    name:')
-open(p,'w').write(s)
+# test copy: short holds (pinned with `initial`, seeding of defaults disabled),
+# contract thresholds, test mode on so echo signals readiness
+python3 - "$HA_DIR/packages/kittysense.yaml" "$CFG/packages/kittysense.yaml" <<'PY'
+import sys; s=open(sys.argv[1]).read()
+def pin(key, extra):
+    global s
+    old = f'  {key}:\n    name:'
+    assert old in s, key
+    s = s.replace(old, f'  {key}:\n    {extra}\n    name:')
+pin('kittysense_t_on', 'initial: 27.0')
+pin('kittysense_t_off', 'initial: 25.5')
+pin('kittysense_hold_on_s', 'initial: 3')
+pin('kittysense_hold_off_s', 'initial: 3')
+pin('kittysense_defaults_seeded', 'initial: true')
+pin('kittysense_test_mode', 'initial: true')
+open(sys.argv[2], 'w').write(s)
 PY
 # pre-seeded MQTT config entry (broker is UI-only in modern HA)
 cat > "$CFG/.storage/core.config_entries" <<'JSON'
