@@ -1,0 +1,10 @@
+# Minimal HA config for local testing of the ha/ package (compose profile `ha`).
+# ../ha is mounted read-only at /config/kittysense, so `!secret` lookups from the
+# package resolve to ha/secrets.yaml (copy from ha/secrets.yaml.example).
+# The MQTT integration is UI-only: add it once in the UI with broker host
+# `mosquitto`, port 1883, and MQTT_USER / MQTT_PASS from .env.
+default_config:
+
+homeassistant:
+  name: kittysense-dev
+  packages: !include_dir_named kittysense/packages

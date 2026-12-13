@@ -1,0 +1,81 @@
+# kittysense local dev stack. Run from repo root via `make up`, or:
+#   docker compose -f stack/docker-compose.yml --env-file .env up -d
+# Profiles: ha, influx, grafana (grafana also starts influxdb).
+name: kittysense
+
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2
+    container_name: kittysense-mosquitto
+    restart: unless-stopped
+    ports:
+      - "${MQTT_PORT:-1883}:1883"
+      - "${MQTT_WS_PORT:-9001}:9001"
+    environment:
+      MQTT_USER: ${MQTT_USER:?set MQTT_USER in .env}
+      MQTT_PASS: ${MQTT_PASS:?set MQTT_PASS in .env}
+    volumes:
+      - ./mosquitto/config:/mosquitto/config
+      - mosquitto-data:/mosquitto/data
+    healthcheck:
+      test: ["CMD-SHELL", "mosquitto_sub -h localhost -u \"$$MQTT_USER\" -P \"$$MQTT_PASS\" -t '$$SYS/broker/version' -C 1 -W 3 >/dev/null"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  homeassistant:
+    profiles: ["ha"]
+    image: ghcr.io/home-assistant/home-assistant:stable
+    container_name: kittysense-ha
+    depends_on:
+      mosquitto:
+        condition: service_healthy
+    ports:
+      - "${HA_PORT:-8123}:8123"
+    environment:
+      TZ: ${TZ:-Europe/Helsinki}
+    volumes:
+      - ha-config:/config
+      - ./ha/configuration.yaml:/config/configuration.yaml:ro
+      - ../ha:/config/kittysense:ro          # ticket C: packages/ + secrets.yaml
+
+  influxdb:
+    profiles: ["influx", "grafana"]
+    image: influxdb:2
+    container_name: kittysense-influxdb
+    ports:
+      - "${LOCAL_INFLUX_PORT:-8086}:8086"
+    environment:
+      DOCKER_INFLUXDB_INIT_MODE: setup
+      DOCKER_INFLUXDB_INIT_USERNAME: ${LOCAL_INFLUX_USER:-kittysense}
+      DOCKER_INFLUXDB_INIT_PASSWORD: ${LOCAL_INFLUX_PASSWORD:-}
+      DOCKER_INFLUXDB_INIT_ORG: ${LOCAL_INFLUX_ORG:-kittysense}
+      DOCKER_INFLUXDB_INIT_BUCKET: ${INFLUX_BUCKET:-kittysense}
+      DOCKER_INFLUXDB_INIT_ADMIN_TOKEN: ${LOCAL_INFLUX_TOKEN:-}
+    volumes:
+      - influx-data:/var/lib/influxdb2
+
+  grafana:
+    profiles: ["grafana"]
+    image: grafana/grafana-oss:latest
+    container_name: kittysense-grafana
+    depends_on: [influxdb]
+    ports:
+      - "${GRAFANA_PORT:-3000}:3000"
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${LOCAL_GRAFANA_PASSWORD:-}
+      # for grafana/ provisioning (ticket D) to reference as $${INFLUX_*}
+      INFLUX_URL: http://influxdb:8086
+      INFLUX_ORG: ${LOCAL_INFLUX_ORG:-kittysense}
+      INFLUX_BUCKET: ${INFLUX_BUCKET:-kittysense}
+      INFLUX_TOKEN: ${LOCAL_INFLUX_TOKEN:-}
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ../grafana/provisioning:/etc/grafana/provisioning:ro   # ticket D
+      - ../grafana/dashboards:/var/lib/grafana/dashboards:ro   # ticket D
+
+volumes:
+  mosquitto-data:
+  ha-config:
+  influx-data:
+  grafana-data:
