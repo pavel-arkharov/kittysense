@@ -19,8 +19,11 @@ jobs:
           ctest --test-dir build-host --output-on-failure
 
   build-uf2:
-    runs-on: ubuntu-latest
+    # pico-sdk 2.1.1's host tools (pioasm) miss <cstdint> and fail with the
+    # newer host GCC on ubuntu-latest; 22.04's GCC 11 builds them fine.
+    runs-on: ubuntu-22.04
     strategy:
+      fail-fast: false
       matrix:
         sensor: [fake, bmp280]
     steps:
