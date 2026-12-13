@@ -1,0 +1,57 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  python:
+    name: lint + pytest (${{ matrix.component }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        component: [simulator, eval]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Detect component
+        id: detect
+        run: |
+          d=${{ matrix.component }}
+          if [ -d "$d" ] && find "$d" -name '*.py' | grep -q .; then echo "present=true" >> "$GITHUB_OUTPUT"
+          else echo "present=false" >> "$GITHUB_OUTPUT"; echo "::notice::$d/ has no Python code yet - skipping"; fi
+          if [ -d "$d" ] && find "$d" \( -name 'test_*.py' -o -name '*_test.py' \) | grep -q .; then echo "tests=true" >> "$GITHUB_OUTPUT"
+          else echo "tests=false" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/setup-python@v5
+        if: steps.detect.outputs.present == 'true'
+        with:
+          python-version: "3.11"
+      - name: Install
+        if: steps.detect.outputs.present == 'true'
+        run: |
+          d=${{ matrix.component }}
+          python -m pip install --upgrade pip ruff pytest
+          if [ -f "$d/requirements.txt" ]; then pip install -r "$d/requirements.txt"; fi
+          if [ -f "$d/requirements-dev.txt" ]; then pip install -r "$d/requirements-dev.txt"; fi
+          if [ -f "$d/pyproject.toml" ]; then pip install -e "$d"; fi
+      - name: Lint (ruff)
+        if: steps.detect.outputs.present == 'true'
+        run: ruff check ${{ matrix.component }}
+      - name: Pytest
+        if: steps.detect.outputs.tests == 'true'
+        run: python -m pytest -q ${{ matrix.component }}
+
+  stack-smoke:
+    name: mosquitto auth + contract smoke test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Throwaway credentials
+        run: |
+          echo "MQTT_USER=ci" > .env
+          echo "MQTT_PASS=$(openssl rand -hex 16)" >> .env
+      - run: make up
+      - run: make smoke
+      - if: always()
+        run: make down
