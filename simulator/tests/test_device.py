@@ -1,0 +1,78 @@
+"""Device logic without a broker (MQTT client publish is stubbed)."""
+import csv
+import json
+
+from simulator import payload as P
+from simulator.device import SimDevice
+from simulator.scenarios import make
+
+
+class FakeClient:
+    def __init__(self):
+        self.pubs = []
+
+    def publish(self, topic, body, qos=0, retain=False):
+        self.pubs.append((topic, body, qos, retain))
+
+
+def dev(tmp_path, scenario="cat_arrives", **cfg):
+    d = SimDevice(make(scenario), P.Config(**cfg), tmp_path, host="x", port=1)
+    d.c = FakeClient()
+    d.connected.set()
+    return d
+
+
+def rows(path):
+    with open(path) as f:
+        return list(csv.DictReader(f))
+
+
+def test_step_publishes_seq_and_logs(tmp_path):
+    d = dev(tmp_path, mode="verbose", test=True)
+    for t in (0, 10, 20):
+        d.step(t)
+    states = [p for p in d.c.pubs if p[0] == P.T_STATE]
+    assert [json.loads(b)["seq"] for _, b, _, _ in states] == [0, 1, 2]
+    assert all(q == 1 for _, _, q, _ in states)
+    assert set(json.loads(states[-1][1])) == {"seq", "t", "raw", "p", "rssi", "up"}
+    d.handle_echo(b'{"seq": 1}', d.pub_ts[1] + 0.05)
+    d.handle_config(b'{"mode": "compact", "avg_n": 2}')
+    d.step(30)
+    assert d.c.pubs[-1][2] == 0 and set(json.loads(d.c.pubs[-1][1])) == {"seq", "t"}
+    for f in (d.readings, d.rtt):
+        f.close()
+    r = rows(tmp_path / "rtt.csv")
+    assert r[0]["seq"] == "1" and abs(float(r[0]["rtt_ms"]) - 50) < 1
+    rd = rows(tmp_path / "readings.csv")
+    assert [x["seq"] for x in rd] == ["0", "1", "2", "3"]
+    assert rd[-1]["mode"] == "compact"
+
+
+def test_led_set_publishes_retained_state(tmp_path):
+    d = dev(tmp_path)
+    d.handle_led("on", 1.0)
+    d.handle_led("BLINK", 2.0)
+    assert d.c.pubs == [(P.T_LED_STATE, "ON", 1, True)]
+    assert d.led == "ON"
+
+
+def test_offline_reading_not_published(tmp_path):
+    d = dev(tmp_path)
+    d.online = False
+    d.connected.clear()
+    d.sc.online = lambda t: False
+    d.step(0)
+    assert not d.c.pubs and d.seq == 0
+    d.readings.close()
+    assert rows(tmp_path / "readings.csv")[0]["published"] == "0"
+
+
+def test_ground_truth_csv(tmp_path):
+    d = dev(tmp_path, scenario="visits")
+    d.speed = 10
+    d._write_ground_truth(1000.0, 600)
+    gt = rows(tmp_path / "ground_truth.csv")
+    assert gt and all(float(r["sim_t"]) <= 6000 for r in gt)
+    r0 = gt[0]
+    assert abs(float(r0["wall_ts"]) - (1000.0 + float(r0["sim_t"]) / 10)) < 1e-3
+    assert json.loads((tmp_path / "meta.json").read_text())["scenario"] == "visits"
