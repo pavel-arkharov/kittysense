@@ -1,0 +1,13 @@
+# Host unit tests (no Pico SDK, no hardware): cmake -S tests -B build-host && ctest
+cmake_minimum_required(VERSION 3.13)
+project(kittysense_host_tests CXX)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+enable_testing()
+set(SRC ${CMAKE_CURRENT_LIST_DIR}/../src)
+foreach(t test_moving_average test_payload test_bmp280)
+  add_executable(${t} ${t}.cpp ${SRC}/payload.cpp ${SRC}/bmp280_compensation.cpp)
+  target_include_directories(${t} PRIVATE ${SRC})
+  target_compile_options(${t} PRIVATE -Wall -Wextra -Werror)
+  add_test(NAME ${t} COMMAND ${t})
+endforeach()

@@ -1,0 +1,45 @@
+name: firmware
+on:
+  push:
+    paths: ["firmware/**", ".github/workflows/firmware.yml"]
+  pull_request:
+    paths: ["firmware/**", ".github/workflows/firmware.yml"]
+  workflow_dispatch:
+
+jobs:
+  host-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and run host tests
+        working-directory: firmware
+        run: |
+          cmake -S tests -B build-host
+          cmake --build build-host -j
+          ctest --test-dir build-host --output-on-failure
+
+  build-uf2:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        sensor: [fake, bmp280]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: carlosperate/arm-none-eabi-gcc-action@v1
+        with:
+          release: "13.2.Rel1"
+      - name: Fetch pico-sdk 2.1.1
+        run: |
+          git clone --depth 1 --branch 2.1.1 https://github.com/raspberrypi/pico-sdk.git "$RUNNER_TEMP/pico-sdk"
+          git -C "$RUNNER_TEMP/pico-sdk" submodule update --init --depth 1
+          echo "PICO_SDK_PATH=$RUNNER_TEMP/pico-sdk" >> "$GITHUB_ENV"
+      - name: Build
+        working-directory: firmware
+        run: |
+          cmake -S . -B build-${{ matrix.sensor }} -DPICO_BOARD=pico_w -DSENSOR=${{ matrix.sensor }}
+          cmake --build build-${{ matrix.sensor }} -j
+          ls -l build-${{ matrix.sensor }}/*.uf2
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kittysense-${{ matrix.sensor }}-uf2
+          path: firmware/build-${{ matrix.sensor }}/kittysense-${{ matrix.sensor }}.uf2
