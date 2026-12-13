@@ -1,0 +1,21 @@
+# InfluxDB v2 export filter for kittysense (contract: bucket `kittysense`).
+#
+# Since HA 2026.x the InfluxDB *connection* (api_version, host, port, ssl,
+# token, organization, bucket) is configured in the UI only
+# (Settings > Devices & services > Add integration > InfluxDB); YAML keys for
+# it are rejected. Only the filter/tag options below remain YAML.
+# Use the kittysense_influxdb_* values from secrets.yaml in that UI dialog.
+#
+# Include from configuration.yaml:
+#   influxdb: !include influxdb.yaml
+# If configuration.yaml already has an `influxdb:` block, merge the
+# `include` below into it instead (only one block is allowed).
+#
+# measurement = unit of measurement (°C, dBm, hPa); unit-less entities
+# (binary_sensor occupancy, seq) fall back to measurement = entity_id.
+include:
+  entity_globs:
+    - sensor.kittysense_*
+    - binary_sensor.kittysense_*
+tags:
+  source: kittysense
