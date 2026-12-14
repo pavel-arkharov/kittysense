@@ -1,10 +1,9 @@
-"""Simulated Pico W: implements the device side of docs/CONTRACT.md v1.1."""
+"""Simulated Pico W: implements the device side of docs/CONTRACT.md v1.2."""
 from __future__ import annotations
 
 import csv
 import json
 import logging
-import os
 import random
 import threading
 import time
@@ -37,7 +36,11 @@ class CsvLog:
 class SimDevice:
     def __init__(self, scenario: Scenario, cfg: P.Config, out_dir: Path, *,
                  host: str, port: int, user: str | None = None, password: str | None = None,
-                 speed: float = 1.0, client_id: str | None = None):
+                 speed: float = 1.0, client_id: str | None = None,
+                 device: str = P.DEFAULT_DEVICE):
+        self.device = device
+        self.t = P.Topics(device)  # validates the device id
+        self.client_id = client_id or P.client_id(device)
         self.sc, self.cfg, self.speed = scenario, cfg, speed
         self.out = out_dir
         self.out.mkdir(parents=True, exist_ok=True)
@@ -59,10 +62,10 @@ class SimDevice:
         self.ledlog = CsvLog(out_dir / "led.csv", ["wall_ts", "command"])
 
         self.c = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2,
-                             client_id=client_id or f"kittysense-sim-{os.getpid()}")
+                             client_id=self.client_id)
         if user:
             self.c.username_pw_set(user, password or None)
-        self.c.will_set(P.T_AVAIL, "offline", qos=1, retain=True)
+        self.c.will_set(self.t.avail, "offline", qos=1, retain=True)
         self.c.on_connect = self._on_connect
         self.c.on_disconnect = self._on_disconnect
         self.c.on_message = self._on_message
@@ -73,9 +76,9 @@ class SimDevice:
             log.error("connect failed: %s", rc)
             return
         log.info("connected to %s:%s", self.host, self.port)
-        c.publish(P.T_AVAIL, "online", qos=1, retain=True)
-        c.publish(P.T_LED_STATE, self.led, qos=1, retain=True)
-        c.subscribe([(P.T_LED_SET, 1), (P.T_CONFIG, 1), (P.T_ECHO, 0)])
+        c.publish(self.t.avail, "online", qos=1, retain=True)
+        c.publish(self.t.led_state, self.led, qos=1, retain=True)
+        c.subscribe([(self.t.led_set, 1), (self.t.config, 1), (self.t.echo, 0)])
         self.connected.set()
 
     def _on_disconnect(self, c, ud, flags, rc, props=None):
@@ -85,11 +88,11 @@ class SimDevice:
     def _on_message(self, c, ud, msg):
         now = time.time()
         try:
-            if msg.topic == P.T_ECHO:
+            if msg.topic == self.t.echo:
                 self.handle_echo(msg.payload, now)
-            elif msg.topic == P.T_LED_SET:
+            elif msg.topic == self.t.led_set:
                 self.handle_led(msg.payload.decode().strip(), now)
-            elif msg.topic == P.T_CONFIG:
+            elif msg.topic == self.t.config:
                 self.handle_config(msg.payload)
         except Exception as e:  # never let a bad message kill the loop
             log.warning("bad message on %s: %r (%s)", msg.topic, msg.payload[:200], e)
@@ -111,7 +114,7 @@ class SimDevice:
         self.led = cmd
         log.info("LED -> %s", cmd)
         self.ledlog.row(f"{now:.6f}", cmd)
-        self.c.publish(P.T_LED_STATE, cmd, qos=1, retain=True)
+        self.c.publish(self.t.led_state, cmd, qos=1, retain=True)
 
     def handle_config(self, raw: bytes) -> None:
         changed = self.cfg.apply(raw)
@@ -175,7 +178,7 @@ class SimDevice:
                 self.pub_ts[seq] = now
                 if len(self.pub_ts) > 10000:  # bound memory if echoes never come
                     self.pub_ts.pop(next(iter(self.pub_ts)))
-            self.c.publish(P.T_STATE, body, qos=self.cfg.qos)
+            self.c.publish(self.t.state, body, qos=self.cfg.qos)
         self.readings.row(f"{now:.6f}", f"{sim_t:.3f}", seq, f"{s.t:.3f}", f"{avg:.3f}",
                           f"{truth:.3f}", int(s.occupied), int(published),
                           self.cfg.mode, self.cfg.qos, self.cfg.interval_s)
@@ -203,7 +206,7 @@ class SimDevice:
 
     def shutdown(self) -> None:
         if self.online and self.connected.is_set():
-            self.c.publish(P.T_AVAIL, "offline", qos=1, retain=True).wait_for_publish(2)
+            self.c.publish(self.t.avail, "offline", qos=1, retain=True).wait_for_publish(2)
             self.c.disconnect()
         self.c.loop_stop()
         for f in (self.readings, self.rtt, self.netlog, self.ledlog):
@@ -219,6 +222,7 @@ class SimDevice:
                     w.writerow([f"{start + ev_t / self.speed:.6f}", f"{ev_t:.3f}", ev])
         meta = {"scenario": self.sc.name, "seed": self.sc.seed, "speed": self.speed,
                 "start_ts": start, "duration_s": duration_s,
-                "initial_config": vars(self.cfg).copy(), "device": P.DEVICE,
-                "contract": "v1.1"}
+                "initial_config": vars(self.cfg).copy(), "device": self.device,
+                "client_id": self.client_id,
+                "contract": "v1.2"}
         (self.out / "meta.json").write_text(json.dumps(meta, indent=2))

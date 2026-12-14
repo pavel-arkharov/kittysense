@@ -1,0 +1,368 @@
+# kittysense — Home Assistant package for ONE bed device (contract v1.2, docs/CONTRACT.md)
+#
+# Template for ha/generate.py: every at-DEV-at token becomes the device id.
+# Edit the template, then run `python3 ha/generate.py`; never edit the generated
+# ha/packages/kittysense_<device>.yaml files by hand.
+#
+# Loaded via configuration.yaml:
+#   homeassistant:
+#     packages: !include_dir_named packages
+# Needs ha/packages/kittysense_common.yaml too (notify switch, any-bed sensor).
+#
+# Requires: MQTT integration (UI-configured broker). Telegram is optional and
+# gated by input_boolean.kittysense_notify_enabled (off by default).
+# This file: device @DEV@; entity ids kittysense_@DEV@_* (from the names).
+# unique_ids carry a `v12` marker so an install upgraded from the v1.1 package
+# (unique_ids kittysense_bed1_*) gets the new entity ids, not the old ones.
+
+# ---------------------------------------------------------------------------
+# MQTT entities
+# ---------------------------------------------------------------------------
+mqtt:
+  sensor:
+    - name: "Kittysense @DEV@ temperature"
+      unique_id: kittysense_v12_@DEV@_temperature
+      state_topic: "kittysense/@DEV@/state"
+      value_template: "{{ value_json.t }}"
+      unit_of_measurement: "°C"
+      device_class: temperature
+      state_class: measurement
+      suggested_display_precision: 2
+      json_attributes_topic: "kittysense/@DEV@/state"
+      availability_topic: "kittysense/@DEV@/availability"
+      payload_available: "online"
+      payload_not_available: "offline"
+
+    - name: "Kittysense @DEV@ seq"
+      unique_id: kittysense_v12_@DEV@_seq
+      state_topic: "kittysense/@DEV@/state"
+      value_template: "{{ value_json.seq }}"
+      entity_category: diagnostic
+      availability_topic: "kittysense/@DEV@/availability"
+
+    # rssi / p are only present in verbose mode: keep the last value otherwise.
+    - name: "Kittysense @DEV@ rssi"
+      unique_id: kittysense_v12_@DEV@_rssi
+      state_topic: "kittysense/@DEV@/state"
+      value_template: "{{ value_json.rssi if value_json.rssi is defined else (this.state if this.state | is_number else None) }}"
+      unit_of_measurement: "dBm"
+      device_class: signal_strength
+      state_class: measurement
+      entity_category: diagnostic
+      availability_topic: "kittysense/@DEV@/availability"
+
+    - name: "Kittysense @DEV@ pressure"
+      unique_id: kittysense_v12_@DEV@_pressure
+      state_topic: "kittysense/@DEV@/state"
+      value_template: "{{ value_json.p if value_json.p is defined else (this.state if this.state | is_number else None) }}"
+      unit_of_measurement: "hPa"
+      device_class: atmospheric_pressure
+      state_class: measurement
+      entity_category: diagnostic
+      availability_topic: "kittysense/@DEV@/availability"
+
+  binary_sensor:
+    - name: "Kittysense @DEV@ online"
+      unique_id: kittysense_v12_@DEV@_online
+      state_topic: "kittysense/@DEV@/availability"
+      payload_on: "online"
+      payload_off: "offline"
+      device_class: connectivity
+      entity_category: diagnostic
+
+  switch:
+    # Manual LED control; automations also drive led/set on occupancy change.
+    - name: "Kittysense @DEV@ led"
+      unique_id: kittysense_v12_@DEV@_led
+      command_topic: "kittysense/@DEV@/led/set"
+      state_topic: "kittysense/@DEV@/led/state"
+      payload_on: "ON"
+      payload_off: "OFF"
+      qos: 1
+      retain: false
+      availability_topic: "kittysense/@DEV@/availability"
+
+# ---------------------------------------------------------------------------
+# Helpers
+# ---------------------------------------------------------------------------
+# Threshold/hold helpers have NO `initial:`, so UI changes survive restarts
+# (HA restores the last value). The contract defaults (T_on 27.0, T_off 25.5,
+# hold_on_s 30, hold_off_s 120) are written by kittysense_@DEV@_seed_defaults.
+input_number:
+  kittysense_@DEV@_t_on:
+    name: "Kittysense @DEV@ T_on"
+    min: 15
+    max: 40
+    step: 0.1
+    unit_of_measurement: "°C"
+    mode: box
+  kittysense_@DEV@_t_off:
+    name: "Kittysense @DEV@ T_off"
+    min: 15
+    max: 40
+    step: 0.1
+    unit_of_measurement: "°C"
+    mode: box
+  kittysense_@DEV@_hold_on_s:
+    name: "Kittysense @DEV@ hold_on_s"
+    min: 0
+    max: 3600
+    step: 1
+    unit_of_measurement: "s"
+    mode: box
+  kittysense_@DEV@_hold_off_s:
+    name: "Kittysense @DEV@ hold_off_s"
+    min: 0
+    max: 3600
+    step: 1
+    unit_of_measurement: "s"
+    mode: box
+  kittysense_@DEV@_avg_n:
+    name: "Kittysense @DEV@ avg_n"
+    min: 1
+    max: 32       # contract: device clamps to 1..32
+    step: 1
+    initial: 5
+    mode: box
+
+input_boolean:
+  # Set once the contract defaults were written to the threshold/hold helpers.
+  kittysense_@DEV@_defaults_seeded:
+    name: "Kittysense @DEV@ defaults seeded (internal)"
+    icon: mdi:check-decagram
+  # Internal occupancy latch; binary_sensor.kittysense_@DEV@_occupied mirrors it.
+  kittysense_@DEV@_occupied_latch:
+    name: "Kittysense @DEV@ occupied latch (internal)"
+    icon: mdi:lock
+  kittysense_@DEV@_test_mode:
+    name: "Kittysense @DEV@ test mode (echo)"
+    icon: mdi:timer-sync
+
+input_select:
+  kittysense_@DEV@_rate:
+    name: "Kittysense @DEV@ rate (interval_s)"
+    options: ["10", "1"]
+    initial: "10"
+    icon: mdi:timer
+  kittysense_@DEV@_mode:
+    name: "Kittysense @DEV@ payload mode"
+    options: ["compact", "verbose"]
+    initial: "compact"
+    icon: mdi:code-json
+
+# ---------------------------------------------------------------------------
+# Occupancy entity (what InfluxDB/Grafana and users see)
+# ---------------------------------------------------------------------------
+template:
+  - binary_sensor:
+      - name: "Kittysense @DEV@ occupied"
+        unique_id: kittysense_v12_@DEV@_occupied
+        device_class: occupancy
+        state: "{{ is_state('input_boolean.kittysense_@DEV@_occupied_latch', 'on') }}"
+
+# ---------------------------------------------------------------------------
+# Automations
+# ---------------------------------------------------------------------------
+automation:
+  # Hysteresis + hold. Template triggers with templated `for:` re-read the hold
+  # helpers each time the condition becomes true, so holds are dynamic.
+  - id: kittysense_@DEV@_occupancy_hysteresis
+    alias: "Kittysense @DEV@: occupancy hysteresis"
+    mode: queued
+    trigger:
+      - platform: template
+        id: "on"
+        value_template: >-
+          {{ states('sensor.kittysense_@DEV@_temperature') | is_number and
+             states('sensor.kittysense_@DEV@_temperature') | float >=
+             states('input_number.kittysense_@DEV@_t_on') | float(27) }}
+        for:
+          seconds: "{{ states('input_number.kittysense_@DEV@_hold_on_s') | int(30) }}"
+      - platform: template
+        id: "off"
+        value_template: >-
+          {{ states('sensor.kittysense_@DEV@_temperature') | is_number and
+             states('sensor.kittysense_@DEV@_temperature') | float <=
+             states('input_number.kittysense_@DEV@_t_off') | float(25.5) }}
+        for:
+          seconds: "{{ states('input_number.kittysense_@DEV@_hold_off_s') | int(120) }}"
+    action:
+      - choose:
+          - conditions: "{{ trigger.id == 'on' }}"
+            sequence:
+              - service: input_boolean.turn_on
+                target: { entity_id: input_boolean.kittysense_@DEV@_occupied_latch }
+          - conditions: "{{ trigger.id == 'off' }}"
+            sequence:
+              - service: input_boolean.turn_off
+                target: { entity_id: input_boolean.kittysense_@DEV@_occupied_latch }
+
+  # On change: publish occupancy (retained), LED, Telegram.
+  - id: kittysense_@DEV@_occupancy_changed
+    alias: "Kittysense @DEV@: occupancy changed"
+    mode: queued
+    trigger:
+      - platform: state
+        entity_id: binary_sensor.kittysense_@DEV@_occupied
+        from: ["on", "off"]
+        to: ["on", "off"]
+    variables:
+      occupied: "{{ trigger.to_state.state == 'on' }}"
+    action:
+      - service: mqtt.publish
+        data:
+          topic: "kittysense/@DEV@/occupancy"
+          payload: "{{ 'occupied' if occupied else 'vacant' }}"
+          qos: 1
+          retain: true
+      - service: mqtt.publish
+        data:
+          topic: "kittysense/@DEV@/led/set"
+          payload: "{{ 'ON' if occupied else 'OFF' }}"
+          qos: 1
+          retain: false
+      - if:
+          - condition: state
+            entity_id: input_boolean.kittysense_notify_enabled
+            state: "on"
+        then:
+          - service: telegram_bot.send_message
+            continue_on_error: true
+            data:
+              target: !secret kittysense_telegram_chat_id
+              message: >-
+                Kittysense: @DEV@ is {{ 'OCCUPIED' if occupied else 'VACANT' }}
+                ({{ states('sensor.kittysense_@DEV@_temperature') }} °C)
+
+  # Seed the contract defaults once. Runs on HA start, after any automation
+  # reload (package added with a YAML reload instead of a restart) and every
+  # minute, so a missed start event can never leave the helpers at their
+  # minimums. Writes only while the values still look fresh (T_on <= T_off: a
+  # new input_number without `initial` starts at its min, 15/15/0/0); if they
+  # hold real values (e.g. the seeded flag was lost) it only sets the flag.
+  # To go back to the defaults, type them into the helpers.
+  - id: kittysense_@DEV@_seed_defaults
+    alias: "Kittysense @DEV@: seed default thresholds"
+    mode: single
+    max_exceeded: silent
+    trigger:
+      - platform: homeassistant
+        event: start
+      - platform: event
+        event_type: automation_reloaded
+      - platform: time_pattern
+        minutes: "/1"
+    condition:
+      - condition: state
+        entity_id: input_boolean.kittysense_@DEV@_defaults_seeded
+        state: "off"
+      - condition: template
+        value_template: >-
+          {{ states('input_number.kittysense_@DEV@_t_on') | is_number and
+             states('input_number.kittysense_@DEV@_t_off') | is_number }}
+    action:
+      - if:
+          - condition: template
+            value_template: >-
+              {{ states('input_number.kittysense_@DEV@_t_on') | float <=
+                 states('input_number.kittysense_@DEV@_t_off') | float }}
+        then:
+          - service: input_number.set_value
+            target: { entity_id: input_number.kittysense_@DEV@_t_on }
+            data: { value: 27.0 }
+          - service: input_number.set_value
+            target: { entity_id: input_number.kittysense_@DEV@_t_off }
+            data: { value: 25.5 }
+          - service: input_number.set_value
+            target: { entity_id: input_number.kittysense_@DEV@_hold_on_s }
+            data: { value: 30 }
+          - service: input_number.set_value
+            target: { entity_id: input_number.kittysense_@DEV@_hold_off_s }
+            data: { value: 120 }
+      - service: input_boolean.turn_on
+        target: { entity_id: input_boolean.kittysense_@DEV@_defaults_seeded }
+
+  # HA start: re-evaluate occupancy from the current temperature (no hold:
+  # >= T_on occupied, <= T_off vacant, in the band keep the restored latch),
+  # then republish the retained occupancy so tools always see HA's view.
+  - id: kittysense_@DEV@_startup
+    alias: "Kittysense @DEV@: startup (evaluate, republish)"
+    mode: single
+    trigger:
+      - platform: homeassistant
+        event: start
+    action:
+      # thresholds must hold real values (seeding runs on the same start event)
+      - wait_template: "{{ is_state('input_boolean.kittysense_@DEV@_defaults_seeded', 'on') }}"
+        timeout: "00:01:30"
+        continue_on_timeout: true
+      # MQTT state is not retained: give the device up to 30 s to send a reading.
+      - wait_template: "{{ states('sensor.kittysense_@DEV@_temperature') | is_number }}"
+        timeout: "00:00:30"
+        continue_on_timeout: true
+      - variables:
+          t: "{{ states('sensor.kittysense_@DEV@_temperature') }}"
+          t_on: "{{ states('input_number.kittysense_@DEV@_t_on') | float(27) }}"
+          t_off: "{{ states('input_number.kittysense_@DEV@_t_off') | float(25.5) }}"
+      - choose:
+          - conditions: "{{ t | is_number and t | float >= t_on }}"
+            sequence:
+              - service: input_boolean.turn_on
+                target: { entity_id: input_boolean.kittysense_@DEV@_occupied_latch }
+          - conditions: "{{ t | is_number and t | float <= t_off }}"
+            sequence:
+              - service: input_boolean.turn_off
+                target: { entity_id: input_boolean.kittysense_@DEV@_occupied_latch }
+      # read the latch (the binary_sensor template may not have re-rendered yet)
+      - service: mqtt.publish
+        data:
+          topic: "kittysense/@DEV@/occupancy"
+          payload: "{{ 'occupied' if is_state('input_boolean.kittysense_@DEV@_occupied_latch', 'on') else 'vacant' }}"
+          qos: 1
+          retain: true
+
+  # Test mode: answer every reading on echo with the same seq.
+  - id: kittysense_@DEV@_echo
+    alias: "Kittysense @DEV@: test-mode echo"
+    mode: parallel
+    max: 100
+    max_exceeded: silent
+    trigger:
+      - platform: mqtt
+        topic: "kittysense/@DEV@/state"
+    condition:
+      - condition: state
+        entity_id: input_boolean.kittysense_@DEV@_test_mode
+        state: "on"
+      - condition: template
+        value_template: "{{ trigger.payload_json is defined and trigger.payload_json.seq is defined }}"
+    action:
+      - service: mqtt.publish
+        data:
+          topic: "kittysense/@DEV@/echo"
+          payload: '{"seq": {{ trigger.payload_json.seq | int }}}'
+          qos: 0
+          retain: false
+
+  # Any config helper change -> publish full config (retained).
+  - id: kittysense_@DEV@_config_publish
+    alias: "Kittysense @DEV@: publish config"
+    mode: restart
+    trigger:
+      - platform: state
+        entity_id:
+          - input_select.kittysense_@DEV@_rate
+          - input_select.kittysense_@DEV@_mode
+          - input_boolean.kittysense_@DEV@_test_mode
+          - input_number.kittysense_@DEV@_avg_n
+    action:
+      - service: mqtt.publish
+        data:
+          topic: "kittysense/@DEV@/config/set"
+          qos: 1
+          retain: true
+          payload: >-
+            {"interval_s": {{ states('input_select.kittysense_@DEV@_rate') | int(10) }},
+             "mode": "{{ states('input_select.kittysense_@DEV@_mode') }}",
+             "test": {{ 'true' if is_state('input_boolean.kittysense_@DEV@_test_mode', 'on') else 'false' }},
+             "avg_n": {{ states('input_number.kittysense_@DEV@_avg_n') | int(5) }}}

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# End-to-end test: simulator -> mosquitto -> HA (ha/ package) -> InfluxDB -> Grafana, + eval.
+# End-to-end test: two simulators (bed1, bed2) -> mosquitto -> HA (ha/packages) -> InfluxDB -> Grafana, + eval.
 # Self-contained throwaway containers on a private network; never touches .env, the compose
 # stack or the live HA. Usage: stack/scripts/e2e.sh [--keep]   (see stack/README.md)
 set -euo pipefail
@@ -24,7 +24,7 @@ cleanup() {
   local rc=$?
   set +e
   docker logs "$ID-ha" > "$WORK/ha.log" 2>&1
-  [[ -n "${SIM_PID:-}" ]] && kill "$SIM_PID" 2>/dev/null
+  [[ -n "${SIM_PID:-}" ]] && kill $SIM_PID 2>/dev/null
   if [[ $KEEP -eq 0 ]]; then
     docker rm -f "$ID-mq" "$ID-ha" "$ID-influx" "$ID-grafana" >/dev/null 2>&1
     docker network rm "$NET" >/dev/null 2>&1
@@ -74,7 +74,7 @@ docker run -d --name "$ID-grafana" --network "$NET" -p "$GF_PORT:3000" \
   grafana/grafana-oss:latest >/dev/null
 
 # HA: the real package + influx filter (no test tweaks); MQTT pre-seeded as a config entry
-cp ha/packages/kittysense.yaml "$WORK/ha/packages/"
+cp ha/packages/*.yaml "$WORK/ha/packages/"
 cp ha/influxdb.yaml "$WORK/ha/influxdb.yaml"
 cp ha/secrets.yaml.example "$WORK/ha/secrets.yaml"
 cat > "$WORK/ha/configuration.yaml" <<'YAML'
@@ -112,12 +112,14 @@ log "HA onboarded (owner user e2e)"
 export MQTT_HOST=localhost MQTT_PORT="$MQ_PORT" MQTT_USER="$MQ_USER" MQTT_PASS="$MQ_PASS"
 export INFLUX_URL="http://localhost:$IFX_PORT" INFLUX_ORG=kittysense INFLUX_BUCKET=kittysense INFLUX_TOKEN="$IFX_TOKEN"
 
-log "1. contract defaults seeded on first start"
-seeded=1
-for kv in t_on=27.0 t_off=25.5 hold_on_s=30.0 hold_off_s=120.0; do
-  "${HAPY[@]}" wait "$HA" "$TOKEN" "input_number.kittysense_${kv%%=*}" "${kv#*=}" 60 >/dev/null || seeded=0
+log "1. contract defaults seeded on first start (both beds)"
+for bed in bed1 bed2; do
+  seeded=1
+  for kv in t_on=27.0 t_off=25.5 hold_on_s=30.0 hold_off_s=120.0; do
+    "${HAPY[@]}" wait "$HA" "$TOKEN" "input_number.kittysense_${bed}_${kv%%=*}" "${kv#*=}" 90 >/dev/null || seeded=0
+  done
+  check "HA seeded $bed T_on 27 / T_off 25.5 / holds 30 / 120 (no initial:)" test $seeded -eq 1
 done
-check "HA seeded T_on 27 / T_off 25.5 / holds 30 / 120 (no initial:)" test $seeded -eq 1
 
 log "2. InfluxDB integration via HA config-flow REST API"
 if entry="$("${HAPY[@]}" influx-flow "$HA" "$TOKEN" http://influxdb:8086 kittysense kittysense "$IFX_TOKEN")"; then
@@ -125,36 +127,59 @@ if entry="$("${HAPY[@]}" influx-flow "$HA" "$TOKEN" http://influxdb:8086 kittyse
 else fail "influxdb config flow"; fi
 
 call() { "${HAPY[@]}" call "$HA" "$TOKEN" "$1" "$2"; }
+# Influx was attached after HA started, so it has no "vacant" point yet and the first
+# occupied point would not count as a visit (Grafana "Visits per day" needs a 0 -> 1 edge).
+# A live HA has that history; give each bed one 'off' point (blip on -> off, before any simulator runs).
+for bed in bed1 bed2; do
+  call input_boolean.turn_on "{\"entity_id\":\"input_boolean.kittysense_${bed}_occupied_latch\"}"
+  sleep 1
+  call input_boolean.turn_off "{\"entity_id\":\"input_boolean.kittysense_${bed}_occupied_latch\"}"
+done
 # like a user in the UI: short holds, 1 s verbose, test mode (=> HA publishes config/set retained)
-call input_number.set_value '{"entity_id":"input_number.kittysense_hold_on_s","value":5}'
-call input_number.set_value '{"entity_id":"input_number.kittysense_hold_off_s","value":5}'
-call input_select.select_option '{"entity_id":"input_select.kittysense_rate","option":"1"}'
-call input_select.select_option '{"entity_id":"input_select.kittysense_mode","option":"verbose"}'
-call input_boolean.turn_on '{"entity_id":"input_boolean.kittysense_test_mode"}'
+for bed in bed1 bed2; do
+  call input_number.set_value "{\"entity_id\":\"input_number.kittysense_${bed}_hold_on_s\",\"value\":5}"
+  call input_number.set_value "{\"entity_id\":\"input_number.kittysense_${bed}_hold_off_s\",\"value\":5}"
+done
+call input_select.select_option '{"entity_id":"input_select.kittysense_bed1_rate","option":"1"}'
+call input_select.select_option '{"entity_id":"input_select.kittysense_bed1_mode","option":"verbose"}'
+call input_boolean.turn_on '{"entity_id":"input_boolean.kittysense_bed1_test_mode"}'
 sleep 2
 
 # ---------------------------------------------------------------- main run
 SEED=${E2E_SEED:-0}; SPEED=${E2E_SPEED:-10}; REC=${E2E_RECORD_S:-200}
 SIM1="$WORK/runs/sim-visits"
-log "3. simulator visits seed=$SEED speed=$SPEED + eval.run payload/verbose-qos1 for ${REC}s"
+SIM1B="$WORK/runs/sim-bed2-empty"
+log "3. bed1: simulator visits seed=$SEED speed=$SPEED + eval.run payload/verbose-qos1 for ${REC}s; bed2: empty_bed concurrently"
 T0=$(date +%s)
-"$PY" -m simulator --scenario visits --seed "$SEED" --speed "$SPEED" --rate 1 --mode verbose --test \
+"$PY" -m simulator --device bed1 --scenario visits --seed "$SEED" --speed "$SPEED" --rate 1 --mode verbose --test \
   --duration $((REC + 15)) --out "$SIM1" --env /dev/null > "$WORK/sim-visits.log" 2>&1 &
 SIM_PID=$!
+"$PY" -m simulator --device bed2 --scenario empty_bed --rate 1 --mode verbose \
+  --duration $((REC + 15)) --out "$SIM1B" --env /dev/null > "$WORK/sim-bed2-empty.log" 2>&1 &
+SIM_PID="$SIM_PID $!"
 sleep 3
-"$PY" -m eval.run --scenario payload --variant verbose-qos1 --duration "$REC" --settle 2 \
+"$PY" -m eval.run --device bed1 --scenario payload --variant verbose-qos1 --duration "$REC" --settle 2 \
   --id e2e --runs-dir "$WORK/runs" --host localhost --port "$MQ_PORT" > "$WORK/eval-run.log" 2>&1
-wait "$SIM_PID"; SIM_PID=""
+wait $SIM_PID; SIM_PID=""
 EVAL_RUN="$WORK/runs/e2e-verbose-qos1"
 tail -2 "$WORK/eval-run.log"
 
-occ_hist="$("${HAPY[@]}" history "$HA" "$TOKEN" binary_sensor.kittysense_bed_occupied "$T0")"
-echo "      HA binary_sensor.kittysense_bed_occupied history: $occ_hist"
-check "HA occupancy toggled off -> on -> off" grep -Eq "off on( unavailable| unknown)* off" <<< "$occ_hist"
+occ_hist="$("${HAPY[@]}" history "$HA" "$TOKEN" binary_sensor.kittysense_bed1_occupied "$T0")"
+echo "      HA binary_sensor.kittysense_bed1_occupied history: $occ_hist"
+check "HA bed1 occupancy toggled off -> on -> off" grep -Eq "off on( unavailable| unknown)* off" <<< "$occ_hist"
+occ2_hist="$("${HAPY[@]}" history "$HA" "$TOKEN" binary_sensor.kittysense_bed2_occupied "$T0")"
+echo "      HA binary_sensor.kittysense_bed2_occupied history: $occ2_hist"
+check "HA bed2 stayed vacant while bed1 was visited (independent)" test "$occ2_hist" = off
+any_hist="$("${HAPY[@]}" history "$HA" "$TOKEN" binary_sensor.kittysense_any_bed_occupied "$T0")"
+echo "      HA binary_sensor.kittysense_any_bed_occupied history: $any_hist"
+check "HA any_bed_occupied followed bed1 (off -> on -> off)" grep -Eq "off on( unavailable| unknown)* off" <<< "$any_hist"
+t2="$("${HAPY[@]}" history "$HA" "$TOKEN" sensor.kittysense_bed2_temperature "$T0" | tr ' ' '\n' | grep -E '^[0-9.]+$' | head -3 | tr '\n' ' ')"
+check "HA bed2 temperature came from the bed2 simulator (${t2:-none})" test -n "$t2"
 occ_topic="$("$PY" - "$EVAL_RUN" <<'PY'
 import sys, json
 print(" ".join(m["payload"] for m in map(json.loads, open(sys.argv[1] + "/messages.jsonl"))
                if m["topic"] == "kittysense/bed1/occupancy"))
+assert not [m for m in map(json.loads, open(sys.argv[1] + "/messages.jsonl")) if "/bed2/" in m["topic"]], "bed2 in bed1 run"
 PY
 )"
 echo "      occupancy topic: $occ_topic"
@@ -166,12 +191,15 @@ check "led/state confirms (retained OFF)" \
   sh -c "docker exec $ID-mq mosquitto_sub -u '$MQ_USER' -P '$MQ_PASS' -t kittysense/bed1/led/state --retained-only -W 2 2>/dev/null | grep -qx OFF"
 rtt_rows=$(($(wc -l < "$SIM1/rtt.csv") - 1))
 check "test-mode echo: simulator rtt.csv has $rtt_rows rows" test "$rtt_rows" -gt 50
+check "bed2 received no led/set (led.csv empty)" test "$(tail -n +2 "$SIM1B/led.csv" | wc -l | tr -d ' ')" -eq 0
+check "bed2 occupancy retained 'vacant' (start-up publish), unaffected by bed1" \
+  sh -c "docker exec $ID-mq mosquitto_sub -u '$MQ_USER' -P '$MQ_PASS' -t kittysense/bed2/occupancy --retained-only -W 2 2>/dev/null | grep -qx vacant"
 check "retained config/set cleared after eval run" \
   sh -c "[ -z \"\$(docker exec $ID-mq mosquitto_sub -u '$MQ_USER' -P '$MQ_PASS' -t kittysense/bed1/config/set --retained-only -W 2 2>/dev/null)\" ]"
 
 log "4. dropout run (seq gaps while offline, seq reset = reboot)"
 SIM2="$WORK/runs/sim-dropout"
-"$PY" -m simulator --scenario dropout --speed 2 --rate 1 --mode verbose --duration 45 \
+"$PY" -m simulator --device bed1 --scenario dropout --speed 2 --rate 1 --mode verbose --duration 45 \
   --out "$SIM2" --env /dev/null > "$WORK/sim-dropout.log" 2>&1
 gaps="$("$PY" - "$SIM2/readings.csv" <<'PY'
 import csv, sys
@@ -182,28 +210,37 @@ PY
 )"
 check "simulator: $gaps readings dropped while offline show as seq gaps" test "$gaps" -gt 0
 
-log "5. persistence + start-up evaluation (HA restart)"
-call input_number.set_value '{"entity_id":"input_number.kittysense_hold_on_s","value":3600}'
-call input_boolean.turn_off '{"entity_id":"input_boolean.kittysense_occupied_latch"}'
-SIM3="$WORK/runs/sim-hot"
-"$PY" -m simulator --scenario cat_arrives --speed 60 --rate 1 --duration 150 \
+log "5. persistence + start-up evaluation (HA restart): bed2 hot, bed1 empty"
+call input_number.set_value '{"entity_id":"input_number.kittysense_bed2_hold_on_s","value":3600}'
+call input_boolean.turn_off '{"entity_id":"input_boolean.kittysense_bed2_occupied_latch"}'
+SIM3="$WORK/runs/sim-bed2-hot"
+"$PY" -m simulator --device bed2 --scenario cat_arrives --speed 60 --rate 1 --duration 150 \
   --out "$SIM3" --env /dev/null > "$WORK/sim-hot.log" 2>&1 &
 SIM_PID=$!
+"$PY" -m simulator --device bed1 --scenario empty_bed --rate 1 --duration 150 \
+  --out "$WORK/runs/sim-bed1-empty" --env /dev/null > "$WORK/sim-bed1-empty.log" 2>&1 &
+SIM_PID="$SIM_PID $!"
 sleep 15
-check "hold_on_s=3600 keeps vacant while hot (t=$("${HAPY[@]}" state "$HA" "$TOKEN" sensor.kittysense_bed_temperature))" \
-  test "$("${HAPY[@]}" state "$HA" "$TOKEN" binary_sensor.kittysense_bed_occupied)" = off
+check "bed2 hold_on_s=3600 keeps vacant while hot (t=$("${HAPY[@]}" state "$HA" "$TOKEN" sensor.kittysense_bed2_temperature))" \
+  test "$("${HAPY[@]}" state "$HA" "$TOKEN" binary_sensor.kittysense_bed2_occupied)" = off
 sleep 2   # let the recorder commit before the restart
 docker restart "$ID-ha" >/dev/null
 sleep 5; wait_http "$HA/api/onboarding" 90
-for _ in $(seq 60); do "${HAPY[@]}" state "$HA" "$TOKEN" input_number.kittysense_hold_on_s >/dev/null 2>&1 && break; sleep 2; done
-check "UI change survived restart (hold_on_s still 3600)" \
-  "${HAPY[@]}" wait "$HA" "$TOKEN" input_number.kittysense_hold_on_s 3600 30
-check "T_on not re-seeded (still 27)" "${HAPY[@]}" wait "$HA" "$TOKEN" input_number.kittysense_t_on 27.0 5
-check "start-up evaluation: occupied from current temperature without hold" \
-  "${HAPY[@]}" wait "$HA" "$TOKEN" binary_sensor.kittysense_bed_occupied on 60
-check "occupancy republished retained (occupied)" \
-  sh -c "docker exec $ID-mq mosquitto_sub -u '$MQ_USER' -P '$MQ_PASS' -t kittysense/bed1/occupancy --retained-only -W 2 2>/dev/null | grep -qx occupied"
-wait "$SIM_PID"; SIM_PID=""
+for _ in $(seq 60); do "${HAPY[@]}" state "$HA" "$TOKEN" input_number.kittysense_bed2_hold_on_s >/dev/null 2>&1 && break; sleep 2; done
+check "UI change survived restart (bed2 hold_on_s still 3600)" \
+  "${HAPY[@]}" wait "$HA" "$TOKEN" input_number.kittysense_bed2_hold_on_s 3600 30
+check "bed1 hold_on_s kept (5), not re-seeded" "${HAPY[@]}" wait "$HA" "$TOKEN" input_number.kittysense_bed1_hold_on_s 5 5
+check "T_on not re-seeded (still 27)" "${HAPY[@]}" wait "$HA" "$TOKEN" input_number.kittysense_bed2_t_on 27.0 5
+check "start-up evaluation: bed2 occupied from current temperature without hold" \
+  "${HAPY[@]}" wait "$HA" "$TOKEN" binary_sensor.kittysense_bed2_occupied on 60
+check "start-up evaluation: bed1 vacant at the same time (independent)" \
+  "${HAPY[@]}" wait "$HA" "$TOKEN" binary_sensor.kittysense_bed1_occupied off 10
+check "any_bed_occupied on (bed2)" "${HAPY[@]}" wait "$HA" "$TOKEN" binary_sensor.kittysense_any_bed_occupied on 10
+check "bed2 occupancy republished retained (occupied)" \
+  sh -c "docker exec $ID-mq mosquitto_sub -u '$MQ_USER' -P '$MQ_PASS' -t kittysense/bed2/occupancy --retained-only -W 2 2>/dev/null | grep -qx occupied"
+check "bed1 occupancy republished retained (vacant)" \
+  sh -c "docker exec $ID-mq mosquitto_sub -u '$MQ_USER' -P '$MQ_PASS' -t kittysense/bed1/occupancy --retained-only -W 2 2>/dev/null | grep -qx vacant"
+wait $SIM_PID; SIM_PID=""
 
 # ---------------------------------------------------------------- influx + grafana
 log "6. InfluxDB contents (contract naming, default_measurement unset)"
@@ -212,9 +249,12 @@ sleep 3
 import os, requests
 q = lambda s: requests.post(os.environ["INFLUX_URL"] + "/query", params={"db": "kittysense", "q": s},
     headers={"Authorization": "Token " + os.environ["INFLUX_TOKEN"]}, timeout=30).json()
-for meas, ent in [("°C", "kittysense_bed_temperature"), ("sensor.kittysense_bed_seq", "kittysense_bed_seq"),
-                  ("binary_sensor.kittysense_bed_occupied", "kittysense_bed_occupied"),
-                  ("dBm", "kittysense_bed_rssi"), ("hPa", "kittysense_bed_pressure")]:
+rows = [("binary_sensor.kittysense_any_bed_occupied", "kittysense_any_bed_occupied")]
+for b in ("bed1", "bed2"):
+    rows += [("°C", f"kittysense_{b}_temperature"), (f"sensor.kittysense_{b}_seq", f"kittysense_{b}_seq"),
+             (f"binary_sensor.kittysense_{b}_occupied", f"kittysense_{b}_occupied")]
+rows += [("dBm", "kittysense_bed1_rssi"), ("hPa", "kittysense_bed1_pressure")]  # verbose mode: bed1 only
+for meas, ent in rows:
     r = q(f'SELECT count("value") FROM "{meas}" WHERE "entity_id" = \'{ent}\'')
     s = r["results"][0].get("series")
     print(meas, ent, s[0]["values"][0][1] if s else 0)
@@ -233,7 +273,7 @@ if "$PY" grafana/check_panels.py --grafana "http://localhost:$GF_PORT" --user "a
   pass "every Grafana panel query returns rows"; else fail "Grafana panel queries"; fi
 
 log "8. eval.analyze on the recorded run"
-if "$PY" -m eval.analyze "$EVAL_RUN" --ground-truth "$SIM1/ground_truth.csv" --occ-tolerance 120 --influx \
+if "$PY" -m eval.analyze "$EVAL_RUN" --device bed1 --ground-truth "$SIM1/ground_truth.csv" --occ-tolerance 120 --influx \
     > "$WORK/analyze.log" 2>&1; then
   cat "$WORK/analyze.log" | sed 's/^/      /'
   sed 's/^/      /' "$EVAL_RUN/analysis/summary.md"

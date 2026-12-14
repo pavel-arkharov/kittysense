@@ -1,10 +1,10 @@
 """Scenario runner.
 
-    python -m eval.run --scenario rate|payload --duration 1800 [--host H --port P]
+    python -m eval.run --scenario rate|payload --duration 1800 [--device bed1|bed2] [--host H --port P]
 
 For each variant of the scenario: publish config/set (QoS1, retained, per contract),
-wait --settle seconds, then record every message on kittysense/bed1/# with the local
-receive timestamp for --duration seconds into eval/runs/<id>-<variant>/.
+wait --settle seconds, then record every message on kittysense/<device>/# with the local
+receive timestamp for --duration seconds into eval/runs/<id>-<variant>/ (<id> defaults to <ts>-<device>-<scenario>).
 Broker credentials (optional) come from env MQTT_USER / MQTT_PASS (MQTT_PASSWORD also
 accepted), never args. Afterwards the default config is sent and the retained config/set cleared.
 """
@@ -20,7 +20,7 @@ from pathlib import Path
 
 import paho.mqtt.client as mqtt
 
-from .common import PREFIX, SCENARIOS, T_CONFIG
+from .common import DEFAULT_DEVICE, DEVICES, SCENARIOS, Topics
 
 DEFAULT_CONFIG = {"interval_s": 10, "mode": "compact", "test": False}
 
@@ -28,9 +28,10 @@ RUNS_DIR = Path(__file__).parent / "runs"
 
 
 class Recorder:
-    def __init__(self, host, port, username=None, password=None):
+    def __init__(self, host, port, username=None, password=None, device=DEFAULT_DEVICE):
+        self.t = Topics(device)
         self.client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2,
-                                  client_id=f"kittysense-eval-{os.getpid()}")
+                                  client_id=f"kittysense-eval-{device}-{os.getpid()}")
         if username:
             self.client.username_pw_set(username, password)
         self.client.on_connect = self._on_connect
@@ -45,7 +46,7 @@ class Recorder:
             raise SystemExit(f"could not connect to MQTT broker {host}:{port}")
 
     def _on_connect(self, client, userdata, flags, reason_code, properties):
-        client.subscribe(PREFIX + "#", qos=1)
+        client.subscribe(self.t.prefix + "#", qos=1)
         self.connected.set()
 
     def _on_message(self, client, userdata, msg):
@@ -70,11 +71,11 @@ class Recorder:
             self._fh = None
 
     def publish_config(self, cfg: dict, retain: bool = True):
-        self.client.publish(T_CONFIG, json.dumps(cfg), qos=1, retain=retain).wait_for_publish(10)
+        self.client.publish(self.t.config, json.dumps(cfg), qos=1, retain=retain).wait_for_publish(10)
 
     def clear_retained_config(self):
         """Empty retained payload deletes the retained config/set on the broker (contract v1.1)."""
-        self.client.publish(T_CONFIG, b"", qos=1, retain=True).wait_for_publish(10)
+        self.client.publish(self.t.config, b"", qos=1, retain=True).wait_for_publish(10)
 
     def close(self):
         self.client.loop_stop()
@@ -82,9 +83,10 @@ class Recorder:
 
 
 def run_scenario(scenario, duration, host, port, settle=5.0, variants=None, run_id=None,
-                 username=None, password=None, runs_dir: Path = RUNS_DIR) -> list[Path]:
-    run_id = run_id or datetime.now().strftime("%Y%m%d-%H%M%S") + f"-{scenario}"
-    rec = Recorder(host, port, username, password)
+                 username=None, password=None, runs_dir: Path = RUNS_DIR,
+                 device: str = DEFAULT_DEVICE) -> list[Path]:
+    run_id = run_id or datetime.now().strftime("%Y%m%d-%H%M%S") + f"-{device}-{scenario}"
+    rec = Recorder(host, port, username, password, device)
     out = []
     try:
         for name, cfg in SCENARIOS[scenario]:
@@ -92,10 +94,10 @@ def run_scenario(scenario, duration, host, port, settle=5.0, variants=None, run_
                 continue
             d = Path(runs_dir) / f"{run_id}-{name}"
             d.mkdir(parents=True, exist_ok=True)
-            print(f"[{name}] config/set {cfg}; settle {settle}s, record {duration}s -> {d}", flush=True)
+            print(f"[{device}/{name}] config/set {cfg}; settle {settle}s, record {duration}s -> {d}", flush=True)
             rec.publish_config(cfg)
             time.sleep(settle)
-            meta = {"scenario": scenario, "variant": name, "config": cfg, "broker": f"{host}:{port}",
+            meta = {"device": device, "scenario": scenario, "variant": name, "config": cfg, "broker": f"{host}:{port}",
                     "duration_s": duration, "start": time.time()}
             rec.start(d / "messages.jsonl")
             time.sleep(duration)
@@ -119,6 +121,8 @@ def run_scenario(scenario, duration, host, port, settle=5.0, variants=None, run_
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--scenario", required=True, choices=sorted(SCENARIOS))
+    ap.add_argument("--device", choices=DEVICES, default=DEFAULT_DEVICE,
+                    help="which bed: topics kittysense/<device>/# (default bed1)")
     ap.add_argument("--duration", type=float, default=1800, help="seconds recorded per variant")
     ap.add_argument("--variant", action="append", help="only run these variant(s)")
     ap.add_argument("--host", default=os.environ.get("MQTT_HOST", "localhost"))
@@ -129,7 +133,8 @@ def main(argv=None):
     a = ap.parse_args(argv)
     for d in run_scenario(a.scenario, a.duration, a.host, a.port, a.settle, a.variant, a.run_id,
                           os.environ.get("MQTT_USER"),
-                          os.environ.get("MQTT_PASS") or os.environ.get("MQTT_PASSWORD"), Path(a.runs_dir)):
+                          os.environ.get("MQTT_PASS") or os.environ.get("MQTT_PASSWORD"), Path(a.runs_dir),
+                          a.device):
         print(d)
 
 

@@ -5,6 +5,7 @@ Mimics what the HA InfluxDB integration (api_version 2) writes:
   measurement = unit_of_measurement (e.g. "°C", "dBm", "hPa"),
                 or the full entity_id when the entity has no unit
                 (HA default when `default_measurement` is not set)
+  devices     = bed1, bed2 (contract v1.2) + binary_sensor.kittysense_any_bed_occupied
   tags        = entity_id (object id, WITHOUT domain), domain
   field       = value (float; binary on/off -> 1/0)
 HA only writes on state change, so the occupancy series is change-only.
@@ -19,26 +20,43 @@ Token is read from --token or env INFLUX_TOKEN. Never commit tokens.
 from __future__ import annotations
 
 import argparse
+import heapq
 import json
 import math
 import os
 import random
+import re
 import sys
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
 
-ENTITIES = {
-    # object_id: (domain, measurement)
-    "kittysense_bed_temperature": ("sensor", "°C"),
-    "kittysense_bed_occupied": ("binary_sensor", "binary_sensor.kittysense_bed_occupied"),
-    "kittysense_bed_rssi": ("sensor", "dBm"),
-    "kittysense_bed_pressure": ("sensor", "hPa"),
-    "kittysense_bed_seq": ("sensor", "sensor.kittysense_bed_seq"),
-    "kittysense_t_on": ("input_number", "°C"),
-    "kittysense_t_off": ("input_number", "°C"),
+DEVICES = ("bed1", "bed2")
+ANY_BED = "kittysense_any_bed_occupied"
+
+# suffix: (domain, measurement template); "{oid}" = full object id (unit-less entities)
+_PER_DEVICE = {
+    "temperature": ("sensor", "°C"),
+    "occupied": ("binary_sensor", "binary_sensor.{oid}"),
+    "rssi": ("sensor", "dBm"),
+    "pressure": ("sensor", "hPa"),
+    "seq": ("sensor", "sensor.{oid}"),
+    "t_on": ("input_number", "°C"),
+    "t_off": ("input_number", "°C"),
 }
+
+
+def entity(object_id: str):
+    """(domain, measurement) for a kittysense object id, as HA (api_version 2) names it."""
+    if object_id == ANY_BED:
+        return "binary_sensor", f"binary_sensor.{ANY_BED}"
+    m = re.fullmatch(r"kittysense_(bed\d+)_(\w+)", object_id)
+    if not m or m.group(2) not in _PER_DEVICE:
+        raise KeyError(object_id)
+    domain, meas = _PER_DEVICE[m.group(2)]
+    return domain, meas.format(oid=object_id)
+
 
 T_ON, T_OFF, HOLD_ON_S, HOLD_OFF_S = 27.0, 25.5, 30, 120
 AMBIENT = 22.0
@@ -49,19 +67,17 @@ def _esc_key(s: str) -> str:
 
 
 def line(object_id: str, value: float, ts_s: int) -> str:
-    domain, meas = ENTITIES[object_id]
+    domain, meas = entity(object_id)
     m = meas.replace(",", "\\,").replace(" ", "\\ ")
     return f"{m},domain={_esc_key(domain)},entity_id={_esc_key(object_id)} value={float(value)} {ts_s}"
 
 
-def generate(days: float, interval_s: int, end_s: int | None = None, seed: int = 42):
-    """Yield line-protocol strings (second precision)."""
-    rng = random.Random(seed)
-    end_s = int(end_s if end_s is not None else time.time())
-    start_s = end_s - int(days * 86400)
+def _device(dev: str, start_s: int, end_s: int, interval_s: int, rng: random.Random, offline_at: int):
+    """Yield (ts, line, occupied_or_None) for one bed. Independent visits / losses / offline window."""
+    oid = f"kittysense_{dev}_"
     # Thresholds as HA input_number states (written once at start, like HA on boot).
-    yield line("kittysense_t_on", T_ON, start_s)
-    yield line("kittysense_t_off", T_OFF, start_s)
+    yield start_s, line(oid + "t_on", T_ON, start_s), None
+    yield start_s, line(oid + "t_off", T_OFF, start_s), None
 
     # Plan cat visits: 3-6 per day, 20-180 min each.
     visits = []
@@ -83,11 +99,11 @@ def generate(days: float, interval_s: int, end_s: int | None = None, seed: int =
     ts = start_s
     while ts <= end_s:
         # Offline window (device unplugged ~15 min once a day) -> no data at all.
-        if (ts - start_s) % 86400 in range(40000, 40900):
+        if (ts - start_s) % 86400 in range(offline_at, offline_at + 900):
             ts += interval_s
             continue
         # Reboot right after offline window -> seq resets.
-        if (ts - start_s) % 86400 in range(40900, 40900 + interval_s):
+        if (ts - start_s) % 86400 in range(offline_at + 900, offline_at + 900 + interval_s):
             seq = 0
         diurnal = 1.0 * math.sin(2 * math.pi * ((ts % 86400) / 86400.0))
         target = (31.5 if cat_present(ts) else AMBIENT + diurnal)
@@ -98,11 +114,11 @@ def generate(days: float, interval_s: int, end_s: int | None = None, seed: int =
         # ~1% message loss: seq advances but nothing arrives.
         lost = rng.random() < 0.01
         if not lost:
-            yield line("kittysense_bed_temperature", t, ts)
-            yield line("kittysense_bed_seq", seq, ts)
+            yield ts, line(oid + "temperature", t, ts), None
+            yield ts, line(oid + "seq", seq, ts), None
             if (ts // interval_s) % max(1, 60 // interval_s) == 0:
-                yield line("kittysense_bed_rssi", rng.randint(-72, -55), ts)
-                yield line("kittysense_bed_pressure", round(1008 + rng.gauss(0, 0.3), 2), ts)
+                yield ts, line(oid + "rssi", rng.randint(-72, -55), ts), None
+                yield ts, line(oid + "pressure", round(1008 + rng.gauss(0, 0.3), 2), ts), None
 
             # Hysteresis + hold (contract reference behaviour), change-only writes.
             above_since = (above_since or ts) if t >= T_ON else None
@@ -116,9 +132,28 @@ def generate(days: float, interval_s: int, end_s: int | None = None, seed: int =
                 new = bool(new)
             if new != occupied:
                 occupied = new
-                yield line("kittysense_bed_occupied", 1 if occupied else 0, ts)
+                yield ts, line(oid + "occupied", 1 if occupied else 0, ts), occupied
         seq += 1
         ts += interval_s
+
+
+def generate(days: float, interval_s: int, end_s: int | None = None, seed: int = 42, devices=DEVICES):
+    """Yield line-protocol strings (second precision), time-ordered, for every bed plus the
+    any-bed aggregate (on while at least one bed is occupied; change-only, like HA)."""
+    end_s = int(end_s if end_s is not None else time.time())
+    start_s = end_s - int(days * 86400)
+    streams = [_device(d, start_s, end_s, interval_s, random.Random(f"{seed}-{d}"), 40000 + 7000 * i)
+               for i, d in enumerate(devices)]
+    occ = {}
+    any_on = None
+    for ts, ln, o in heapq.merge(*streams, key=lambda x: x[0]):
+        yield ln
+        if o is None:
+            continue
+        occ[ln.split(",", 1)[0]] = o
+        if len(occ) == len(devices) and any(occ.values()) != any_on:
+            any_on = any(occ.values())
+            yield line(ANY_BED, 1 if any_on else 0, ts)
 
 
 def _req(url, token, data=None, method="GET", ctype="application/json"):

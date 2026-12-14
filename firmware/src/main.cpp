@@ -1,4 +1,4 @@
-// kittysense Pico W firmware — contract v1.1 (docs/CONTRACT.md).
+// kittysense Pico W firmware — contract v1.2 (docs/CONTRACT.md).
 //
 // Main loop (single thread; lwIP runs in the background IRQ context via
 // pico_cyw43_arch_lwip_threadsafe_background, so every lwIP call below is
@@ -18,13 +18,11 @@
 #include "pico/cyw43_arch.h"
 #include "pico/stdlib.h"
 #include "secrets.h"
+#include "device_id.h"  // after secrets.h: KS_DEVICE_ID -> topics, client id
 #include "sensor.h"
 
 #ifndef KS_MQTT_PORT
 #define KS_MQTT_PORT 1883
-#endif
-#ifndef MQTT_CLIENT_ID
-#define MQTT_CLIENT_ID "kittysense-bed1"
 #endif
 #ifndef MQTT_USER
 #define MQTT_USER nullptr
@@ -33,15 +31,13 @@
 #define MQTT_PASS nullptr
 #endif
 
-#define TOPIC_PREFIX "kittysense/bed1/"
-
 namespace {
 
-constexpr const char* kTopicState = TOPIC_PREFIX "state";
-constexpr const char* kTopicAvail = TOPIC_PREFIX "availability";
-constexpr const char* kTopicLedSet = TOPIC_PREFIX "led/set";
-constexpr const char* kTopicLedState = TOPIC_PREFIX "led/state";
-constexpr const char* kTopicConfigSet = TOPIC_PREFIX "config/set";
+using ks::kTopicAvail;
+using ks::kTopicConfigSet;
+using ks::kTopicLedSet;
+using ks::kTopicLedState;
+using ks::kTopicState;
 constexpr uint32_t kSamplePeriodMs = 2000;
 
 enum class InTopic { None, LedSet, ConfigSet };
@@ -132,7 +128,7 @@ bool start_mqtt_connect() {
     if (!resolve_broker()) return false;
     static mqtt_connect_client_info_t ci;
     std::memset(&ci, 0, sizeof ci);
-    ci.client_id = MQTT_CLIENT_ID;
+    ci.client_id = ks::kClientId;
     ci.client_user = MQTT_USER;
     ci.client_pass = MQTT_PASS;
     ci.keep_alive = 30;
@@ -177,6 +173,7 @@ int main() {
     ks::ISensor& sensor = ks::make_sensor();
     bool sensor_ok = sensor.init();
     printf("sensor init: %s\n", sensor_ok ? "ok" : "FAILED (will retry)");
+    printf("device: %s, mqtt client id: %s\n", ks::kDeviceId, ks::kClientId);
 
     ks::Config cfg;
     ks::MovingAverage avg(static_cast<size_t>(cfg.avg_n));

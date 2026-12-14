@@ -11,3 +11,15 @@ foreach(t test_moving_average test_payload test_bmp280)
   target_compile_options(${t} PRIVATE -Wall -Wextra -Werror)
   add_test(NAME ${t} COMMAND ${t})
 endforeach()
+
+# Device identity (header-only): default id, -DKS_DEVICE_ID="bed2", and an
+# explicit MQTT_CLIENT_ID override.
+add_executable(test_device_id_default test_device_id.cpp)
+add_executable(test_device_id_bed2 test_device_id.cpp)
+target_compile_definitions(test_device_id_bed2 PRIVATE KS_DEVICE_ID="bed2" EXPECT_DEVICE="bed2")
+add_executable(test_device_id_override test_device_id_override.cpp)
+foreach(t test_device_id_default test_device_id_bed2 test_device_id_override)
+  target_include_directories(${t} PRIVATE ${SRC})
+  target_compile_options(${t} PRIVATE -Wall -Wextra -Werror)
+  add_test(NAME ${t} COMMAND ${t})
+endforeach()

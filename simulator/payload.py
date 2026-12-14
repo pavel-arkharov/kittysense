@@ -1,26 +1,53 @@
-"""Contract v1.1 payload helpers (docs/CONTRACT.md)."""
+"""Contract v1.2 payload helpers (docs/CONTRACT.md)."""
 from __future__ import annotations
 
 import json
 from collections import deque
 from dataclasses import dataclass
 
-DEVICE = "bed1"
-PREFIX = f"kittysense/{DEVICE}/"
-T_STATE = PREFIX + "state"
-T_AVAIL = PREFIX + "availability"
-T_LED_SET = PREFIX + "led/set"
-T_LED_STATE = PREFIX + "led/state"
-T_CONFIG = PREFIX + "config/set"
-T_ECHO = PREFIX + "echo"
-T_OCC = PREFIX + "occupancy"
+DEVICES = ("bed1", "bed2")
+DEFAULT_DEVICE = "bed1"
+
+
+@dataclass(frozen=True)
+class Topics:
+    """All MQTT topics of one device (prefix kittysense/<device>/)."""
+    device: str
+
+    def __post_init__(self) -> None:
+        if self.device not in DEVICES:
+            raise ValueError(f"unknown device {self.device!r}; choose from {DEVICES}")
+
+    @property
+    def prefix(self) -> str:
+        return f"kittysense/{self.device}/"
+
+    state = property(lambda self: self.prefix + "state")
+    avail = property(lambda self: self.prefix + "availability")
+    led_set = property(lambda self: self.prefix + "led/set")
+    led_state = property(lambda self: self.prefix + "led/state")
+    config = property(lambda self: self.prefix + "config/set")
+    echo = property(lambda self: self.prefix + "echo")
+    occ = property(lambda self: self.prefix + "occupancy")
+
+
+def client_id(device: str) -> str:
+    """MQTT client id; unique per device so bed1 and bed2 simulators can run side by side."""
+    return f"kittysense-sim-{device}"
+
+
+# Default-device (bed1) constants, kept for convenience; the device code uses Topics(device).
+_D = Topics(DEFAULT_DEVICE)
+DEVICE, PREFIX = _D.device, _D.prefix
+T_STATE, T_AVAIL, T_LED_SET, T_LED_STATE = _D.state, _D.avail, _D.led_set, _D.led_state
+T_CONFIG, T_ECHO, T_OCC = _D.config, _D.echo, _D.occ
 
 SEQ_MAX = 2**32
 AVG_N_MIN, AVG_N_MAX = 1, 32
 
 
 def clamp_avg_n(n) -> int:
-    """Contract v1.1: avg_n is clamped to 1..32."""
+    """Contract: avg_n is clamped to 1..32."""
     return max(AVG_N_MIN, min(AVG_N_MAX, int(n)))
 
 

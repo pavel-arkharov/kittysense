@@ -1,7 +1,7 @@
 """Shared constants and log I/O.
 
 Run directory layout (eval/runs/<id>/):
-  meta.json       scenario, variant, config sent, broker, start/end (epoch s)
+  meta.json       device, scenario, variant, config sent, broker, start/end (epoch s)
   messages.jsonl  one line per received MQTT message:
                   {"rx": <epoch s float>, "topic": str, "qos": int, "retain": bool, "payload": str}
 """
@@ -12,13 +12,31 @@ from pathlib import Path
 
 import pandas as pd
 
-DEVICE = "bed1"
-PREFIX = f"kittysense/{DEVICE}/"
-T_STATE = PREFIX + "state"
-T_ECHO = PREFIX + "echo"
-T_CONFIG = PREFIX + "config/set"
-T_OCC = PREFIX + "occupancy"
-T_AVAIL = PREFIX + "availability"
+DEVICES = ("bed1", "bed2")
+DEFAULT_DEVICE = "bed1"
+
+
+class Topics:
+    """MQTT topics and HA/Influx names of one device (docs/CONTRACT.md v1.2)."""
+
+    def __init__(self, device: str = DEFAULT_DEVICE):
+        if device not in DEVICES:
+            raise ValueError(f"unknown device {device!r}; choose from {DEVICES}")
+        self.device = device
+        self.prefix = f"kittysense/{device}/"
+        self.state = self.prefix + "state"
+        self.echo = self.prefix + "echo"
+        self.config = self.prefix + "config/set"
+        self.occ = self.prefix + "occupancy"
+        self.avail = self.prefix + "availability"
+        # Influx tag entity_id of HA's seq diagnostic sensor (sensor.kittysense_<device>_seq)
+        self.seq_entity = f"kittysense_{device}_seq"
+
+
+# Default-device (bed1) constants for convenience.
+_D = Topics(DEFAULT_DEVICE)
+DEVICE, PREFIX = _D.device, _D.prefix
+T_STATE, T_ECHO, T_CONFIG, T_OCC, T_AVAIL = _D.state, _D.echo, _D.config, _D.occ, _D.avail
 
 # Scenario presets -> list of (variant name, config/set payload). Contract v1 config keys.
 SCENARIOS: dict[str, list[tuple[str, dict]]] = {
