@@ -102,3 +102,29 @@ def test_ground_truth_csv(tmp_path):
     r0 = gt[0]
     assert abs(float(r0["wall_ts"]) - (1000.0 + float(r0["sim_t"]) / 10)) < 1e-3
     assert json.loads((tmp_path / "meta.json").read_text())["scenario"] == "visits"
+
+
+def test_bed2_topics_and_meta(tmp_path):
+    d = SimDevice(make("cat_arrives"), P.Config(), tmp_path, host="x", port=1, device="bed2")
+    d.c = FakeClient()
+    d.connected.set()
+    d.step(0)
+    d.handle_led("on", 1.0)
+    topics = {p[0] for p in d.c.pubs}
+    assert topics == {"kittysense/bed2/state", "kittysense/bed2/led/state"}
+    d._write_ground_truth(1000.0, 60)
+    meta = json.loads((tmp_path / "meta.json").read_text())
+    assert meta["device"] == "bed2" and meta["client_id"] == "kittysense-sim-bed2"
+
+
+def test_client_id_differs_per_device(tmp_path):
+    a = SimDevice(make("empty_bed"), P.Config(), tmp_path / "a", host="x", port=1, device="bed1")
+    b = SimDevice(make("empty_bed"), P.Config(), tmp_path / "b", host="x", port=1, device="bed2")
+    assert a.client_id == "kittysense-sim-bed1" and b.client_id == "kittysense-sim-bed2"
+    assert a.c._client_id != b.c._client_id
+
+
+def test_unknown_device_rejected(tmp_path):
+    import pytest
+    with pytest.raises(ValueError):
+        SimDevice(make("empty_bed"), P.Config(), tmp_path, host="x", port=1, device="bed3")

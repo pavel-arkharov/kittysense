@@ -47,7 +47,7 @@ Clients (simulator, eval, HA, Pico) use the same credentials. Host clients conne
 ## Smoke test
 
 `stack/scripts/smoke-test.sh` runs inside the mosquitto container and checks:
-anonymous and wrong-password clients are rejected; every topic of `docs/CONTRACT.md` v1.1
+anonymous and wrong-password clients are rejected; every topic of `docs/CONTRACT.md` v1.2
 round-trips with its QoS/retain flags; retained topics (`availability`, `led/state`,
 `config/set`, `occupancy`) reach a late subscriber. Retained test messages are cleared
 afterwards. Exit code 0 = pass. CI runs it too (`.github/workflows/ci.yml`).
@@ -88,14 +88,16 @@ throwaway containers (`kse2e-*`, private network, host ports 18xxx, generated cr
 mosquitto (auth on), HA `stable` with the `ha/` package, influxdb:2 and Grafana with the
 `grafana/` provisioning. HA is onboarded through its REST API, MQTT is pre-seeded as a config
 entry, and the InfluxDB integration is added through HA's REST config-flow API (the same flow
-as the UI). It then drives the simulator and asserts:
+as the UI). It then drives two simulators (`--device bed1` and `--device bed2`) and asserts:
 
-1. HA defaults seeded on first start (T_on 27, T_off 25.5, holds 30/120);
+1. HA defaults seeded on first start for both beds (T_on 27, T_off 25.5, holds 30/120);
 2. test-mode echo: the simulator logs RTT rows (`rtt.csv`) and eval sees echoes;
 3. occupancy toggles occupied → vacant on HA, `led/set` ON/OFF reaches the simulator (`led.csv`)
-   and `led/state` confirms it;
-4. HA's points land in InfluxDB with the contract naming (`°C`, `sensor.kittysense_bed_seq`,
-   `binary_sensor.kittysense_bed_occupied`);
+   and `led/state` confirms it; the beds are independent: bed1 is visited while bed2 stays
+   vacant (no `led/set`, retained `vacant`), and after the HA restart bed2 is occupied while
+   bed1 is vacant; `binary_sensor.kittysense_any_bed_occupied` follows;
+4. HA's points land in InfluxDB with the contract naming (`°C`, `sensor.kittysense_bed1_seq`,
+   `binary_sensor.kittysense_bed1_occupied`, both beds);
 5. every Grafana panel query returns rows (`grafana/check_panels.py`);
 6. `eval.analyze` produces `summary.md` (loss, RTT, occupancy vs the simulator's
    `ground_truth.csv`, Influx timing) on the recorded run;

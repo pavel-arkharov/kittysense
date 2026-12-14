@@ -1,6 +1,6 @@
 # grafana/ — kittysense dashboards
 
-Grafana dashboard and provisioning for the cat-bed data that Home Assistant writes to InfluxDB (bucket `kittysense`, contract v1.1).
+Grafana dashboard and provisioning for the cat-bed data that Home Assistant writes to InfluxDB (bucket `kittysense`, contract v1.2: two beds `bed1` / `bed2`).
 The queries use **InfluxQL** through InfluxDB's v1-compatible `/query` endpoint. The same dashboard therefore works on a local `influxdb:2` and on InfluxDB Cloud Serverless.
 
 ![dashboard on local stack with seeded data](docs/dashboard-local.png)
@@ -10,23 +10,41 @@ The queries use **InfluxQL** through InfluxDB's v1-compatible `/query` endpoint.
 | `dashboards/kittysense.json` | the dashboard (uid `kittysense-bed`), uses datasource uid `kittysense-influxql` |
 | `provisioning/datasources/influxdb.yaml` | InfluxQL datasource, configured from env `INFLUX_URL`, `INFLUX_DB`, `INFLUX_TOKEN` |
 | `provisioning/dashboards/kittysense.yaml` | file provider; expects `dashboards/` mounted at `/var/lib/grafana/dashboards/kittysense` |
-| `seed_influx.py` | writes synthetic data shaped like HA's output (stdlib only) |
-| `check_panels.py` | runs every panel query through Grafana `/api/ds/query`; fails if any query returns no rows |
+| `seed_influx.py` | writes synthetic data shaped like HA's output for both beds plus the `any_bed` aggregate (stdlib only) |
+| `check_panels.py` | runs every panel query through Grafana `/api/ds/query` once per bed selection (All, bed1, bed2); fails if a query returns no rows or a selected bed has no series |
 | `verify_local.sh` | throwaway influxdb:2 (port 18086) + grafana (port 13000), seed, check, clean up |
 | `tests/test_grafana.py` | unit tests (seed shape, dashboard sanity, secret scan) |
+
+## Bed variable
+
+The dashboard has a variable **`bed`** (custom `bed1,bed2`, multi-value, *All* = both). Every panel except
+the all-beds overview filters on it and groups by the `entity_id` tag, so each selected bed is its own
+series (stats show one value per bed). A `renameByRegex` transform shortens legends to `bed1` / `bed2`.
+
+Query shapes (InfluxQL; `${bed:pipe}` expands to `bed1|bed2` for All, `bed1` for one bed):
+
+| kind | shape |
+|---|---|
+| entity with a unit (`°C`, `dBm`) | `... FROM "°C" WHERE "entity_id" =~ /^kittysense_(${bed:pipe})_temperature$/ AND $timeFilter GROUP BY time($__interval), "entity_id"` |
+| unit-less entity (occupied, seq) | `... FROM /^binary_sensor\.kittysense_(${bed:pipe})_occupied$/ WHERE $timeFilter GROUP BY time($__interval), "entity_id" fill(previous)` |
+| `difference()` (seq gaps, visits) | `GROUP BY "entity_id"` in both the subquery and the outer query, so differences never mix beds |
+
+`/api/ds/query` does not expand dashboard variables (the browser does), so `check_panels.py` expands
+`$bed`, `${bed}`, `${bed:pipe}` and `${bed:regex}` itself and runs each query for All, bed1 and bed2.
 
 ## Panels
 
 | panel | query idea |
 |---|---|
-| Bed temperature now | `last(value)` of the temperature sensor |
+| Temperature now | `last(value)` of the temperature sensor, one value per bed |
 | Occupancy now | `last(value)` of the binary sensor. No time filter, because HA writes only when the state changes. |
 | Last reading age | time of the last temperature point |
 | Lost messages (range) | sum of `difference(seq)-1` where that is > 0 |
 | Temperature with T_on / T_off | `mean(value)`, with dashed threshold lines at 25.5 / 27.0 (contract defaults) |
-| Occupancy (state timeline) | `last(value) GROUP BY time fill(previous)`; 0 = vacant, 1 = occupied |
-| Hours in bed per day | resample to 1 min with `fill(previous)`, sum per day, divide by 60; days are Europe/Helsinki |
-| Visits per day | count of 0→1 transitions per day |
+| Occupancy (selected beds) | `last(value) GROUP BY time, entity_id fill(previous)`; one row per selected bed; 0 = vacant, 1 = occupied |
+| Occupancy — all beds | same, fixed to `bed1`, `bed2` and the HA aggregate `any_bed`; **ignores the `bed` variable** so the overview never hides a bed and `any_bed` is shown next to the beds it is derived from |
+| Hours in bed per day (bar per bed) | resample to 1 min with `fill(previous)`, sum per day, divide by 60; days are Europe/Helsinki |
+| Visits per day (bar per bed) | count of 0→1 transitions per day |
 | RSSI & readings per 5 min | RSSI, plus a count of readings per 5 min. A count of 0 means the device is offline; at a 10 s interval the normal count is 30. |
 | Message seq gaps | bars of lost messages per reading; a red bar marks a seq reset (reboot) |
 
@@ -35,21 +53,22 @@ The queries use **InfluxQL** through InfluxDB's v1-compatible `/query` endpoint.
 HA's `influxdb` integration (`api_version: 2`) writes one point per state change:
 - **measurement** = the entity's `unit_of_measurement` (`°C`, `dBm`, `hPa`). An entity **without a unit** goes to the measurement named in `default_measurement`. If that option is not set, the measurement is the full `entity_id`.
 - **tags**:
-  - `entity_id` = the object id **without the domain**, for example `kittysense_bed_temperature`
+  - `entity_id` = the object id **without the domain**, for example `kittysense_bed1_temperature`
   - `domain`
   - `friendly_name`
 - **field** `value` = the numeric state; on/off is stored as 1/0. Attributes become extra fields, and string attributes get a `_str` suffix.
 
-| entity | measurement | tag `entity_id` |
+| entity (`<device>` = `bed1` / `bed2`) | measurement | tag `entity_id` |
 |---|---|---|
-| `sensor.kittysense_bed_temperature` | `°C` | `kittysense_bed_temperature` |
-| `binary_sensor.kittysense_bed_occupied` | `binary_sensor.kittysense_bed_occupied` (no unit) | `kittysense_bed_occupied` |
-| `sensor.kittysense_bed_rssi` | `dBm` | `kittysense_bed_rssi` |
-| `sensor.kittysense_bed_pressure` | `hPa` | `kittysense_bed_pressure` |
-| `sensor.kittysense_bed_seq` | `sensor.kittysense_bed_seq` (no unit) | `kittysense_bed_seq` |
-| `input_number.kittysense_t_on` / `_t_off` | `°C` | `kittysense_t_on` / `kittysense_t_off` |
+| `sensor.kittysense_<device>_temperature` | `°C` | `kittysense_<device>_temperature` |
+| `binary_sensor.kittysense_<device>_occupied` | `binary_sensor.kittysense_<device>_occupied` (no unit) | `kittysense_<device>_occupied` |
+| `sensor.kittysense_<device>_rssi` | `dBm` | `kittysense_<device>_rssi` |
+| `sensor.kittysense_<device>_pressure` | `hPa` | `kittysense_<device>_pressure` |
+| `sensor.kittysense_<device>_seq` | `sensor.kittysense_<device>_seq` (no unit) | `kittysense_<device>_seq` |
+| `input_number.kittysense_<device>_t_on` / `_t_off` | `°C` | `kittysense_<device>_t_on` / `_t_off` |
+| `binary_sensor.kittysense_any_bed_occupied` | `binary_sensor.kittysense_any_bed_occupied` (no unit) | `kittysense_any_bed_occupied` |
 
-Every query filters on `entity_id`. This naming is fixed by `docs/CONTRACT.md` v1.1 (`default_measurement` not set). If `ha/` ever sets `default_measurement`, or gives seq or occupancy a unit, change the `FROM` of those queries to match.
+Every query selects the bed through the `entity_id` tag (unit measurements) or a regex measurement name (unit-less entities); there is no separate device tag. This naming is fixed by `docs/CONTRACT.md` v1.2 (`default_measurement` not set). If `ha/` ever sets `default_measurement`, or gives seq or occupancy a unit, change the `FROM` of those queries to match.
 
 ## Query language research (checked 2026-12-13)
 
@@ -98,7 +117,8 @@ The script uses containers `ks-dgraf-*` and ports `IPORT=18086` / `GPORT=13000`;
 runs `check_panels.py` against real HA-written data (see `stack/README.md`).
 
 Screenshot (stack kept running, Chrome installed):
-`"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --window-size=1600,1420 --virtual-time-budget=20000 --screenshot=grafana/docs/dashboard-local.png "http://localhost:13000/d/kittysense-bed?orgId=1&kiosk&theme=dark"`
+`"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --window-size=1600,1900 --virtual-time-budget=40000 --screenshot=grafana/docs/dashboard-local.png "http://localhost:13000/d/kittysense-bed?orgId=1&kiosk&theme=dark"`, then
+`sips -c 1630 1600 --cropOffset 0 0 grafana/docs/dashboard-local.png`. Add `&var-bed=bed1` to view one bed. If panels come out blank, the render ran before the queries returned: run it again.
 
 ## Point it at InfluxDB Cloud + Grafana Cloud (free tiers)
 
@@ -132,7 +152,7 @@ Screenshot (stack kept running, Chrome installed):
 
 ## Known limitations
 
-- The T_on/T_off lines are fixed at the contract defaults. If you change the HA helpers, edit the panel thresholds as well. A "Config from query results" transform could drive them live, but in a test it overwrote one threshold with the other, so it was left out.
-- Hours and visits per day are computed from a 1-minute resample, so each transition can be off by up to 1 minute.
+- The T_on/T_off lines are fixed at the contract defaults and shared by both beds (each bed has its own HA helpers). If you change the HA helpers, edit the panel thresholds as well. A "Config from query results" transform could drive them live, but in a test it overwrote one threshold with the other, so it was left out.
+- Hours per day are computed from a 1-minute resample, so each transition can be off by up to 1 minute. Visits use a 10-second resample, so a visit shorter than 10 s (on and off inside one bucket) is not counted.
 - A visit that is already in progress when the time range starts does not show until its next change. `fill(previous)` does not carry a value in from before the range.
 - "Occupancy now" shows the last change HA wrote. It goes stale if HA stops writing.

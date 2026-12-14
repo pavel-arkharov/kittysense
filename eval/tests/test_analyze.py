@@ -147,3 +147,69 @@ def test_influx_latency_ignores_seq_reused_after_reboot():
     s = st([0, 1], t0=1_765_000_000.0)
     late = pd.to_datetime([1_765_000_500.0], unit="s", utc=True).strftime("%Y-%m-%dT%H:%M:%S.%fZ")
     assert A.influx_latency(s, pd.DataFrame({"_time": late, "_value": [1.0]})).empty
+
+
+# ---------------------------------------------------------------- devices (contract v1.2)
+def test_synth_bed2_topics_and_meta(tmp_path):
+    run = make_run(tmp_path / "b2", duration=60, device="bed2")
+    topics = {json.loads(line)["topic"] for line in (run / "messages.jsonl").read_text().splitlines()}
+    assert topics and all(t.startswith("kittysense/bed2/") for t in topics)
+    assert json.loads((run / "meta.json").read_text())["device"] == "bed2"
+
+
+def test_analyze_uses_recorded_device_and_filters_topics(tmp_path):
+    run = make_run(tmp_path / "b2", duration=120, loss=0.0, device="bed2")
+    # inject bed1 traffic into the same log: it must be ignored
+    with open(run / "messages.jsonl", "a") as f:
+        f.write(json.dumps({"rx": 1_765_000_050.0, "topic": T_STATE, "qos": 0, "retain": False,
+                            "payload": '{"seq":999,"t":20}'}) + "\n")
+    r = A.analyze_run(run)
+    assert r["device"] == "bed2" and r["loss"]["lost"] == 0 and r["loss"]["received"] == 120
+    assert "Device **bed2**" in (run / "analysis" / "summary.md").read_text()
+
+
+def test_analyze_refuses_conflicting_device(tmp_path):
+    run = make_run(tmp_path / "b2", duration=30, device="bed2")
+    with pytest.raises(ValueError, match="bed2"):
+        A.analyze_run(run, device="bed1")
+    with pytest.raises(SystemExit):
+        A.main([str(run), "--device", "bed1"])
+
+
+def test_analyze_old_run_without_device_uses_flag(tmp_path):
+    run = make_run(tmp_path / "old", duration=30, loss=0.0, device="bed2")
+    meta = json.loads((run / "meta.json").read_text())
+    del meta["device"]
+    (run / "meta.json").write_text(json.dumps(meta))
+    assert A.analyze_run(run)["loss"]["received"] == 0  # default bed1 sees nothing
+    assert A.analyze_run(run, device="bed2")["loss"]["received"] == 30
+
+
+def test_ground_truth_from_other_device_warns(tmp_path):
+    run = make_run(tmp_path / "r", duration=600, device="bed1")
+    sim = tmp_path / "sim-bed2"
+    sim.mkdir()
+    (sim / "meta.json").write_text(json.dumps({"device": "bed2", "start_ts": 1_765_000_000.0}))
+    (sim / "ground_truth.csv").write_text("wall_ts,sim_t,event\n1765000120,120,arrive\n")
+    with pytest.warns(UserWarning, match="bed2"):
+        A.analyze_run(run, ground_truth=sim / "ground_truth.csv")
+
+
+def test_influx_query_uses_device_entity(monkeypatch):
+    import sys
+    import types
+    sent = {}
+
+    class Resp:
+        text = "_time,_value\n"
+        def raise_for_status(self):
+            pass
+
+    def post(url, **kw):
+        sent["flux"] = kw["data"]
+        return Resp()
+    monkeypatch.setitem(sys.modules, "requests", types.SimpleNamespace(post=post))
+    for k in ("INFLUX_URL", "INFLUX_ORG", "INFLUX_TOKEN"):
+        monkeypatch.setenv(k, "x")
+    A.influx_query_seq(0, 10, "bed2")
+    assert 'r.entity_id == "kittysense_bed2_seq"' in sent["flux"]

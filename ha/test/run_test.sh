@@ -1,7 +1,13 @@
 #!/usr/bin/env bash
-# Throwaway validation: mosquitto + HA (stable) on a private docker network.
-# 1) hass --script check_config on the package + influxdb snippet
-# 2) boot HA, drive it with occupancy_test.py, assert occupancy toggles.
+# Throwaway validation: mosquitto + HA on a private docker network, using the
+# REAL generated packages (ha/packages/*.yaml, no test tweaks).
+#   0) generated packages up to date with the template (ha/generate.py --check)
+#   1) hass --script check_config
+#   2) fresh HA (empty .storage): defaults seeded for bed1 + bed2, seeding also
+#      works after an automation reload, independent occupancy per bed,
+#      any-bed sensor; then a UI change (bed1 T_on 28.5)
+#   3) docker restart: the change is kept, nothing re-seeded, start-up evaluation per bed
+# HA_IMAGE=ghcr.io/home-assistant/home-assistant:2026.2.3 ha/test/run_test.sh  (other HA version)
 # Never touches the live HA. Cleans up containers/network on exit.
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"; HA_DIR="$(dirname "$HERE")"
@@ -15,38 +21,28 @@ cleanup() {
 }
 trap cleanup EXIT
 
-mkdir -p "$CFG/packages" "$CFG/.storage" "$WORK/mq"
+echo "== generated packages up to date ($HA_IMAGE)"
+python3 "$HA_DIR/generate.py" --check
+
+mkdir -p "$CFG/packages" "$CFG/.storage" "$WORK/mq" "$WORK/state"
 cat > "$CFG/configuration.yaml" <<'YAML'
 homeassistant:
   name: kittysense-test
   packages: !include_dir_named packages
 http:
+api:
+config:
+onboarding:
 influxdb: !include influxdb.yaml
 logger:
   default: warning
   logs:
     homeassistant.components.automation: info
 YAML
+cp "$HA_DIR"/packages/*.yaml "$CFG/packages/"
 cp "$HA_DIR/influxdb.yaml" "$CFG/influxdb.yaml"
 # dummy secrets from the template (influx host unreachable; that's fine)
 cp "$HA_DIR/secrets.yaml.example" "$CFG/secrets.yaml"
-# test copy: short holds (pinned with `initial`, seeding of defaults disabled),
-# contract thresholds, test mode on so echo signals readiness
-python3 - "$HA_DIR/packages/kittysense.yaml" "$CFG/packages/kittysense.yaml" <<'PY'
-import sys; s=open(sys.argv[1]).read()
-def pin(key, extra):
-    global s
-    old = f'  {key}:\n    name:'
-    assert old in s, key
-    s = s.replace(old, f'  {key}:\n    {extra}\n    name:')
-pin('kittysense_t_on', 'initial: 27.0')
-pin('kittysense_t_off', 'initial: 25.5')
-pin('kittysense_hold_on_s', 'initial: 3')
-pin('kittysense_hold_off_s', 'initial: 3')
-pin('kittysense_defaults_seeded', 'initial: true')
-pin('kittysense_test_mode', 'initial: true')
-open(sys.argv[2], 'w').write(s)
-PY
 # pre-seeded MQTT config entry (broker is UI-only in modern HA)
 cat > "$CFG/.storage/core.config_entries" <<'JSON'
 {"version":1,"minor_version":1,"key":"core.config_entries","data":{"entries":[
@@ -64,14 +60,22 @@ if grep -qE "ERROR|Failed config|Invalid config" "$WORK/check_config.log"; then
   echo "check_config FAILED"; exit 1; fi
 echo "check_config OK"
 
-echo "== boot"
+echo "== boot (fresh .storage: no restored helper states)"
 docker network create "$NET" >/dev/null
 docker run -d --name "$ID-mq" --network "$NET" --network-alias mosquitto \
   -v "$WORK/mq/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro" eclipse-mosquitto:2 >/dev/null
-docker run -d --name "$ID-ha" --network "$NET" -v "$CFG:/config" "$HA_IMAGE" >/dev/null
+docker run -d --name "$ID-ha" --network "$NET" --network-alias ha -v "$CFG:/config" "$HA_IMAGE" >/dev/null
 
-echo "== occupancy test"
-docker run --rm --network "$NET" -v "$HERE:/t:ro" python:3.12-slim \
-  sh -c "pip install -q paho-mqtt==2.1.0 2>/dev/null && python -u /t/occupancy_test.py mosquitto"
+tester() {
+  docker run --rm --network "$NET" -v "$HERE:/t:ro" -v "$WORK/state:/state" python:3.12-slim \
+    sh -c "pip install -q --root-user-action=ignore paho-mqtt==2.1.0 2>/dev/null && python -u /t/occupancy_test.py $1 mosquitto http://ha:8123 /state"
+}
+echo "== phase 1: first start"
+tester fresh
+echo "== phase 2: restart HA, values must be kept"
+sleep 3   # let the recorder / restore-state write out
+docker restart "$ID-ha" >/dev/null
+tester restart
 echo "== HA runtime errors mentioning kittysense (expect none)"
 docker logs "$ID-ha" 2>&1 | grep -E "ERROR" | grep -i kittysense && exit 1 || echo "none"
+echo "ALL OK ($HA_IMAGE)"

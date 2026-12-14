@@ -6,7 +6,7 @@
   ],
   "timezone": "Europe/Helsinki",
   "schemaVersion": 39,
-  "version": 1,
+  "version": 2,
   "editable": true,
   "refresh": "1m",
   "time": {
@@ -14,7 +14,44 @@
     "to": "now"
   },
   "templating": {
-    "list": []
+    "list": [
+      {
+        "name": "bed",
+        "label": "Bed",
+        "type": "custom",
+        "query": "bed1,bed2",
+        "multi": true,
+        "includeAll": true,
+        "current": {
+          "selected": true,
+          "text": [
+            "All"
+          ],
+          "value": [
+            "$__all"
+          ]
+        },
+        "options": [
+          {
+            "selected": true,
+            "text": "All",
+            "value": "$__all"
+          },
+          {
+            "selected": false,
+            "text": "bed1",
+            "value": "bed1"
+          },
+          {
+            "selected": false,
+            "text": "bed2",
+            "value": "bed2"
+          }
+        ],
+        "hide": 0,
+        "skipUrlSync": false
+      }
+    ]
   },
   "annotations": {
     "list": []
@@ -23,7 +60,7 @@
     {
       "id": 1,
       "type": "stat",
-      "title": "Bed temperature now",
+      "title": "Temperature now",
       "datasource": {
         "type": "influxdb",
         "uid": "kittysense-influxql"
@@ -43,7 +80,8 @@
           "refId": "A",
           "rawQuery": true,
           "resultFormat": "time_series",
-          "query": "SELECT last(\"value\") FROM \"°C\" WHERE \"entity_id\" = 'kittysense_bed_temperature' AND $timeFilter"
+          "query": "SELECT last(\"value\") FROM \"°C\" WHERE \"entity_id\" =~ /^kittysense_(${bed:pipe})_temperature$/ AND $timeFilter GROUP BY \"entity_id\"",
+          "alias": "$tag_entity_id"
         }
       ],
       "fieldConfig": {
@@ -80,8 +118,17 @@
         },
         "colorMode": "background",
         "graphMode": "area",
-        "textMode": "value"
-      }
+        "textMode": "value_and_name"
+      },
+      "transformations": [
+        {
+          "id": "renameByRegex",
+          "options": {
+            "regex": "^.*kittysense_(bed\\d+|any_bed)_(?:temperature|occupied|seq)(.*)$",
+            "renamePattern": "$1$2"
+          }
+        }
+      ]
     },
     {
       "id": 2,
@@ -106,7 +153,8 @@
           "refId": "A",
           "rawQuery": true,
           "resultFormat": "time_series",
-          "query": "SELECT last(\"value\") FROM \"binary_sensor.kittysense_bed_occupied\" WHERE \"entity_id\" = 'kittysense_bed_occupied'"
+          "query": "SELECT last(\"value\") FROM /^binary_sensor\\.kittysense_(${bed:pipe})_occupied$/ GROUP BY \"entity_id\"",
+          "alias": "$tag_entity_id"
         }
       ],
       "description": "Last state change ever written (no time filter: HA writes only on change).",
@@ -155,8 +203,17 @@
         },
         "colorMode": "background",
         "graphMode": "none",
-        "textMode": "value"
-      }
+        "textMode": "value_and_name"
+      },
+      "transformations": [
+        {
+          "id": "renameByRegex",
+          "options": {
+            "regex": "^.*kittysense_(bed\\d+|any_bed)_(?:temperature|occupied|seq)(.*)$",
+            "renamePattern": "$1$2"
+          }
+        }
+      ]
     },
     {
       "id": 3,
@@ -181,28 +238,50 @@
           "refId": "A",
           "rawQuery": true,
           "resultFormat": "time_series",
-          "query": "SELECT last(\"value\") FROM \"°C\" WHERE \"entity_id\" = 'kittysense_bed_temperature' AND time > now() - 30d"
+          "query": "SELECT last(\"value\") FROM \"°C\" WHERE \"entity_id\" =~ /^kittysense_(${bed:pipe})_temperature$/ AND time > now() - 30d GROUP BY \"entity_id\"",
+          "alias": "$tag_entity_id"
         }
       ],
       "description": "Seconds since the last temperature point. Large = device offline / availability problem.",
-      "transformations": [],
+      "transformations": [
+        {
+          "id": "renameByRegex",
+          "options": {
+            "regex": "^.*kittysense_(bed\\d+|any_bed)_(?:temperature|occupied|seq)(.*)$",
+            "renamePattern": "$1$2"
+          }
+        }
+      ],
       "fieldConfig": {
         "defaults": {
           "unit": "dateTimeFromNow"
         },
-        "overrides": []
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byType",
+              "options": "time"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "${__series.name}"
+              }
+            ]
+          }
+        ]
       },
       "options": {
         "reduceOptions": {
           "calcs": [
             "lastNotNull"
           ],
-          "fields": "Time",
+          "fields": "/^kittysense_/",
           "values": false
         },
         "colorMode": "none",
         "graphMode": "none",
-        "textMode": "value"
+        "textMode": "value_and_name"
       }
     },
     {
@@ -228,7 +307,8 @@
           "refId": "A",
           "rawQuery": true,
           "resultFormat": "time_series",
-          "query": "SELECT sum(\"gap\") FROM (SELECT difference(\"value\") - 1 AS \"gap\" FROM \"sensor.kittysense_bed_seq\" WHERE \"entity_id\" = 'kittysense_bed_seq' AND $timeFilter) WHERE \"gap\" > 0"
+          "query": "SELECT sum(\"gap\") FROM (SELECT difference(\"value\") - 1 AS \"gap\" FROM /^sensor\\.kittysense_(${bed:pipe})_seq$/ WHERE $timeFilter GROUP BY \"entity_id\") WHERE \"gap\" > 0 GROUP BY \"entity_id\"",
+          "alias": "$tag_entity_id"
         }
       ],
       "description": "Sum of seq gaps (difference-1>0) in the selected range. Reboots (seq reset) are excluded.",
@@ -261,8 +341,17 @@
         },
         "colorMode": "value",
         "graphMode": "none",
-        "textMode": "value"
-      }
+        "textMode": "value_and_name"
+      },
+      "transformations": [
+        {
+          "id": "renameByRegex",
+          "options": {
+            "regex": "^.*kittysense_(bed\\d+|any_bed)_(?:temperature|occupied|seq)(.*)$",
+            "renamePattern": "$1$2"
+          }
+        }
+      ]
     },
     {
       "id": 5,
@@ -287,8 +376,8 @@
           "refId": "A",
           "rawQuery": true,
           "resultFormat": "time_series",
-          "query": "SELECT mean(\"value\") FROM \"°C\" WHERE \"entity_id\" = 'kittysense_bed_temperature' AND $timeFilter GROUP BY time($__interval) fill(null)",
-          "alias": "temperature"
+          "query": "SELECT mean(\"value\") FROM \"°C\" WHERE \"entity_id\" =~ /^kittysense_(${bed:pipe})_temperature$/ AND $timeFilter GROUP BY time($__interval), \"entity_id\" fill(null)",
+          "alias": "$tag_entity_id"
         }
       ],
       "description": "Dashed lines: T_off 25.5 (blue) and T_on 27.0 (orange) = contract defaults of HA input_number helpers. If you change the helpers in HA, edit the panel thresholds (or see README for the live-threshold option).",
@@ -330,12 +419,21 @@
         "tooltip": {
           "mode": "multi"
         }
-      }
+      },
+      "transformations": [
+        {
+          "id": "renameByRegex",
+          "options": {
+            "regex": "^.*kittysense_(bed\\d+|any_bed)_(?:temperature|occupied|seq)(.*)$",
+            "renamePattern": "$1$2"
+          }
+        }
+      ]
     },
     {
       "id": 6,
       "type": "state-timeline",
-      "title": "Occupancy",
+      "title": "Occupancy (selected beds)",
       "datasource": {
         "type": "influxdb",
         "uid": "kittysense-influxql"
@@ -355,8 +453,101 @@
           "refId": "A",
           "rawQuery": true,
           "resultFormat": "time_series",
-          "query": "SELECT last(\"value\") FROM \"binary_sensor.kittysense_bed_occupied\" WHERE \"entity_id\" = 'kittysense_bed_occupied' AND $timeFilter GROUP BY time($__interval) fill(previous)",
-          "alias": "occupancy"
+          "query": "SELECT last(\"value\") FROM /^binary_sensor\\.kittysense_(${bed:pipe})_occupied$/ WHERE $timeFilter GROUP BY time($__interval), \"entity_id\" fill(previous)",
+          "alias": "$tag_entity_id"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": {
+                  "text": "vacant",
+                  "color": "blue",
+                  "index": 0
+                },
+                "1": {
+                  "text": "occupied",
+                  "color": "orange",
+                  "index": 1
+                }
+              }
+            }
+          ],
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "blue",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 1
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "showValue": "never",
+        "mergeValues": true,
+        "rowHeight": 0.8,
+        "legend": {
+          "showLegend": false
+        }
+      },
+      "transformations": [
+        {
+          "id": "renameByRegex",
+          "options": {
+            "regex": "^.*kittysense_(bed\\d+|any_bed)_(?:temperature|occupied|seq)(.*)$",
+            "renamePattern": "$1$2"
+          }
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "type": "state-timeline",
+      "title": "Occupancy — all beds (ignores bed filter)",
+      "description": "bed1, bed2 and the HA aggregate any_bed (on while at least one bed is occupied). Fixed to all beds so the overview never hides a bed.",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "kittysense-influxql"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 19,
+        "w": 24,
+        "h": 6
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "kittysense-influxql"
+          },
+          "rawQuery": true,
+          "resultFormat": "time_series",
+          "alias": "$tag_entity_id",
+          "query": "SELECT last(\"value\") FROM /^binary_sensor\\.kittysense_(bed1|bed2|any_bed)_occupied$/ WHERE $timeFilter GROUP BY time($__interval), \"entity_id\" fill(previous)"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "renameByRegex",
+          "options": {
+            "regex": "^.*kittysense_(bed\\d+|any_bed)_(?:temperature|occupied|seq)(.*)$",
+            "renamePattern": "$1$2"
+          }
         }
       ],
       "fieldConfig": {
@@ -416,7 +607,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 19,
+        "y": 25,
         "w": 12,
         "h": 8
       },
@@ -429,8 +620,8 @@
           "refId": "A",
           "rawQuery": true,
           "resultFormat": "time_series",
-          "query": "SELECT sum(\"v\") / 60 FROM (SELECT last(\"value\") AS \"v\" FROM \"binary_sensor.kittysense_bed_occupied\" WHERE \"entity_id\" = 'kittysense_bed_occupied' AND $timeFilter GROUP BY time(1m) fill(previous)) GROUP BY time(1d) tz('Europe/Helsinki')",
-          "alias": "hours"
+          "query": "SELECT sum(\"v\") / 60 FROM (SELECT last(\"value\") AS \"v\" FROM /^binary_sensor\\.kittysense_(${bed:pipe})_occupied$/ WHERE $timeFilter GROUP BY time(1m), \"entity_id\" fill(previous)) GROUP BY time(1d), \"entity_id\" tz('Europe/Helsinki')",
+          "alias": "$tag_entity_id"
         }
       ],
       "description": "Minutes occupied (1-min resample, fill previous) / 60, Europe/Helsinki days.",
@@ -439,8 +630,7 @@
           "unit": "h",
           "decimals": 1,
           "color": {
-            "mode": "fixed",
-            "fixedColor": "orange"
+            "mode": "palette-classic"
           }
         },
         "overrides": []
@@ -449,10 +639,28 @@
         "xTickLabelRotation": 0,
         "showValue": "auto",
         "legend": {
-          "showLegend": false
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom"
         },
         "xField": "Time"
-      }
+      },
+      "transformations": [
+        {
+          "id": "renameByRegex",
+          "options": {
+            "regex": "^.*kittysense_(bed\\d+|any_bed)_(?:temperature|occupied|seq)(.*)$",
+            "renamePattern": "$1$2"
+          }
+        },
+        {
+          "id": "joinByField",
+          "options": {
+            "byField": "Time",
+            "mode": "outer"
+          }
+        }
+      ]
     },
     {
       "id": 8,
@@ -464,7 +672,7 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 19,
+        "y": 25,
         "w": 12,
         "h": 8
       },
@@ -477,8 +685,8 @@
           "refId": "A",
           "rawQuery": true,
           "resultFormat": "time_series",
-          "query": "SELECT count(\"d\") FROM (SELECT difference(last(\"value\")) AS \"d\" FROM \"binary_sensor.kittysense_bed_occupied\" WHERE \"entity_id\" = 'kittysense_bed_occupied' AND $timeFilter GROUP BY time(1m) fill(previous)) WHERE \"d\" > 0 GROUP BY time(1d) tz('Europe/Helsinki')",
-          "alias": "visits"
+          "query": "SELECT count(\"d\") FROM (SELECT difference(last(\"value\")) AS \"d\" FROM /^binary_sensor\\.kittysense_(${bed:pipe})_occupied$/ WHERE $timeFilter GROUP BY time(10s), \"entity_id\" fill(previous)) WHERE \"d\" > 0 GROUP BY time(1d), \"entity_id\" tz('Europe/Helsinki')",
+          "alias": "$tag_entity_id"
         }
       ],
       "description": "Number of vacant->occupied transitions per Europe/Helsinki day.",
@@ -487,8 +695,7 @@
           "unit": "none",
           "decimals": 0,
           "color": {
-            "mode": "fixed",
-            "fixedColor": "purple"
+            "mode": "palette-classic"
           }
         },
         "overrides": []
@@ -496,10 +703,28 @@
       "options": {
         "showValue": "auto",
         "legend": {
-          "showLegend": false
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom"
         },
         "xField": "Time"
-      }
+      },
+      "transformations": [
+        {
+          "id": "renameByRegex",
+          "options": {
+            "regex": "^.*kittysense_(bed\\d+|any_bed)_(?:temperature|occupied|seq)(.*)$",
+            "renamePattern": "$1$2"
+          }
+        },
+        {
+          "id": "joinByField",
+          "options": {
+            "byField": "Time",
+            "mode": "outer"
+          }
+        }
+      ]
     },
     {
       "id": 9,
@@ -511,7 +736,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 27,
+        "y": 33,
         "w": 12,
         "h": 8
       },
@@ -524,8 +749,8 @@
           "refId": "A",
           "rawQuery": true,
           "resultFormat": "time_series",
-          "query": "SELECT mean(\"value\") FROM \"dBm\" WHERE \"entity_id\" = 'kittysense_bed_rssi' AND $timeFilter GROUP BY time($__interval) fill(null)",
-          "alias": "rssi"
+          "query": "SELECT mean(\"value\") FROM \"dBm\" WHERE \"entity_id\" =~ /^kittysense_(${bed:pipe})_rssi$/ AND $timeFilter GROUP BY time($__interval), \"entity_id\" fill(null)",
+          "alias": "$tag_entity_id"
         },
         {
           "datasource": {
@@ -535,8 +760,8 @@
           "refId": "B",
           "rawQuery": true,
           "resultFormat": "time_series",
-          "query": "SELECT count(\"value\") FROM \"°C\" WHERE \"entity_id\" = 'kittysense_bed_temperature' AND $timeFilter GROUP BY time(5m) fill(0)",
-          "alias": "readings/5min"
+          "query": "SELECT count(\"value\") FROM \"°C\" WHERE \"entity_id\" =~ /^kittysense_(${bed:pipe})_temperature$/ AND $timeFilter GROUP BY time(5m), \"entity_id\" fill(0)",
+          "alias": "$tag_entity_id readings/5min"
         }
       ],
       "description": "Readings/5min dropping to 0 = device offline (expected 30 at 10 s interval).",
@@ -549,8 +774,8 @@
         "overrides": [
           {
             "matcher": {
-              "id": "byName",
-              "options": "rssi"
+              "id": "byRegexp",
+              "options": ".*rssi$"
             },
             "properties": [
               {
@@ -560,13 +785,6 @@
               {
                 "id": "custom.axisPlacement",
                 "value": "left"
-              },
-              {
-                "id": "color",
-                "value": {
-                  "mode": "fixed",
-                  "fixedColor": "yellow"
-                }
               },
               {
                 "id": "custom.drawStyle",
@@ -580,8 +798,8 @@
           },
           {
             "matcher": {
-              "id": "byName",
-              "options": "readings/5min"
+              "id": "byRegexp",
+              "options": ".*readings/5min$"
             },
             "properties": [
               {
@@ -599,13 +817,6 @@
               {
                 "id": "min",
                 "value": 0
-              },
-              {
-                "id": "color",
-                "value": {
-                  "mode": "fixed",
-                  "fixedColor": "green"
-                }
               }
             ]
           }
@@ -619,7 +830,23 @@
         "tooltip": {
           "mode": "multi"
         }
-      }
+      },
+      "transformations": [
+        {
+          "id": "renameByRegex",
+          "options": {
+            "regex": "^.*kittysense_(bed\\d+|any_bed)_(?:temperature|occupied|seq)(.*)$",
+            "renamePattern": "$1$2"
+          }
+        },
+        {
+          "id": "renameByRegex",
+          "options": {
+            "regex": "^kittysense_(bed\\d+)_rssi$",
+            "renamePattern": "$1 rssi"
+          }
+        }
+      ]
     },
     {
       "id": 10,
@@ -631,7 +858,7 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 27,
+        "y": 33,
         "w": 12,
         "h": 8
       },
@@ -644,8 +871,8 @@
           "refId": "A",
           "rawQuery": true,
           "resultFormat": "time_series",
-          "alias": "lost messages",
-          "query": "SELECT \"gap\" FROM (SELECT difference(\"value\") - 1 AS \"gap\" FROM \"sensor.kittysense_bed_seq\" WHERE \"entity_id\" = 'kittysense_bed_seq' AND $timeFilter) WHERE \"gap\" > 0"
+          "alias": "$tag_entity_id lost messages",
+          "query": "SELECT \"gap\" FROM (SELECT difference(\"value\") - 1 AS \"gap\" FROM /^sensor\\.kittysense_(${bed:pipe})_seq$/ WHERE $timeFilter GROUP BY \"entity_id\") WHERE \"gap\" > 0 GROUP BY \"entity_id\""
         },
         {
           "datasource": {
@@ -655,8 +882,8 @@
           "refId": "B",
           "rawQuery": true,
           "resultFormat": "time_series",
-          "alias": "reboot (seq reset)",
-          "query": "SELECT \"gap\" / abs(\"gap\") * -1 FROM (SELECT difference(\"value\") - 1 AS \"gap\" FROM \"sensor.kittysense_bed_seq\" WHERE \"entity_id\" = 'kittysense_bed_seq' AND $timeFilter) WHERE \"gap\" < 0"
+          "alias": "$tag_entity_id reboot (seq reset)",
+          "query": "SELECT \"gap\" / abs(\"gap\") * -1 FROM (SELECT difference(\"value\") - 1 AS \"gap\" FROM /^sensor\\.kittysense_(${bed:pipe})_seq$/ WHERE $timeFilter GROUP BY \"entity_id\") WHERE \"gap\" < 0 GROUP BY \"entity_id\""
         }
       ],
       "description": "Per reading: lost messages = difference(seq)-1 when > 0. A seq reset (reboot) is drawn as a red bar of height 1.",
@@ -675,8 +902,8 @@
         "overrides": [
           {
             "matcher": {
-              "id": "byName",
-              "options": "lost messages"
+              "id": "byRegexp",
+              "options": ".*lost messages$"
             },
             "properties": [
               {
@@ -690,8 +917,8 @@
           },
           {
             "matcher": {
-              "id": "byName",
-              "options": "reboot (seq reset)"
+              "id": "byRegexp",
+              "options": ".*reboot \\(seq reset\\)$"
             },
             "properties": [
               {
@@ -714,7 +941,16 @@
         "tooltip": {
           "mode": "multi"
         }
-      }
+      },
+      "transformations": [
+        {
+          "id": "renameByRegex",
+          "options": {
+            "regex": "^.*kittysense_(bed\\d+|any_bed)_(?:temperature|occupied|seq)(.*)$",
+            "renamePattern": "$1$2"
+          }
+        }
+      ]
     }
   ]
 }

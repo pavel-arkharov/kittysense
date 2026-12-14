@@ -1,6 +1,10 @@
 """Analysis of recorded runs.
 
-    python -m eval.analyze RUN [RUN ...] [--ground-truth gt.csv] [--influx | --influx-csv f.csv] [--out DIR]
+    python -m eval.analyze RUN [RUN ...] [--device bed1|bed2] [--ground-truth gt.csv]
+                           [--influx | --influx-csv f.csv] [--out DIR]
+
+The device of each run is taken from its meta.json ("device"); --device is only needed for
+old runs that do not record it (default bed1). A --device that contradicts a run's meta is refused.
 
 Per run writes RUN/analysis/{summary.md, *.png}. With 2+ runs also writes a comparison
 (DIR, default eval/runs/compare-<names>/) with an overlaid RTT CDF and a side-by-side table.
@@ -11,6 +15,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import warnings
 from pathlib import Path
 
 import matplotlib
@@ -20,16 +25,16 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
-from .common import T_ECHO, T_OCC, T_STATE, load_run, parse_json  # noqa: E402
+from .common import DEFAULT_DEVICE, DEVICES, Topics, load_run, parse_json  # noqa: E402
 
 ECHO_MATCH_WINDOW_S = 30.0
 INFLUX_MATCH_WINDOW_S = 60.0  # seq values repeat after a reboot: only join an Influx point to a recent state
 
 
 # ---------------------------------------------------------------- extraction
-def states(df: pd.DataFrame) -> pd.DataFrame:
-    """State messages -> columns rx, seq, t, qos, bytes (sorted by rx)."""
-    s = df[df.topic == T_STATE]
+def states(df: pd.DataFrame, device: str = DEFAULT_DEVICE) -> pd.DataFrame:
+    """State messages of `device` -> columns rx, seq, t, qos, bytes (sorted by rx)."""
+    s = df[df.topic == Topics(device).state]
     rows = []
     for r in s.itertuples():
         p = parse_json(r.payload)
@@ -40,8 +45,8 @@ def states(df: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(rows, columns=["rx", "seq", "t", "qos", "bytes"]).sort_values("rx", kind="stable").reset_index(drop=True)
 
 
-def echoes(df: pd.DataFrame) -> pd.DataFrame:
-    e = df[df.topic == T_ECHO]
+def echoes(df: pd.DataFrame, device: str = DEFAULT_DEVICE) -> pd.DataFrame:
+    e = df[df.topic == Topics(device).echo]
     rows = [{"rx": r.rx, "seq": p["seq"]} for r in e.itertuples()
             if (p := parse_json(r.payload)) and isinstance(p.get("seq"), int)]
     return pd.DataFrame(rows, columns=["rx", "seq"]).sort_values("rx", kind="stable").reset_index(drop=True)
@@ -167,9 +172,10 @@ def load_ground_truth(path, end: float | None = None) -> list[tuple[float, float
     raise ValueError(f"{path}: expected columns start,end or wall_ts,event; got {list(g.columns)}")
 
 
-def occupancy_intervals(df: pd.DataFrame, end: float) -> list[tuple[float, float]]:
+def occupancy_intervals(df: pd.DataFrame, end: float, device: str = DEFAULT_DEVICE
+                        ) -> list[tuple[float, float]]:
     """Predicted occupied intervals from the occupancy topic (receive times). Open interval closed at `end`."""
-    o = df[df.topic == T_OCC].sort_values("rx")
+    o = df[df.topic == Topics(device).occ].sort_values("rx")
     out, start = [], None
     for r in o.itertuples():
         v = r.payload.strip().lower()
@@ -214,13 +220,13 @@ def describe_s(v) -> dict:
 
 
 # ---------------------------------------------------------------- Influx
-def influx_query_seq(start: float, end: float) -> pd.DataFrame:
-    """Query HA-written seq diagnostic points from InfluxDB v2. Env: INFLUX_URL, INFLUX_TOKEN,
-    INFLUX_ORG, INFLUX_BUCKET (default kittysense), INFLUX_SEQ_ENTITY (default kittysense_bed_seq)."""
+def influx_query_seq(start: float, end: float, device: str = DEFAULT_DEVICE) -> pd.DataFrame:
+    """Query HA-written seq diagnostic points (tag entity_id kittysense_<device>_seq) from InfluxDB v2.
+    Env: INFLUX_URL, INFLUX_TOKEN, INFLUX_ORG, INFLUX_BUCKET (default kittysense)."""
     import io
 
     import requests
-    ent = os.environ.get("INFLUX_SEQ_ENTITY", "kittysense_bed_seq")
+    ent = Topics(device).seq_entity
     bucket = os.environ.get("INFLUX_BUCKET", "kittysense")
     flux = (f'from(bucket:"{bucket}") |> range(start: {int(start) - 60}, stop: {int(end) + 120}) '
             f'|> filter(fn:(r) => r.entity_id == "{ent}" and r._field == "value") '
@@ -273,13 +279,39 @@ def label(meta: dict, run_dir: Path) -> str:
     return meta.get("variant") or run_dir.name
 
 
-def analyze_run(run_dir, ground_truth=None, influx_df=None, use_influx=False, occ_tol=300.0) -> dict:
+def run_device(meta: dict, device: str | None, run_dir=None) -> str:
+    """Device to analyse: the run's recorded device; else `device`; else bed1.
+    Raises ValueError when `device` contradicts the recorded one."""
+    rec = meta.get("device")
+    if rec and device and rec != device:
+        raise ValueError(f"{run_dir}: run was recorded for device {rec!r}, but --device {device!r} was given")
+    return rec or device or DEFAULT_DEVICE
+
+
+def check_ground_truth_device(path, device: str) -> None:
+    """Warn when the ground truth sits next to a meta.json (simulator run) of another device."""
+    meta = Path(path).parent / "meta.json"
+    if not meta.is_file():
+        return
+    try:
+        gt_dev = json.loads(meta.read_text()).get("device")
+    except ValueError:
+        return
+    if gt_dev and gt_dev != device:
+        warnings.warn(f"ground truth {path} comes from a {gt_dev} run, but the run analysed is {device}; "
+                      f"use the ground_truth.csv of the simulator started with --device {device}",
+                      stacklevel=2)
+
+
+def analyze_run(run_dir, ground_truth=None, influx_df=None, use_influx=False, occ_tol=300.0,
+                device: str | None = None) -> dict:
     run_dir = Path(run_dir)
     meta, df = load_run(run_dir)
+    device = run_device(meta, device, run_dir)
     out = run_dir / "analysis"
     out.mkdir(exist_ok=True)
-    st, ec = states(df), echoes(df)
-    res = {"label": label(meta, run_dir), "meta": meta, "loss": loss_stats(st),
+    st, ec = states(df, device), echoes(df, device)
+    res = {"label": label(meta, run_dir), "device": device, "meta": meta, "loss": loss_stats(st),
            "throughput": throughput(st, meta)}
     r = rtt(st, ec)
     res["rtt_df"] = r
@@ -289,7 +321,7 @@ def analyze_run(run_dir, ground_truth=None, influx_df=None, use_influx=False, oc
 
     L, T, R = res["loss"], res["throughput"], res["rtt"]
     md = [f"# Run `{run_dir.name}`", "",
-          f"Scenario **{meta.get('scenario')}**, variant **{res['label']}**, config `{meta.get('config')}`, "
+          f"Device **{device}**, scenario **{meta.get('scenario')}**, variant **{res['label']}**, config `{meta.get('config')}`, "
           f"broker `{meta.get('broker')}`.", "", "## Delivery and throughput", "",
           md_table([("duration (s)", T["duration_s"]), ("state msgs received", L["received"]),
                     ("expected (seq span)", L["expected"]), ("lost", L["lost"]),
@@ -323,7 +355,7 @@ def analyze_run(run_dir, ground_truth=None, influx_df=None, use_influx=False, oc
 
     # Influx
     if influx_df is None and use_influx:
-        influx_df = influx_query_seq(meta["start"], meta["end"])
+        influx_df = influx_query_seq(meta["start"], meta["end"], device)
     if influx_df is not None:
         il = influx_latency(st, influx_df)
         il.to_csv(out / "influx_latency.csv", index=False)
@@ -336,12 +368,13 @@ def analyze_run(run_dir, ground_truth=None, influx_df=None, use_influx=False, oc
 
     # occupancy
     if ground_truth is not None:
+        check_ground_truth_device(ground_truth, device)
         run_end = meta.get("end") or df.rx.max()
         run_start = meta.get("start") or df.rx.min()
         # keep only presence that overlaps the recorded window, clipped to it
         truth = [(max(a, run_start), min(b, run_end))
                  for a, b in load_ground_truth(ground_truth, end=run_end) if a < run_end and b > run_start]
-        pred = occupancy_intervals(df, run_end)
+        pred = occupancy_intervals(df, run_end, device)
         oc = occupancy_accuracy(truth, pred, occ_tol)
         res["occupancy"] = oc
         pd.DataFrame(oc["rows"]).to_csv(out / "occupancy_events.csv", index=False)
@@ -401,6 +434,8 @@ def compare(results: list[dict], out: Path) -> Path:
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("runs", nargs="+")
+    ap.add_argument("--device", choices=DEVICES, default=None,
+                    help="bed to analyse; default = device in each run's meta.json, else bed1")
     ap.add_argument("--ground-truth", help="CSV: start,end intervals or simulator ground_truth.csv (wall_ts,sim_t,event)")
     ap.add_argument("--occ-tolerance", type=float, default=300.0)
     g = ap.add_mutually_exclusive_group()
@@ -409,9 +444,12 @@ def main(argv=None):
     ap.add_argument("--out", help="comparison output dir")
     a = ap.parse_args(argv)
     idf = pd.read_csv(a.influx_csv, comment="#") if a.influx_csv else None
-    res = [analyze_run(r, a.ground_truth, idf, a.influx, a.occ_tolerance) for r in a.runs]
+    try:
+        res = [analyze_run(r, a.ground_truth, idf, a.influx, a.occ_tolerance, a.device) for r in a.runs]
+    except ValueError as e:
+        ap.error(str(e))
     for r, d in zip(res, a.runs):
-        print(f"{d}/analysis/summary.md  loss={_fmt(r['loss']['loss_pct'], 3)}%  "
+        print(f"{d}/analysis/summary.md  [{r['device']}]  loss={_fmt(r['loss']['loss_pct'], 3)}%  "
               f"rtt p50={_fmt(r['rtt']['p50'])}ms p95={_fmt(r['rtt']['p95'])}ms")
     if len(res) > 1:
         out = Path(a.out) if a.out else Path(a.runs[0]).parent / ("compare-" + "-vs-".join(r["label"] for r in res))

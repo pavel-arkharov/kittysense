@@ -63,3 +63,32 @@ def test_rate_scenario_smoke(tmp_path):
     r = A.analyze_run(dirs[0])
     assert r["loss"]["received"] > 5 and r["loss"]["lost"] > 0
     assert r["rtt"]["n"] > 5 and r["rtt"]["p50"] < 200
+    assert json.loads((dirs[0] / "meta.json").read_text())["device"] == "bed1"
+    assert "-bed1-rate-1s" in dirs[0].name
+
+
+def test_bed2_records_only_bed2(tmp_path):
+    from eval.common import Topics
+    t2 = Topics("bed2")
+    stop = threading.Event()
+
+    def pub():
+        c = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2, client_id="fake-two-beds")
+        c.connect("localhost", int(PORT)); c.loop_start()
+        seq = 0
+        while not stop.is_set():
+            c.publish(t2.state, json.dumps({"seq": seq, "t": 24.0}))
+            c.publish(T_STATE, json.dumps({"seq": 1000 + seq, "t": 20.0}))  # bed1 noise
+            seq += 1
+            stop.wait(0.05)
+        c.loop_stop(); c.disconnect()
+    th = threading.Thread(target=pub, daemon=True)
+    th.start()
+    try:
+        dirs = run_scenario("rate", duration=1.5, host="localhost", port=int(PORT), settle=0.3,
+                            variants=["1s"], runs_dir=tmp_path, device="bed2")
+    finally:
+        stop.set(); th.join(5)
+    lines = [json.loads(x) for x in (dirs[0] / "messages.jsonl").read_text().splitlines()]
+    assert lines and all(m["topic"].startswith("kittysense/bed2/") for m in lines)
+    assert json.loads((dirs[0] / "meta.json").read_text())["device"] == "bed2"

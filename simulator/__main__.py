@@ -1,4 +1,4 @@
-"""CLI: python -m simulator --scenario <name> --rate 1|10 --mode compact|verbose --duration S"""
+"""CLI: python -m simulator [--device bed1|bed2] --scenario <name> --rate 1|10 --mode compact|verbose --duration S"""
 from __future__ import annotations
 
 import argparse
@@ -7,7 +7,7 @@ import os
 import time
 from pathlib import Path
 
-from .payload import Config
+from .payload import DEFAULT_DEVICE, DEVICES, Config
 from .scenarios import SCENARIOS, make
 
 
@@ -23,8 +23,15 @@ def load_dotenv(path: Path) -> None:
         os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
 
 
+def default_out(device: str, scenario: str, ts: str | None = None) -> Path:
+    ts = ts or time.strftime("%Y%m%d-%H%M%S")
+    return Path(__file__).parent / "runs" / f"{device}-{scenario}-{ts}"
+
+
 def parse_args(argv=None):
     ap = argparse.ArgumentParser(prog="python -m simulator", description="kittysense Pico W simulator")
+    ap.add_argument("--device", choices=DEVICES, default=DEFAULT_DEVICE,
+                    help="device id: sets topics kittysense/<device>/..., client id and default --out")
     ap.add_argument("--scenario", required=True, choices=sorted(SCENARIOS))
     ap.add_argument("--rate", type=int, default=10, help="publish interval seconds (1 or 10; 1-3600 accepted)")
     ap.add_argument("--mode", choices=("compact", "verbose"), default="compact")
@@ -34,7 +41,7 @@ def parse_args(argv=None):
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--speed", type=float, default=1.0,
                     help="scenario time multiplier (e.g. 10 => 10 s of curve per wall second)")
-    ap.add_argument("--out", type=Path, default=None, help="output dir (default simulator/runs/<scenario>-<ts>)")
+    ap.add_argument("--out", type=Path, default=None, help="output dir (default simulator/runs/<device>-<scenario>-<ts>)")
     ap.add_argument("--host", default=None)
     ap.add_argument("--port", type=int, default=None)
     ap.add_argument("--env", type=Path, default=Path(".env"))
@@ -54,15 +61,15 @@ def main(argv=None) -> None:
     load_dotenv(a.env)
     from .device import SimDevice  # import here so --help works without paho
 
-    out = a.out or Path(__file__).parent / "runs" / f"{a.scenario}-{time.strftime('%Y%m%d-%H%M%S')}"
+    out = a.out or default_out(a.device, a.scenario)
     cfg = Config(interval_s=a.rate, mode=a.mode, test=a.test, avg_n=a.avg_n)
     dev = SimDevice(make(a.scenario, a.seed), cfg, out,
                     host=a.host or os.environ.get("MQTT_HOST", "localhost"),
                     port=a.port or int(os.environ.get("MQTT_PORT", "1883")),
                     user=os.environ.get("MQTT_USER") or None,
                     password=os.environ.get("MQTT_PASS") or None,
-                    speed=a.speed)
-    logging.info("output -> %s", out)
+                    speed=a.speed, device=a.device)
+    logging.info("device %s, output -> %s", a.device, out)
     try:
         dev.run(a.duration)
     except KeyboardInterrupt:

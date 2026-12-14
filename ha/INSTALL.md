@@ -1,13 +1,13 @@
-# Installing the kittysense package on the live Home Assistant
+# Installing / upgrading the kittysense packages on the live Home Assistant
 
-Tested against HA 2026.12.2 (container `stable`). Paths assume the HA config dir is `/config`.
+Tested with HA 2026.2.3 (the live version) and `stable` in docker (`ha/test/run_test.sh`). Paths assume the HA config dir is `/config`.
 
 ## 0. Back up first
-Settings > System > Backups > Create backup (full). Or at least copy `/config/configuration.yaml`, `/config/secrets.yaml`, and `/config/packages/` somewhere safe.
+Settings > System > Backups > Create backup (full). Or at least copy `/config/configuration.yaml`, `/config/secrets.yaml` and `/config/packages/`.
 
 ## 1. Prerequisites
-- MQTT integration installed and connected to the broker the Pico uses (Settings > Devices & services > MQTT).
-- `configuration.yaml` loads packages. If it doesn't yet, add:
+- MQTT integration connected to the broker the Picos use (Settings > Devices & services > MQTT).
+- `configuration.yaml` loads packages:
   ```yaml
   homeassistant:
     packages: !include_dir_named packages
@@ -16,29 +16,37 @@ Settings > System > Backups > Create backup (full). Or at least copy `/config/co
 ## 2. Copy files
 ```
 mkdir -p /config/packages
-cp ha/packages/kittysense.yaml /config/packages/kittysense.yaml
-cp ha/influxdb.yaml /config/influxdb.yaml
+rm -f /config/packages/kittysense.yaml           # old single-bed package (v1.1), if present
+cp ha/packages/kittysense_bed1.yaml ha/packages/kittysense_bed2.yaml ha/packages/kittysense_common.yaml /config/packages/
+cp ha/influxdb.yaml /config/influxdb.yaml         # unchanged in v1.2; globs already match kittysense_bed1_*, _bed2_*
 ```
+All three package files are needed (the bed packages use the Telegram switch from `kittysense_common.yaml`).
 
 ## 3. Secrets
-Append the keys from `ha/secrets.yaml.example` to `/config/secrets.yaml` with real values. `kittysense_telegram_chat_id` must exist (any placeholder number is fine until Telegram is set up) because the package references it.
+Append the keys from `ha/secrets.yaml.example` to `/config/secrets.yaml` (skip if already there). `kittysense_telegram_chat_id` must exist (any number until Telegram is set up).
 
 ## 4. InfluxDB v2
-- Connection (URL/host, port, SSL, org, bucket `kittysense`, token): Settings > Devices & services > Add integration > InfluxDB, API v2, using the `kittysense_influxdb_*` values. HA 2026.x no longer accepts these keys in YAML.
-- Filter: add `influxdb: !include influxdb.yaml` to `configuration.yaml`. If an `influxdb:` block already exists, merge the two globs into its `include.entity_globs` instead. Careful: if the existing block has no `include`, adding one restricts export to kittysense entities only.
+- Connection (URL, org, bucket `kittysense`, token): Settings > Devices & services > Add integration > InfluxDB, API v2. HA no longer accepts these keys in YAML.
+- Filter: `influxdb: !include influxdb.yaml` in `configuration.yaml`. If an `influxdb:` block already exists, merge the two globs into its `include.entity_globs`.
 
 ## 5. Check config, then restart
-Developer tools > YAML > Check configuration (or `ha core check` on HA OS, or `docker exec homeassistant python -m homeassistant --script check_config -c /config`). Fix anything reported, then Settings > System > Restart.
+Developer tools > YAML > Check configuration, then Settings > System > Restart (a full restart, not "Quick reload").
+Even if only a YAML reload is done, the defaults are seeded within a minute.
 
 ## 6. Verify
-- Developer tools > States: filter `kittysense` — temperature updates when the Pico publishes.
-- Toggle `input_boolean.kittysense_test_mode`: a retained JSON appears on `kittysense/bed1/config/set`, and `echo` messages start flowing.
-- Warm the sensor above T_on for hold_on_s: `binary_sensor.kittysense_bed_occupied` turns on, `kittysense/bed1/occupancy` = `occupied` (retained), LED turns on.
+- Developer tools > States, filter `kittysense_bed`: `input_number.kittysense_bed1_t_on` = 27, `_t_off` = 25.5, `_hold_on_s` = 30, `_hold_off_s` = 120 (same for bed2) within a minute of the restart.
+- `sensor.kittysense_bed1_temperature` updates when the bed1 Pico publishes (bed2 likewise; flash each Pico with its own `KS_DEVICE_ID`).
+- Warm one sensor above T_on for hold_on_s: only that bed's `binary_sensor.kittysense_<bed>_occupied` turns on, `kittysense/<bed>/occupancy` = `occupied` (retained), its LED turns on, `binary_sensor.kittysense_any_bed_occupied` turns on.
 
-## 7. Telegram (when the bot token is available)
-Settings > Devices & services > Add integration > Telegram bot (polling or webhook), paste `kittysense_telegram_bot_token`, allow the chat id. Then turn on `input_boolean.kittysense_notify_enabled`. Until then notifications are skipped.
+## 7. Clean up after upgrading from v1.1
+The old entities (`sensor.kittysense_bed_temperature`, `binary_sensor.kittysense_bed_occupied`, ...) stay in the entity registry as "not provided".
+Settings > Devices & services > Entities, search `kittysense_bed_`, select them, Remove. Old helpers (`input_number.kittysense_t_on`, ...) disappear by themselves.
+Dashboards / automations of your own that used the old ids must be pointed at the `kittysense_bed1_*` ids.
+Old InfluxDB points keep their old names; Grafana only queries the new names.
+
+## 8. Telegram (when the bot token is available)
+Settings > Devices & services > Add integration > Telegram bot, paste `kittysense_telegram_bot_token`, allow the chat id. Then turn on `input_boolean.kittysense_notify_enabled`. Messages name the bed: `Kittysense: bed2 is OCCUPIED (27.4 °C)`.
 
 ## Notes
-- The threshold/hold helpers have no `initial:`, so changes made in the UI persist across restarts. On the first start the package writes the contract defaults (T_on 27.0, T_off 25.5, hold_on_s 30, hold_off_s 120) and turns on `input_boolean.kittysense_defaults_seeded`. To go back to the defaults, turn that boolean off and restart HA.
-- On every HA start, occupancy is re-evaluated from the current temperature (waits up to 30 s for a reading; ≥ T_on occupied, ≤ T_off vacant, in between the restored state is kept) and republished retained.
-- Rollback: delete `/config/packages/kittysense.yaml` and the `influxdb:` line, restart (or restore the backup).
+- Threshold/hold helpers have no `initial:`, so UI changes persist across restarts. See README "Default thresholds" for how seeding works.
+- Rollback: delete the three `kittysense_*.yaml` packages, put back the backup's `kittysense.yaml`, restart.
