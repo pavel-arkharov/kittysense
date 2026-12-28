@@ -213,3 +213,19 @@ def test_influx_query_uses_device_entity(monkeypatch):
         monkeypatch.setenv(k, "x")
     A.influx_query_seq(0, 10, "bed2")
     assert 'r.entity_id == "kittysense_bed2_seq"' in sent["flux"]
+
+
+def test_describe_run_spells_out_interval():
+    from eval.analyze import describe_run
+    assert describe_run({"config": {"interval_s": 10, "mode": "compact"}}, "10s") == \
+        "sending interval 10 s, compact, QoS 0"
+    assert describe_run({"config": {"interval_s": 1, "mode": "verbose"}}, "x") == \
+        "sending interval 1 s, verbose, QoS 1"
+    assert describe_run({}, "10s") == "10s"
+
+
+def test_occupancy_intervals_infers_occupied_at_start():
+    df = pd.DataFrame({"rx": [5.0, 12.0], "topic": ["kittysense/bed1/occupancy"] * 2,
+                       "payload": ["vacant", "occupied"]})
+    assert A.occupancy_intervals(df, end=20.0, start_ts=0.0) == [(0.0, 5.0), (12.0, 20.0)]
+    assert A.occupancy_intervals(df, end=20.0) == [(12.0, 20.0)]

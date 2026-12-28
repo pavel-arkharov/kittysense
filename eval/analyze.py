@@ -172,11 +172,18 @@ def load_ground_truth(path, end: float | None = None) -> list[tuple[float, float
     raise ValueError(f"{path}: expected columns start,end or wall_ts,event; got {list(g.columns)}")
 
 
-def occupancy_intervals(df: pd.DataFrame, end: float, device: str = DEFAULT_DEVICE
-                        ) -> list[tuple[float, float]]:
-    """Predicted occupied intervals from the occupancy topic (receive times). Open interval closed at `end`."""
+def occupancy_intervals(df: pd.DataFrame, end: float, device: str = DEFAULT_DEVICE,
+                        start_ts: float | None = None) -> list[tuple[float, float]]:
+    """Predicted occupied intervals from the occupancy topic (receive times). Open interval closed at `end`.
+
+    HA publishes occupancy only on change. If the recording began while the bed was already
+    occupied and no retained message was received, the first message seen is `vacant`; with
+    `start_ts` given, that case counts as occupied from `start_ts`.
+    """
     o = df[df.topic == Topics(device).occ].sort_values("rx")
     out, start = [], None
+    if start_ts is not None and len(o) and o.iloc[0].payload.strip().lower() == "vacant":
+        start = start_ts
     for r in o.itertuples():
         v = r.payload.strip().lower()
         if v == "occupied" and start is None:
@@ -342,7 +349,7 @@ def analyze_run(run_dir, ground_truth=None, influx_df=None, use_influx=False, oc
         ax.hist(r.rtt_ms, bins=min(60, max(10, len(r) // 10)), color="#3b6ea5")
         for q, ls in (("p50", "--"), ("p95", ":")):
             ax.axvline(R[q], color="k", ls=ls, lw=1, label=f"{q} = {R[q]:.1f} ms")
-        ax.set_xlabel("RTT (ms)"); ax.set_ylabel("count"); ax.set_title(f"Echo RTT — {res['label']}")
+        ax.set_xlabel("RTT (ms)"); ax.set_ylabel("count"); ax.set_title(f"Echo RTT ({describe_run(meta, res['label'])})")
         ax.legend(); fig.tight_layout(); fig.savefig(out / "rtt_hist.png", dpi=150); plt.close(fig)
     if len(st):
         fig, ax = plt.subplots(figsize=(6, 3.5))
@@ -350,7 +357,7 @@ def analyze_run(run_dir, ground_truth=None, influx_df=None, use_influx=False, oc
         for g in L["gaps"]:
             ax.axhspan(g["after_seq"] + .5, g["after_seq"] + g["missing"] + .5, color="r", alpha=.3)
         ax.set_xlabel("time since first msg (s)"); ax.set_ylabel("seq")
-        ax.set_title(f"Sequence (red = lost) — {res['label']}")
+        ax.set_title(f"Sequence, red = lost ({describe_run(meta, res['label'])})")
         fig.tight_layout(); fig.savefig(out / "seq.png", dpi=150); plt.close(fig)
 
     # Influx
@@ -374,7 +381,7 @@ def analyze_run(run_dir, ground_truth=None, influx_df=None, use_influx=False, oc
         # keep only presence that overlaps the recorded window, clipped to it
         truth = [(max(a, run_start), min(b, run_end))
                  for a, b in load_ground_truth(ground_truth, end=run_end) if a < run_end and b > run_start]
-        pred = occupancy_intervals(df, run_end, device)
+        pred = occupancy_intervals(df, run_end, device, start_ts=run_start)
         oc = occupancy_accuracy(truth, pred, occ_tol)
         res["occupancy"] = oc
         pd.DataFrame(oc["rows"]).to_csv(out / "occupancy_events.csv", index=False)
@@ -384,11 +391,24 @@ def analyze_run(run_dir, ground_truth=None, influx_df=None, use_influx=False, oc
                          ("missed", oc["missed"]), ("false detections", oc["false_detections"]),
                          ("entry delay mean / p50 / max (s)", f"{_fmt(E['mean'])} / {_fmt(E['p50'])} / {_fmt(E['max'])}"),
                          ("exit delay mean / p50 / max (s)", f"{_fmt(X['mean'])} / {_fmt(X['p50'])} / {_fmt(X['max'])}")])]
-        _plot_occupancy(st, truth, pred, out / "occupancy.png", res["label"])
+        _plot_occupancy(st, truth, pred, out / "occupancy.png", describe_run(meta, res["label"]))
 
     (out / "summary.md").write_text("\n".join(md) + "\n")
     return res
 
+
+
+def describe_run(meta: dict, fallback: str) -> str:
+    """Human-readable run settings for chart titles, e.g. 'sending interval 10 s, compact, QoS 0'.
+
+    A bare variant label like '10s' reads as a duration on a chart, so titles spell it out.
+    """
+    cfg = meta.get("config") or {}
+    if not isinstance(cfg, dict) or "interval_s" not in cfg:
+        return fallback
+    mode = cfg.get("mode", "compact")
+    qos = 1 if mode == "verbose" else 0
+    return f"sending interval {cfg['interval_s']} s, {mode}, QoS {qos}"
 
 def _plot_occupancy(st, truth, pred, path, title):
     starts = ([st.rx.min()] if len(st) else []) + [a for a, _ in truth] + [a for a, _ in pred]
@@ -400,7 +420,7 @@ def _plot_occupancy(st, truth, pred, path, title):
         ax.axvspan(a - t0, b - t0, ymin=0, ymax=.5, color="g", alpha=.25, label="ground truth" if i == 0 else None)
     for i, (a, b) in enumerate(pred):
         ax.axvspan(a - t0, b - t0, ymin=.5, ymax=1, color="orange", alpha=.3, label="HA occupied" if i == 0 else None)
-    ax.set_xlabel("time (s)"); ax.set_title(f"Occupancy — {title}"); ax.legend(loc="upper right", fontsize=8)
+    ax.set_xlabel("time (s)"); ax.set_title(f"Occupancy ({title})"); ax.legend(loc="upper right", fontsize=8)
     fig.tight_layout(); fig.savefig(path, dpi=150); plt.close(fig)
 
 
