@@ -1,0 +1,527 @@
+{
+ "dashboard": {
+  "uid": "kittysense-cloud",
+  "title": "kittysense",
+  "tags": [
+   "kittysense"
+  ],
+  "timezone": "browser",
+  "refresh": "10s",
+  "schemaVersion": 39,
+  "time": {
+   "from": "now-3h",
+   "to": "now"
+  },
+  "templating": {
+   "list": [
+    {
+     "name": "bed",
+     "label": "Bed",
+     "type": "custom",
+     "query": "bed1,bed2",
+     "multi": true,
+     "includeAll": true,
+     "current": {
+      "text": [
+       "All"
+      ],
+      "value": [
+       "$__all"
+      ]
+     },
+     "options": [
+      {
+       "text": "All",
+       "value": "$__all",
+       "selected": true
+      },
+      {
+       "text": "bed1",
+       "value": "bed1",
+       "selected": false
+      },
+      {
+       "text": "bed2",
+       "value": "bed2",
+       "selected": false
+      }
+     ]
+    }
+   ]
+  },
+  "panels": [
+   {
+    "id": 1,
+    "type": "stat",
+    "title": "Temperature now",
+    "datasource": {
+     "type": "prometheus",
+     "uid": "grafanacloud-prom"
+    },
+    "gridPos": {
+     "x": 0,
+     "y": 0,
+     "w": 6,
+     "h": 5
+    },
+    "targets": [
+     {
+      "refId": "A",
+      "datasource": {
+       "type": "prometheus",
+       "uid": "grafanacloud-prom"
+      },
+      "expr": "label_replace({entity_id=~\"kittysense_(${bed:pipe})_temperature\", __name__=\"__C\"}, \"bed\", \"$1\", \"entity_id\", \"kittysense_(bed1|bed2|any_bed)_.*\")",
+      "legendFormat": "{{bed}}",
+      "instant": true
+     }
+    ],
+    "fieldConfig": {
+     "defaults": {
+      "unit": "celsius",
+      "decimals": 1
+     },
+     "overrides": []
+    },
+    "options": {
+     "text": {
+      "titleSize": 14,
+      "valueSize": 34
+     },
+     "colorMode": "value",
+     "graphMode": "none",
+     "reduceOptions": {
+      "calcs": [
+       "lastNotNull"
+      ]
+     }
+    }
+   },
+   {
+    "id": 2,
+    "type": "stat",
+    "title": "Occupancy now",
+    "datasource": {
+     "type": "prometheus",
+     "uid": "grafanacloud-prom"
+    },
+    "gridPos": {
+     "x": 6,
+     "y": 0,
+     "w": 6,
+     "h": 5
+    },
+    "targets": [
+     {
+      "refId": "A",
+      "datasource": {
+       "type": "prometheus",
+       "uid": "grafanacloud-prom"
+      },
+      "expr": "label_replace(last_over_time({__name__=~\"binary_sensor_kittysense_(${bed:pipe})_occupied\"}[1d]), \"bed\", \"$1\", \"entity_id\", \"kittysense_(bed1|bed2|any_bed)_.*\")",
+      "legendFormat": "{{bed}}",
+      "instant": true
+     }
+    ],
+    "fieldConfig": {
+     "defaults": {
+      "mappings": [
+       {
+        "type": "range",
+        "options": {
+         "from": -0.5,
+         "to": 0.5,
+         "result": {
+          "text": "vacant",
+          "color": "blue",
+          "index": 0
+         }
+        }
+       },
+       {
+        "type": "range",
+        "options": {
+         "from": 0.5,
+         "to": 1.5,
+         "result": {
+          "text": "occupied",
+          "color": "orange",
+          "index": 1
+         }
+        }
+       }
+      ],
+      "color": {
+       "mode": "thresholds"
+      },
+      "thresholds": {
+       "mode": "absolute",
+       "steps": [
+        {
+         "color": "blue",
+         "value": null
+        },
+        {
+         "color": "orange",
+         "value": 1
+        }
+       ]
+      }
+     },
+     "overrides": []
+    },
+    "options": {
+     "text": {
+      "titleSize": 14,
+      "valueSize": 34
+     },
+     "colorMode": "value",
+     "graphMode": "none",
+     "reduceOptions": {
+      "calcs": [
+       "lastNotNull"
+      ]
+     }
+    }
+   },
+   {
+    "id": 3,
+    "type": "stat",
+    "title": "Hours in bed (last 24 h)",
+    "datasource": {
+     "type": "prometheus",
+     "uid": "grafanacloud-prom"
+    },
+    "gridPos": {
+     "x": 12,
+     "y": 0,
+     "w": 6,
+     "h": 5
+    },
+    "targets": [
+     {
+      "refId": "A",
+      "datasource": {
+       "type": "prometheus",
+       "uid": "grafanacloud-prom"
+      },
+      "expr": "label_replace(sum_over_time(last_over_time({__name__=~\"binary_sensor_kittysense_(${bed:pipe})_occupied\"}[1d])[24h:1m]) / 60, \"bed\", \"$1\", \"entity_id\", \"kittysense_(bed1|bed2|any_bed)_.*\")",
+      "legendFormat": "{{bed}}",
+      "instant": true
+     }
+    ],
+    "fieldConfig": {
+     "defaults": {
+      "unit": "h",
+      "decimals": 1
+     },
+     "overrides": []
+    },
+    "options": {
+     "text": {
+      "titleSize": 14,
+      "valueSize": 34
+     },
+     "colorMode": "value",
+     "graphMode": "none",
+     "reduceOptions": {
+      "calcs": [
+       "lastNotNull"
+      ]
+     }
+    }
+   },
+   {
+    "id": 4,
+    "type": "stat",
+    "title": "Sensor online",
+    "datasource": {
+     "type": "prometheus",
+     "uid": "grafanacloud-prom"
+    },
+    "gridPos": {
+     "x": 18,
+     "y": 0,
+     "w": 6,
+     "h": 5
+    },
+    "targets": [
+     {
+      "refId": "A",
+      "datasource": {
+       "type": "prometheus",
+       "uid": "grafanacloud-prom"
+      },
+      "expr": "label_replace(last_over_time({__name__=~\"binary_sensor_kittysense_(${bed:pipe})_online\"}[1d]), \"bed\", \"$1\", \"entity_id\", \"kittysense_(bed1|bed2|any_bed)_.*\")",
+      "legendFormat": "{{bed}}",
+      "instant": true
+     }
+    ],
+    "fieldConfig": {
+     "defaults": {
+      "mappings": [
+       {
+        "type": "value",
+        "options": {
+         "0": {
+          "text": "offline",
+          "color": "red",
+          "index": 0
+         },
+         "1": {
+          "text": "online",
+          "color": "green",
+          "index": 1
+         }
+        }
+       }
+      ],
+      "color": {
+       "mode": "thresholds"
+      },
+      "thresholds": {
+       "mode": "absolute",
+       "steps": [
+        {
+         "color": "red",
+         "value": null
+        },
+        {
+         "color": "green",
+         "value": 1
+        }
+       ]
+      }
+     },
+     "overrides": []
+    },
+    "options": {
+     "text": {
+      "titleSize": 14,
+      "valueSize": 34
+     },
+     "colorMode": "value",
+     "graphMode": "none",
+     "reduceOptions": {
+      "calcs": [
+       "lastNotNull"
+      ]
+     }
+    }
+   },
+   {
+    "id": 5,
+    "type": "timeseries",
+    "title": "Bed temperature",
+    "datasource": {
+     "type": "prometheus",
+     "uid": "grafanacloud-prom"
+    },
+    "gridPos": {
+     "x": 0,
+     "y": 5,
+     "w": 24,
+     "h": 9
+    },
+    "targets": [
+     {
+      "refId": "A",
+      "datasource": {
+       "type": "prometheus",
+       "uid": "grafanacloud-prom"
+      },
+      "expr": "label_replace({entity_id=~\"kittysense_(${bed:pipe})_temperature\", __name__=\"__C\"}, \"bed\", \"$1\", \"entity_id\", \"kittysense_(bed1|bed2|any_bed)_.*\")",
+      "legendFormat": "{{bed}}"
+     }
+    ],
+    "fieldConfig": {
+     "defaults": {
+      "unit": "celsius",
+      "custom": {
+       "thresholdsStyle": {
+        "mode": "dashed"
+       }
+      },
+      "thresholds": {
+       "mode": "absolute",
+       "steps": [
+        {
+         "color": "transparent",
+         "value": null
+        },
+        {
+         "color": "blue",
+         "value": 25.5
+        },
+        {
+         "color": "red",
+         "value": 27.0
+        }
+       ]
+      }
+     },
+     "overrides": []
+    },
+    "options": {}
+   },
+   {
+    "id": 6,
+    "type": "state-timeline",
+    "title": "Occupancy timeline (all beds)",
+    "datasource": {
+     "type": "prometheus",
+     "uid": "grafanacloud-prom"
+    },
+    "gridPos": {
+     "x": 0,
+     "y": 14,
+     "w": 24,
+     "h": 6
+    },
+    "targets": [
+     {
+      "refId": "A",
+      "datasource": {
+       "type": "prometheus",
+       "uid": "grafanacloud-prom"
+      },
+      "expr": "label_replace(last_over_time({__name__=~\"binary_sensor_kittysense_(bed1|bed2|any_bed)_occupied\"}[1d]), \"bed\", \"$1\", \"entity_id\", \"kittysense_(bed1|bed2|any_bed)_.*\")",
+      "legendFormat": "{{bed}}"
+     }
+    ],
+    "fieldConfig": {
+     "defaults": {
+      "mappings": [
+       {
+        "type": "range",
+        "options": {
+         "from": -0.5,
+         "to": 0.5,
+         "result": {
+          "text": "vacant",
+          "color": "blue",
+          "index": 0
+         }
+        }
+       },
+       {
+        "type": "range",
+        "options": {
+         "from": 0.5,
+         "to": 1.5,
+         "result": {
+          "text": "occupied",
+          "color": "orange",
+          "index": 1
+         }
+        }
+       }
+      ],
+      "color": {
+       "mode": "thresholds"
+      },
+      "thresholds": {
+       "mode": "absolute",
+       "steps": [
+        {
+         "color": "blue",
+         "value": null
+        },
+        {
+         "color": "orange",
+         "value": 1
+        }
+       ]
+      }
+     },
+     "overrides": []
+    },
+    "options": {
+     "showValue": "never",
+     "legend": {
+      "showLegend": false
+     },
+     "mergeValues": true
+    }
+   },
+   {
+    "id": 7,
+    "type": "timeseries",
+    "title": "Readings per 5 min",
+    "datasource": {
+     "type": "prometheus",
+     "uid": "grafanacloud-prom"
+    },
+    "gridPos": {
+     "x": 0,
+     "y": 20,
+     "w": 12,
+     "h": 7
+    },
+    "targets": [
+     {
+      "refId": "A",
+      "datasource": {
+       "type": "prometheus",
+       "uid": "grafanacloud-prom"
+      },
+      "expr": "label_replace(count_over_time({__name__=~\"sensor_kittysense_(${bed:pipe})_seq\"}[5m]), \"bed\", \"$1\", \"entity_id\", \"kittysense_(bed1|bed2|any_bed)_.*\")",
+      "legendFormat": "{{bed}}"
+     }
+    ],
+    "fieldConfig": {
+     "defaults": {},
+     "overrides": []
+    },
+    "options": {}
+   },
+   {
+    "id": 8,
+    "type": "stat",
+    "title": "Visits (last 24 h)",
+    "datasource": {
+     "type": "prometheus",
+     "uid": "grafanacloud-prom"
+    },
+    "gridPos": {
+     "x": 12,
+     "y": 20,
+     "w": 12,
+     "h": 7
+    },
+    "targets": [
+     {
+      "refId": "A",
+      "datasource": {
+       "type": "prometheus",
+       "uid": "grafanacloud-prom"
+      },
+      "expr": "label_replace(ceil(changes((last_over_time({__name__=~\"binary_sensor_kittysense_(${bed:pipe})_occupied\"}[1d]))[24h:1m]) / 2), \"bed\", \"$1\", \"entity_id\", \"kittysense_(bed1|bed2|any_bed)_.*\")",
+      "legendFormat": "{{bed}}",
+      "instant": true
+     }
+    ],
+    "fieldConfig": {
+     "defaults": {
+      "decimals": 0
+     },
+     "overrides": []
+    },
+    "options": {
+     "text": {
+      "titleSize": 14,
+      "valueSize": 34
+     },
+     "colorMode": "value",
+     "graphMode": "none",
+     "reduceOptions": {
+      "calcs": [
+       "lastNotNull"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "overwrite": true
+}
