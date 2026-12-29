@@ -128,3 +128,13 @@ def test_unknown_device_rejected(tmp_path):
     import pytest
     with pytest.raises(ValueError):
         SimDevice(make("empty_bed"), P.Config(), tmp_path, host="x", port=1, device="bed3")
+
+
+def test_sampling_is_independent_of_publish_interval(tmp_path):
+    """Like the firmware: several 2 s samples feed one published average."""
+    d = dev(tmp_path)
+    for t in (0, 2, 4, 6, 8):
+        d.sample(t)
+    d.publish(8)
+    assert len(d.avg.raw()) == 5
+    assert d.seq == 1

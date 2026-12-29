@@ -46,6 +46,7 @@ class SimDevice:
         self.out.mkdir(parents=True, exist_ok=True)
         self.host, self.port = host, port
         self.avg = P.MovingAverage(cfg.avg_n)
+        self._last = None  # last sensor sample (scenarios.Sample)
         self.seq = 0
         self.led = "OFF"
         self.boot = time.monotonic()
@@ -156,13 +157,26 @@ class SimDevice:
         self.connected.wait(10)
 
     # ---- main loop ------------------------------------------------------
-    def step(self, sim_t: float) -> None:
+    # Like the firmware (contract v1.1+): sample every SAMPLE_PERIOD_S of real time,
+    # publish the mean of the last avg_n samples every interval_s.
+    SAMPLE_PERIOD_S = 2.0
+
+    def sample(self, sim_t: float) -> None:
+        """Take one sensor sample (and apply scripted connection drops)."""
         s = self.sc.sample(sim_t)
         if s.online and not self.online:
             self.restore(sim_t)
         elif not s.online and self.online:
             self.drop(sim_t)
-        avg = self.avg.add(s.t)
+        self.avg.add(s.t)
+        self._last = s
+
+    def publish(self, sim_t: float) -> None:
+        """Publish tick: one reading (seq counts readings taken, also while offline)."""
+        s = self._last
+        if s is None:
+            return
+        avg = self.avg.value()
         truth, _ = self.sc.truth(sim_t)
         now = time.time()
         published = self.online and self.connected.is_set()
@@ -183,24 +197,37 @@ class SimDevice:
                           f"{truth:.3f}", int(s.occupied), int(published),
                           self.cfg.mode, self.cfg.qos, self.cfg.interval_s)
 
+    def step(self, sim_t: float) -> None:
+        """One sample immediately followed by one publish (used by tests)."""
+        self.sample(sim_t)
+        self.publish(sim_t)
+
     def run(self, duration_s: float) -> None:
         start = time.time()
         self._write_ground_truth(start, duration_s)
         self.connect()
-        next_tick = time.monotonic()
-        t0 = next_tick
+        t0 = time.monotonic()
+        next_sample = t0
+        next_publish = t0 + self.SAMPLE_PERIOD_S / 2  # first publish after the first sample
         try:
             while True:
-                elapsed = time.monotonic() - t0
-                if elapsed >= duration_s:
+                now = time.monotonic()
+                if now - t0 >= duration_s:
                     break
-                self.step(elapsed * self.speed)
-                next_tick += self.cfg.interval_s
-                delay = next_tick - time.monotonic()
+                if now >= next_sample:
+                    self.sample((now - t0) * self.speed)
+                    next_sample += self.SAMPLE_PERIOD_S
+                    if next_sample < now:  # fell behind; don't burst
+                        next_sample = now + self.SAMPLE_PERIOD_S
+                if now >= next_publish:
+                    self.publish((now - t0) * self.speed)
+                    next_publish += self.cfg.interval_s
+                    if next_publish < now:
+                        next_publish = now + self.cfg.interval_s
+                wake = min(next_sample, next_publish, t0 + duration_s)
+                delay = wake - time.monotonic()
                 if delay > 0:
-                    time.sleep(min(delay, max(0.0, duration_s - (time.monotonic() - t0))))
-                else:
-                    next_tick = time.monotonic()  # fell behind; don't burst
+                    time.sleep(delay)
         finally:
             self.shutdown()
 

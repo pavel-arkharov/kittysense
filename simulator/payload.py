@@ -62,6 +62,9 @@ class MovingAverage:
         self.window.append(x)
         return sum(self.window) / len(self.window)
 
+    def value(self) -> float:
+        return sum(self.window) / len(self.window)
+
     def raw(self) -> list[float]:
         return list(self.window)
 
