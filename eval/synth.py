@@ -37,7 +37,8 @@ def make_run(out, interval=1.0, duration=600.0, loss=0.01, verbose=False, seed=1
             cond = cond or ts
             if ts - cond >= (hold_on if want else hold_off):
                 occ, cond = want, None
-                msgs.append({"rx": ts + .05, "topic": T.occ, "qos": 1, "retain": True,
+                # live delivery to an existing subscriber: retain flag is not set
+                msgs.append({"rx": ts + .05, "topic": T.occ, "qos": 1, "retain": False,
                              "payload": "occupied" if occ else "vacant"})
         else:
             cond = None

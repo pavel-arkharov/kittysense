@@ -1,0 +1,17 @@
+2026-12-28 15:54:42,822 INFO device bed1, output -> simulator/runs/bed1-visits-20261228-155442
+2026-12-28 15:54:43,861 INFO connected to 192.168.101.146:1883
+2026-12-28 15:54:57,870 INFO config ['test'] -> Config(interval_s=10, mode='compact', test=True, avg_n=5)
+2026-12-28 15:55:03,392 INFO config ['interval_s'] -> Config(interval_s=1, mode='compact', test=True, avg_n=5)
+2026-12-28 15:56:44,213 INFO LED -> OFF
+2026-12-28 16:01:04,931 INFO LED -> ON
+2026-12-28 16:25:08,444 INFO config ['interval_s'] -> Config(interval_s=10, mode='compact', test=True, avg_n=5)
+2026-12-28 16:41:58,960 INFO LED -> OFF
+2026-12-28 16:51:58,979 INFO LED -> ON
+2026-12-28 16:55:13,502 INFO config ['test'] -> Config(interval_s=10, mode='compact', test=False, avg_n=5)
+2026-12-28 16:55:15,979 INFO config ['interval_s', 'test'] -> Config(interval_s=1, mode='compact', test=True, avg_n=5)
+2026-12-28 17:17:40,012 INFO LED -> OFF
+2026-12-28 17:25:19,042 INFO LED -> ON
+2026-12-28 17:25:21,141 INFO config ['mode'] -> Config(interval_s=1, mode='verbose', test=True, avg_n=5)
+2026-12-28 17:40:23,637 INFO LED -> OFF
+2026-12-28 17:47:12,583 INFO LED -> ON
+2026-12-28 17:55:25,749 INFO config ['interval_s', 'mode', 'test'] -> Config(interval_s=10, mode='compact', test=False, avg_n=5)

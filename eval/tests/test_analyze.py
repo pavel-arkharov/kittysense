@@ -224,8 +224,35 @@ def test_describe_run_spells_out_interval():
     assert describe_run({}, "10s") == "10s"
 
 
-def test_occupancy_intervals_infers_occupied_at_start():
-    df = pd.DataFrame({"rx": [5.0, 12.0], "topic": ["kittysense/bed1/occupancy"] * 2,
-                       "payload": ["vacant", "occupied"]})
+def test_occupancy_intervals_initial_state():
+    occ = "kittysense/bed1/occupancy"
+    # recorder snapshot says occupied at window start -> interval from start_ts
+    df = pd.DataFrame({"rx": [0.0, 5.0, 12.0], "topic": [occ] * 3,
+                       "payload": ["occupied", "vacant", "occupied"],
+                       "retain": [True, False, False], "initial": [True, False, False]})
     assert A.occupancy_intervals(df, end=20.0, start_ts=0.0) == [(0.0, 5.0), (12.0, 20.0)]
-    assert A.occupancy_intervals(df, end=20.0) == [(12.0, 20.0)]
+    # a leading live 'vacant' may be a re-assertion: no guessed interval
+    df2 = pd.DataFrame({"rx": [5.0, 12.0], "topic": [occ] * 2, "payload": ["vacant", "occupied"],
+                        "retain": [False, False]})
+    assert A.occupancy_intervals(df2, end=20.0, start_ts=0.0) == [(12.0, 20.0)]
+
+
+def test_occupancy_accuracy_merges_short_absence():
+    # two true visits 50 s apart, HA stays occupied through the gap
+    truth = [(100, 200), (250, 400)]
+    pred = [(130, 600)]
+    oc = A.occupancy_accuracy(truth, pred, tol_s=60)
+    assert oc["detected"] == 1 and oc["merged"] == 1 and oc["missed"] == 0
+    assert oc["false_detections"] == 0
+    assert oc["entry_delay"]["mean"] == pytest.approx(30.0)   # 130 - 100
+    assert oc["exit_delay"]["mean"] == pytest.approx(200.0)   # 600 - 400 (last visit of the group)
+
+
+def test_time_accuracy():
+    truth = [(100, 200)]
+    pred = [(130, 260)]
+    t = A.time_accuracy(truth, pred, 0, 400)
+    assert t["cat_present_ha_vacant_s"] == pytest.approx(30)
+    assert t["ha_occupied_cat_absent_s"] == pytest.approx(60)
+    assert t["correct_pct"] == pytest.approx(100 * (400 - 90) / 400)
+    assert t["true_occupied_s"] == pytest.approx(100) and t["ha_occupied_s"] == pytest.approx(130)

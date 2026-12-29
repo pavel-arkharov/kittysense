@@ -39,6 +39,7 @@ class Recorder:
         self._lock = threading.Lock()
         self._fh = None
         self.count = 0
+        self._last: dict[str, tuple[str, bool]] = {}  # topic -> (payload, retain) seen before start()
         self.connected = threading.Event()
         self.client.connect(host, port, keepalive=30)
         self.client.loop_start()
@@ -51,18 +52,29 @@ class Recorder:
 
     def _on_message(self, client, userdata, msg):
         rx = time.time()  # stamp first, before any work
+        payload = msg.payload.decode("utf-8", "replace")
         with self._lock:
+            self._last[msg.topic] = (payload, bool(msg.retain))
             if self._fh is None:
                 return
             rec = {"rx": rx, "topic": msg.topic, "qos": msg.qos, "retain": bool(msg.retain),
-                   "payload": msg.payload.decode("utf-8", "replace")}
+                   "payload": payload}
             self._fh.write(json.dumps(rec) + "\n")
             self.count += 1
 
     def start(self, path: Path):
+        """Start recording. First writes the last known value of every topic (marked
+        "initial": true, stamped with the start time), so the analysis knows e.g. the bed's
+        occupancy at the start of the window: retained messages arrive at subscribe time,
+        before recording starts."""
         with self._lock:
             self._fh = open(path, "w", buffering=1)
             self.count = 0
+            t0 = time.time()
+            for topic, (payload, retain) in self._last.items():
+                if topic.endswith(("/occupancy", "/availability", "/led/state")):
+                    self._fh.write(json.dumps({"rx": t0, "topic": topic, "qos": 1, "retain": retain,
+                                               "payload": payload, "initial": True}) + "\n")
 
     def stop(self):
         with self._lock:

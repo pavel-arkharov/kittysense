@@ -52,7 +52,10 @@ SCENARIOS: dict[str, list[tuple[str, dict]]] = {
 
 
 def load_run(run_dir: str | Path) -> tuple[dict, pd.DataFrame]:
-    """Return (meta, messages DataFrame with columns rx, topic, qos, retain, payload)."""
+    """Return (meta, messages DataFrame with columns rx, topic, qos, retain, payload, initial).
+
+    `initial` marks the recorder's snapshot of each topic's last known value at the start of
+    the window (False for older recordings that have no snapshot)."""
     run_dir = Path(run_dir)
     meta = json.loads((run_dir / "meta.json").read_text())
     rows = []
@@ -61,7 +64,8 @@ def load_run(run_dir: str | Path) -> tuple[dict, pd.DataFrame]:
             line = line.strip()
             if line:
                 rows.append(json.loads(line))
-    df = pd.DataFrame(rows, columns=["rx", "topic", "qos", "retain", "payload"])
+    df = pd.DataFrame(rows, columns=["rx", "topic", "qos", "retain", "payload", "initial"])
+    df["initial"] = df["initial"].map(lambda v: v is True)
     return meta, df
 
 
