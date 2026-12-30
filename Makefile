@@ -11,13 +11,16 @@ RATE     ?= 10
 MODE     ?= compact
 DURATION ?= 300
 
-.PHONY: help env passwd up up-all down logs ps smoke sim test test-ha-generated test-py test-grafana test-ha e2e
+.PHONY: help env passwd up up-all down logs ps smoke sim wokwi-build wokwi-bridge wokwi-bridge-down test test-ha-generated test-py test-grafana test-ha e2e
 
 help:
 	@echo "make up [PROFILES='ha influx grafana']  start mosquitto (+ optional profiles)"
 	@echo "make down                               stop everything (all profiles)"
 	@echo "make smoke                              broker auth + contract topic smoke test"
 	@echo "make sim DEVICE=bed1|bed2 SCENARIO=.. RATE=.. MODE=.. DURATION=..   run simulator/ against the broker"
+	@echo "make wokwi-build                        build firmware/ (bmp280) .uf2 for Wokwi using Docker"
+	@echo "make wokwi-bridge                       start local-only bridge: Wokwi -> remote/prod MQTT broker"
+	@echo "make wokwi-bridge-down                  stop the local-only Wokwi bridge"
 	@echo "make test                               ha/generate.py --check, pytest simulator/ eval/, grafana unit tests"
 	@echo "make test-ha                            HA package check_config + occupancy run (docker, ~2 min)"
 	@echo "make e2e                                full end-to-end test in throwaway containers (docker, ~7 min)"
@@ -79,3 +82,13 @@ test-ha:
 # self-contained: own containers/ports/credentials, does not need .env (see stack/README.md)
 e2e:
 	stack/scripts/e2e.sh
+
+# Wokwi Pico W + BMP280 web simulator build & local MQTT bridge (see wokwi/README.md)
+wokwi-build:
+	wokwi/build-firmware.sh
+
+wokwi-bridge:
+	wokwi/bridge.sh up
+
+wokwi-bridge-down:
+	wokwi/bridge.sh down

@@ -1,0 +1,28 @@
+{
+  "name": "BMP280",
+  "author": "kittysense",
+  "pins": [
+    "VCC",
+    "GND",
+    "SCL",
+    "SDA"
+  ],
+  "controls": [
+    {
+      "id": "temperature",
+      "label": "Temperature (°C)",
+      "type": "range",
+      "min": 15,
+      "max": 40,
+      "step": 0.1
+    },
+    {
+      "id": "pressure",
+      "label": "Pressure (hPa)",
+      "type": "range",
+      "min": 950,
+      "max": 1050,
+      "step": 0.5
+    }
+  ]
+}

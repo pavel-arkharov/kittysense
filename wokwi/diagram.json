@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "author": "kittysense",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-pi-pico-w",
+      "id": "pico",
+      "top": 0,
+      "left": 0,
+      "attrs": { "builder": "pico-sdk" }
+    },
+    {
+      "type": "chip-bmp280",
+      "id": "bmp280",
+      "top": 58,
+      "left": 180,
+      "attrs": {
+        "temperature": "22.0",
+        "pressure": "1013.25"
+      }
+    }
+  ],
+  "connections": [
+    [ "pico:GP0",   "$serialMonitor:RX", "",      [] ],
+    [ "pico:GP1",   "$serialMonitor:TX", "",      [] ],
+    [ "pico:3V3",   "bmp280:VCC",        "red",   [ "h48", "v20" ] ],
+    [ "pico:GND.8", "bmp280:GND",        "black", [ "h36", "v48" ] ],
+    [ "pico:GP4",   "bmp280:SDA",        "green", [ "h-24", "v170", "h320", "v-130" ] ],
+    [ "pico:GP5",   "bmp280:SCL",        "blue",  [ "h-36", "v170", "h344", "v-150" ] ]
+  ],
+  "dependencies": {}
+}

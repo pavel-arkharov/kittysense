@@ -20,8 +20,13 @@ else()
   message(FATAL_ERROR "SENSOR must be fake or bmp280 (got '${SENSOR}')")
 endif()
 
-# secrets.h is gitignored; fall back to the template so CI can build.
-if(EXISTS ${CMAKE_CURRENT_LIST_DIR}/secrets.h)
+# secrets.h is gitignored; allow override via -DSECRETS_FILE=... (e.g. wokwi/secrets.h)
+# or fall back to the template so CI can build.
+set(SECRETS_FILE "" CACHE FILEPATH "Optional path to secrets.h override")
+if(SECRETS_FILE AND EXISTS ${SECRETS_FILE})
+  configure_file(${SECRETS_FILE} ${CMAKE_CURRENT_BINARY_DIR}/gen/secrets.h COPYONLY)
+  set(SECRETS_DIR ${CMAKE_CURRENT_BINARY_DIR}/gen)
+elseif(EXISTS ${CMAKE_CURRENT_LIST_DIR}/secrets.h)
   set(SECRETS_DIR ${CMAKE_CURRENT_LIST_DIR})
 else()
   message(WARNING "firmware/secrets.h missing - building with secrets.h.example placeholders")
@@ -41,6 +46,6 @@ target_link_libraries(kittysense
   pico_cyw43_arch_lwip_threadsafe_background
   pico_lwip_mqtt)
 pico_enable_stdio_usb(kittysense 1)
-pico_enable_stdio_uart(kittysense 0)
+pico_enable_stdio_uart(kittysense 1)
 pico_add_extra_outputs(kittysense)
 set_target_properties(kittysense PROPERTIES OUTPUT_NAME kittysense-${SENSOR})

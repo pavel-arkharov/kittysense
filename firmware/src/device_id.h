@@ -8,8 +8,12 @@
 #define KS_DEVICE_ID "bed1"
 #endif
 
-// "kittysense/<device>/"
-#define KS_TOPIC_PREFIX "kittysense/" KS_DEVICE_ID "/"
+#ifndef KS_TOPIC_ROOT
+#define KS_TOPIC_ROOT "kittysense"
+#endif
+
+// "<root>/<device>/" (default "kittysense/<device>/")
+#define KS_TOPIC_PREFIX KS_TOPIC_ROOT "/" KS_DEVICE_ID "/"
 
 // "kittysense-<device>" unless secrets.h sets an explicit override.
 #ifndef MQTT_CLIENT_ID

@@ -5,7 +5,8 @@ Contract: [docs/CONTRACT.md](docs/CONTRACT.md). Tickets: [docs/tickets](docs/tic
 | dir | what |
 |---|---|
 | firmware/ | Pico W C++ firmware (Pico SDK) |
-| simulator/ | Python Pico simulator |
+| wokwi/ | Wokwi web simulator (Pico W + BMP280 custom chip) |
+| simulator/ | Python Pico simulator (used by `eval/` and `make e2e`) |
 | stack/ | local docker-compose (Mosquitto) for dev/eval |
 | ha/ | Home Assistant packages (generated per bed from one template; live instance) |
 | grafana/ | Grafana dashboards + datasource provisioning |
@@ -13,7 +14,8 @@ Contract: [docs/CONTRACT.md](docs/CONTRACT.md). Tickets: [docs/tickets](docs/tic
 
 ## Quick checks
 ```sh
-make test     # simulator + eval pytest, grafana unit tests (no docker)
-make test-ha  # HA package: check_config + occupancy run (docker)
-make e2e      # simulator -> mosquitto -> HA -> InfluxDB -> Grafana + eval, throwaway containers (docker, ~7 min)
+make wokwi-build  # build firmware .uf2 for Wokwi web simulator (see wokwi/README.md)
+make test         # simulator + eval pytest, grafana unit tests (no docker)
+make test-ha      # HA package: check_config + occupancy run (docker)
+make e2e          # simulator -> mosquitto -> HA -> InfluxDB -> Grafana + eval, throwaway containers (docker, ~7 min)
 ```

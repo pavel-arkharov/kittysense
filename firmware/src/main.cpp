@@ -194,8 +194,8 @@ int main() {
             bool ok;
             if (!wifi_up()) {
                 printf("wifi connect...\n");
-                ok = cyw43_arch_wifi_connect_timeout_ms(WIFI_SSID, WIFI_PASSWORD,
-                                                        CYW43_AUTH_WPA2_AES_PSK, 15000) == 0;
+                uint32_t auth = WIFI_PASSWORD[0] ? CYW43_AUTH_WPA2_AES_PSK : CYW43_AUTH_OPEN;
+                ok = cyw43_arch_wifi_connect_timeout_ms(WIFI_SSID, WIFI_PASSWORD, auth, 15000) == 0;
                 if (ok) ok = start_mqtt_connect();
             } else {
                 printf("mqtt connect...\n");
@@ -221,6 +221,7 @@ int main() {
             led_on = req == 1;
             cyw43_arch_gpio_put(CYW43_WL_GPIO_LED_PIN, led_on ? 1 : 0);
             publish(kTopicLedState, led_on ? "ON" : "OFF", 1, true);
+            printf("led: %s\n", led_on ? "ON" : "OFF");
         }
         if (g_config_pending) {
             char buf[sizeof g_config_buf];
@@ -268,8 +269,10 @@ int main() {
                     r.rssi = rssi;
                     r.up = to_ms_since_boot(get_absolute_time());
                     char out[512];
-                    if (ks::format_state(out, sizeof out, r, cfg.mode) > 0)
+                    if (ks::format_state(out, sizeof out, r, cfg.mode) > 0) {
                         publish(kTopicState, out, cfg.mode == ks::Mode::Verbose ? 1 : 0, false);
+                        printf("[seq=%lu] %s\n", static_cast<unsigned long>(seq), out);
+                    }
                 }
             }
         }
