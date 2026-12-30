@@ -25,7 +25,7 @@
           "x": 0,
           "y": 0,
           "w": 24,
-          "h": 5
+          "h": 4
         },
         "targets": [
           {
@@ -34,7 +34,7 @@
               "type": "prometheus",
               "uid": "grafanacloud-prom"
             },
-            "expr": "(9 + ((max((timestamp(binary_sensor_kittysense_bed1_occupied) or max_over_time(timestamp(binary_sensor_kittysense_bed1_occupied)[1d:1m])) and on() (last_over_time(binary_sensor_kittysense_bed1_occupied[1d]) and on() (present_over_time(sensor_kittysense_bed1_seq[90s]) unless on() (last_over_time(binary_sensor_kittysense_bed1_online[1d]) == 0)))) and on() ((last_over_time(binary_sensor_kittysense_bed1_occupied[1d]) and on() (present_over_time(sensor_kittysense_bed1_seq[90s]) unless on() (last_over_time(binary_sensor_kittysense_bed1_online[1d]) == 0))) == 0) and on() (changes(binary_sensor_kittysense_bed1_occupied[1d]) > 0)) > bool (max((timestamp(binary_sensor_kittysense_bed2_occupied) or max_over_time(timestamp(binary_sensor_kittysense_bed2_occupied)[1d:1m])) and on() (last_over_time(binary_sensor_kittysense_bed2_occupied[1d]) and on() (present_over_time(sensor_kittysense_bed2_seq[90s]) unless on() (last_over_time(binary_sensor_kittysense_bed2_online[1d]) == 0)))) and on() ((last_over_time(binary_sensor_kittysense_bed2_occupied[1d]) and on() (present_over_time(sensor_kittysense_bed2_seq[90s]) unless on() (last_over_time(binary_sensor_kittysense_bed2_online[1d]) == 0))) == 0) and on() (changes(binary_sensor_kittysense_bed2_occupied[1d]) > 0)))) or (3 * (max((last_over_time(binary_sensor_kittysense_bed1_occupied[1d]) and on() (present_over_time(sensor_kittysense_bed1_seq[90s]) unless on() (last_over_time(binary_sensor_kittysense_bed1_online[1d]) == 0)))) or vector(2)) + (max((last_over_time(binary_sensor_kittysense_bed2_occupied[1d]) and on() (present_over_time(sensor_kittysense_bed2_seq[90s]) unless on() (last_over_time(binary_sensor_kittysense_bed2_online[1d]) == 0)))) or vector(2)))",
+            "expr": "(max((last_over_time(binary_sensor_kittysense_bed2_occupied[1d]) and on() (present_over_time(sensor_kittysense_bed2_seq[90s]) unless on() (last_over_time(binary_sensor_kittysense_bed2_online[1d]) == 0)))) or vector(2))",
             "instant": true,
             "range": false,
             "legendFormat": "Headline"
@@ -47,7 +47,7 @@
                 "type": "value",
                 "options": {
                   "0": {
-                    "text": "Both beds are empty",
+                    "text": "Bed 2 is empty",
                     "index": 0
                   },
                   "1": {
@@ -55,40 +55,8 @@
                     "index": 1
                   },
                   "2": {
-                    "text": "Bed 1 empty · bed 2 unknown",
+                    "text": "Waiting for bed 2 readings",
                     "index": 2
-                  },
-                  "3": {
-                    "text": "Akira is in bed 1",
-                    "index": 3
-                  },
-                  "4": {
-                    "text": "Both beds are warm",
-                    "index": 4
-                  },
-                  "5": {
-                    "text": "Bed 1 warm · bed 2 unknown",
-                    "index": 5
-                  },
-                  "6": {
-                    "text": "Bed 2 empty · bed 1 unknown",
-                    "index": 6
-                  },
-                  "7": {
-                    "text": "Bed 2 warm · bed 1 unknown",
-                    "index": 7
-                  },
-                  "8": {
-                    "text": "Waiting for bed readings",
-                    "index": 8
-                  },
-                  "9": {
-                    "text": "Both empty · last in bed 2",
-                    "index": 9
-                  },
-                  "10": {
-                    "text": "Both empty · last in bed 1",
-                    "index": 10
                   }
                 }
               }
@@ -136,8 +104,8 @@
                 "placement": {
                   "left": 4,
                   "right": 35,
-                  "top": 10,
-                  "bottom": 70
+                  "top": 6,
+                  "bottom": 72
                 },
                 "constraint": {
                   "horizontal": "scale",
@@ -152,7 +120,7 @@
                   "size": 16,
                   "text": {
                     "mode": "fixed",
-                    "fixed": "K I T T Y S E N S E     /     Akira’s bed diary"
+                    "fixed": "K I T T Y S E N S E     /     Akira’s bed diary     /     DEMO"
                   }
                 }
               },
@@ -162,8 +130,8 @@
                 "placement": {
                   "left": 4,
                   "right": 35,
-                  "top": 29,
-                  "bottom": 31
+                  "top": 26,
+                  "bottom": 30
                 },
                 "constraint": {
                   "horizontal": "scale",
@@ -175,7 +143,7 @@
                   "color": {
                     "fixed": "#FFF5DA"
                   },
-                  "size": 40,
+                  "size": 38,
                   "text": {
                     "mode": "field",
                     "field": "Headline"
@@ -188,8 +156,8 @@
                 "placement": {
                   "left": 4,
                   "right": 35,
-                  "top": 71,
-                  "bottom": 10
+                  "top": 72,
+                  "bottom": 7
                 },
                 "constraint": {
                   "horizontal": "scale",
@@ -201,10 +169,10 @@
                   "color": {
                     "fixed": "#D6D1F1"
                   },
-                  "size": 15,
+                  "size": 16,
                   "text": {
                     "mode": "fixed",
-                    "fixed": "Independent demos   ·   bed 1: Pico W with synthetic readings   ·   bed 2: simulated visits"
+                    "fixed": "Bed 2 simulates Akira’s visits. Bed 1 is a separate Pico W test with synthetic readings."
                   }
                 }
               }
@@ -222,542 +190,9 @@
         },
         "gridPos": {
           "x": 0,
-          "y": 5,
-          "w": 12,
-          "h": 5
-        },
-        "targets": [
-          {
-            "refId": "A",
-            "datasource": {
-              "type": "prometheus",
-              "uid": "grafanacloud-prom"
-            },
-            "expr": "(max((last_over_time(binary_sensor_kittysense_bed1_occupied[1d]) and on() (present_over_time(sensor_kittysense_bed1_seq[90s]) unless on() (last_over_time(binary_sensor_kittysense_bed1_online[1d]) == 0)))) or vector(2))",
-            "instant": true,
-            "range": false,
-            "legendFormat": "Status"
-          },
-          {
-            "refId": "B",
-            "datasource": {
-              "type": "prometheus",
-              "uid": "grafanacloud-prom"
-            },
-            "expr": "floor((time() - max((timestamp(binary_sensor_kittysense_bed1_occupied) or max_over_time(timestamp(binary_sensor_kittysense_bed1_occupied)[1d:1m])) and on() (last_over_time(binary_sensor_kittysense_bed1_occupied[1d]) and on() (present_over_time(sensor_kittysense_bed1_seq[90s]) unless on() (last_over_time(binary_sensor_kittysense_bed1_online[1d]) == 0))))) / 60) * 60 or vector(-1)",
-            "instant": true,
-            "range": false,
-            "legendFormat": "Age"
-          },
-          {
-            "refId": "C",
-            "datasource": {
-              "type": "prometheus",
-              "uid": "grafanacloud-prom"
-            },
-            "expr": "1000 * max((timestamp(binary_sensor_kittysense_bed1_occupied) or max_over_time(timestamp(binary_sensor_kittysense_bed1_occupied)[1d:1m])) and on() (last_over_time(binary_sensor_kittysense_bed1_occupied[1d]) and on() (present_over_time(sensor_kittysense_bed1_seq[90s]) unless on() (last_over_time(binary_sensor_kittysense_bed1_online[1d]) == 0)))) or vector(-1)",
-            "instant": true,
-            "range": false,
-            "legendFormat": "Since"
-          },
-          {
-            "refId": "D",
-            "datasource": {
-              "type": "prometheus",
-              "uid": "grafanacloud-prom"
-            },
-            "expr": "round(max(sum_over_time((last_over_time(binary_sensor_kittysense_bed1_occupied[1d]) and on() (present_over_time(sensor_kittysense_bed1_seq[90s]) unless on() (last_over_time(binary_sensor_kittysense_bed1_online[1d]) == 0)))[${__range_s}s:10s])) * 10, 60) or vector(-1)",
-            "instant": true,
-            "range": false,
-            "legendFormat": "Time in bed"
-          },
-          {
-            "refId": "E",
-            "datasource": {
-              "type": "prometheus",
-              "uid": "grafanacloud-prom"
-            },
-            "expr": "max(floor(((changes(binary_sensor_kittysense_bed1_occupied[${__range_s}s]) + (abs(first_over_time(binary_sensor_kittysense_bed1_occupied[${__range_s}s]) - last_over_time(binary_sensor_kittysense_bed1_occupied[1d] offset ${__range_s}s)) or 0 * first_over_time(binary_sensor_kittysense_bed1_occupied[${__range_s}s]))) + last_over_time(binary_sensor_kittysense_bed1_occupied[${__range_s}s])) / 2)) or (0 * max((last_over_time(binary_sensor_kittysense_bed1_occupied[1d]) and on() (present_over_time(sensor_kittysense_bed1_seq[90s]) unless on() (last_over_time(binary_sensor_kittysense_bed1_online[1d]) == 0))))) or vector(-1)",
-            "instant": true,
-            "range": false,
-            "legendFormat": "Arrivals"
-          },
-          {
-            "refId": "F",
-            "datasource": {
-              "type": "prometheus",
-              "uid": "grafanacloud-prom"
-            },
-            "expr": "max(floor(((changes(binary_sensor_kittysense_bed1_occupied[${__range_s}s]) + (abs(first_over_time(binary_sensor_kittysense_bed1_occupied[${__range_s}s]) - last_over_time(binary_sensor_kittysense_bed1_occupied[1d] offset ${__range_s}s)) or 0 * first_over_time(binary_sensor_kittysense_bed1_occupied[${__range_s}s]))) + (1 - last_over_time(binary_sensor_kittysense_bed1_occupied[${__range_s}s]))) / 2)) or (0 * max((last_over_time(binary_sensor_kittysense_bed1_occupied[1d]) and on() (present_over_time(sensor_kittysense_bed1_seq[90s]) unless on() (last_over_time(binary_sensor_kittysense_bed1_online[1d]) == 0))))) or vector(-1)",
-            "instant": true,
-            "range": false,
-            "legendFormat": "Departures"
-          }
-        ],
-        "fieldConfig": {
-          "defaults": {
-            "decimals": 0
-          },
-          "overrides": [
-            {
-              "matcher": {
-                "id": "byName",
-                "options": "Status"
-              },
-              "properties": [
-                {
-                  "id": "mappings",
-                  "value": [
-                    {
-                      "type": "value",
-                      "options": {
-                        "0": {
-                          "text": "Empty for",
-                          "index": 0
-                        },
-                        "1": {
-                          "text": "Occupied for",
-                          "index": 1
-                        },
-                        "2": {
-                          "text": "Unknown",
-                          "index": 2
-                        }
-                      }
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "matcher": {
-                "id": "byName",
-                "options": "Age"
-              },
-              "properties": [
-                {
-                  "id": "unit",
-                  "value": "dtdurationcompacts"
-                },
-                {
-                  "id": "decimals",
-                  "value": 1
-                },
-                {
-                  "id": "mappings",
-                  "value": [
-                    {
-                      "type": "value",
-                      "options": {
-                        "-1": {
-                          "text": "—"
-                        },
-                        "0": {
-                          "text": "< 1 min"
-                        }
-                      }
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "matcher": {
-                "id": "byName",
-                "options": "Since"
-              },
-              "properties": [
-                {
-                  "id": "mappings",
-                  "value": [
-                    {
-                      "type": "value",
-                      "options": {
-                        "-1": {
-                          "text": "—"
-                        }
-                      }
-                    }
-                  ]
-                },
-                {
-                  "id": "unit",
-                  "value": "time:[since ]HH:mm"
-                }
-              ]
-            },
-            {
-              "matcher": {
-                "id": "byName",
-                "options": "Time in bed"
-              },
-              "properties": [
-                {
-                  "id": "mappings",
-                  "value": [
-                    {
-                      "type": "value",
-                      "options": {
-                        "-1": {
-                          "text": "—"
-                        }
-                      }
-                    }
-                  ]
-                },
-                {
-                  "id": "unit",
-                  "value": "dtdurationcompacts"
-                },
-                {
-                  "id": "decimals",
-                  "value": 1
-                }
-              ]
-            },
-            {
-              "matcher": {
-                "id": "byName",
-                "options": "Arrivals"
-              },
-              "properties": [
-                {
-                  "id": "mappings",
-                  "value": [
-                    {
-                      "type": "value",
-                      "options": {
-                        "-1": {
-                          "text": "—"
-                        }
-                      }
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "matcher": {
-                "id": "byName",
-                "options": "Departures"
-              },
-              "properties": [
-                {
-                  "id": "mappings",
-                  "value": [
-                    {
-                      "type": "value",
-                      "options": {
-                        "-1": {
-                          "text": "—"
-                        }
-                      }
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
-        },
-        "options": {
-          "inlineEditing": false,
-          "panZoom": false,
-          "showAdvancedTypes": false,
-          "root": {
-            "name": "Diary",
-            "type": "frame",
-            "background": {
-              "color": {
-                "fixed": "transparent"
-              }
-            },
-            "elements": [
-              {
-                "name": "Bed",
-                "type": "text",
-                "placement": {
-                  "left": 5,
-                  "right": 73,
-                  "top": 9,
-                  "bottom": 68
-                },
-                "constraint": {
-                  "horizontal": "scale",
-                  "vertical": "scale"
-                },
-                "config": {
-                  "align": "center",
-                  "valign": "middle",
-                  "color": {
-                    "fixed": "#14182E"
-                  },
-                  "size": 21,
-                  "text": {
-                    "mode": "fixed",
-                    "fixed": "bed 1"
-                  }
-                },
-                "background": {
-                  "color": {
-                    "fixed": "#11A58F"
-                  }
-                },
-                "border": {
-                  "radius": 14
-                }
-              },
-              {
-                "name": "Status",
-                "type": "metric-value",
-                "placement": {
-                  "left": 29,
-                  "right": 43,
-                  "top": 9,
-                  "bottom": 68
-                },
-                "constraint": {
-                  "horizontal": "scale",
-                  "vertical": "scale"
-                },
-                "config": {
-                  "align": "right",
-                  "valign": "middle",
-                  "color": {
-                    "fixed": "text"
-                  },
-                  "size": 18,
-                  "text": {
-                    "mode": "field",
-                    "field": "Status"
-                  }
-                }
-              },
-              {
-                "name": "Age",
-                "type": "metric-value",
-                "placement": {
-                  "left": 58,
-                  "right": 24,
-                  "top": 9,
-                  "bottom": 68
-                },
-                "constraint": {
-                  "horizontal": "scale",
-                  "vertical": "scale"
-                },
-                "config": {
-                  "align": "left",
-                  "valign": "middle",
-                  "color": {
-                    "fixed": "text"
-                  },
-                  "size": 18,
-                  "text": {
-                    "mode": "field",
-                    "field": "Age"
-                  }
-                }
-              },
-              {
-                "name": "Since",
-                "type": "metric-value",
-                "placement": {
-                  "left": 76,
-                  "right": 4,
-                  "top": 9,
-                  "bottom": 68
-                },
-                "constraint": {
-                  "horizontal": "scale",
-                  "vertical": "scale"
-                },
-                "config": {
-                  "align": "right",
-                  "valign": "middle",
-                  "color": {
-                    "fixed": "text"
-                  },
-                  "size": 16,
-                  "text": {
-                    "mode": "field",
-                    "field": "Since"
-                  }
-                }
-              },
-              {
-                "name": "Time in bed label",
-                "type": "text",
-                "placement": {
-                  "left": 1,
-                  "right": 61,
-                  "top": 44,
-                  "bottom": 40
-                },
-                "constraint": {
-                  "horizontal": "scale",
-                  "vertical": "scale"
-                },
-                "config": {
-                  "align": "center",
-                  "valign": "middle",
-                  "color": {
-                    "fixed": "text"
-                  },
-                  "size": 15,
-                  "text": {
-                    "mode": "fixed",
-                    "fixed": "Time in bed"
-                  }
-                }
-              },
-              {
-                "name": "Time in bed",
-                "type": "metric-value",
-                "placement": {
-                  "left": 1,
-                  "right": 61,
-                  "top": 61,
-                  "bottom": 9
-                },
-                "constraint": {
-                  "horizontal": "scale",
-                  "vertical": "scale"
-                },
-                "config": {
-                  "align": "center",
-                  "valign": "middle",
-                  "color": {
-                    "fixed": "text"
-                  },
-                  "size": 31,
-                  "text": {
-                    "mode": "field",
-                    "field": "Time in bed"
-                  }
-                }
-              },
-              {
-                "name": "Arrivals label",
-                "type": "text",
-                "placement": {
-                  "left": 39,
-                  "right": 32,
-                  "top": 44,
-                  "bottom": 40
-                },
-                "constraint": {
-                  "horizontal": "scale",
-                  "vertical": "scale"
-                },
-                "config": {
-                  "align": "center",
-                  "valign": "middle",
-                  "color": {
-                    "fixed": "text"
-                  },
-                  "size": 15,
-                  "text": {
-                    "mode": "fixed",
-                    "fixed": "Arrivals"
-                  }
-                }
-              },
-              {
-                "name": "Arrivals",
-                "type": "metric-value",
-                "placement": {
-                  "left": 39,
-                  "right": 32,
-                  "top": 61,
-                  "bottom": 9
-                },
-                "constraint": {
-                  "horizontal": "scale",
-                  "vertical": "scale"
-                },
-                "config": {
-                  "align": "center",
-                  "valign": "middle",
-                  "color": {
-                    "fixed": "text"
-                  },
-                  "size": 31,
-                  "text": {
-                    "mode": "field",
-                    "field": "Arrivals"
-                  }
-                }
-              },
-              {
-                "name": "Departures label",
-                "type": "text",
-                "placement": {
-                  "left": 68,
-                  "right": 2,
-                  "top": 44,
-                  "bottom": 40
-                },
-                "constraint": {
-                  "horizontal": "scale",
-                  "vertical": "scale"
-                },
-                "config": {
-                  "align": "center",
-                  "valign": "middle",
-                  "color": {
-                    "fixed": "text"
-                  },
-                  "size": 15,
-                  "text": {
-                    "mode": "fixed",
-                    "fixed": "Departures"
-                  }
-                }
-              },
-              {
-                "name": "Departures",
-                "type": "metric-value",
-                "placement": {
-                  "left": 68,
-                  "right": 2,
-                  "top": 61,
-                  "bottom": 9
-                },
-                "constraint": {
-                  "horizontal": "scale",
-                  "vertical": "scale"
-                },
-                "config": {
-                  "align": "center",
-                  "valign": "middle",
-                  "color": {
-                    "fixed": "text"
-                  },
-                  "size": 31,
-                  "text": {
-                    "mode": "field",
-                    "field": "Departures"
-                  }
-                }
-              }
-            ]
-          }
-        },
-        "description": "State at the end of the range and time since its last report. Totals cover the selected period (today by default). Time in bed is estimated from readings every 10 seconds, rounded to minutes."
-      },
-      {
-        "id": 3,
-        "type": "canvas",
-        "title": "",
-        "datasource": {
-          "type": "prometheus",
-          "uid": "grafanacloud-prom"
-        },
-        "gridPos": {
-          "x": 12,
-          "y": 5,
-          "w": 12,
-          "h": 5
+          "y": 4,
+          "w": 15,
+          "h": 4
         },
         "targets": [
           {
@@ -777,7 +212,7 @@
               "type": "prometheus",
               "uid": "grafanacloud-prom"
             },
-            "expr": "floor((time() - max((timestamp(binary_sensor_kittysense_bed2_occupied) or max_over_time(timestamp(binary_sensor_kittysense_bed2_occupied)[1d:1m])) and on() (last_over_time(binary_sensor_kittysense_bed2_occupied[1d]) and on() (present_over_time(sensor_kittysense_bed2_seq[90s]) unless on() (last_over_time(binary_sensor_kittysense_bed2_online[1d]) == 0))))) / 60) * 60 or vector(-1)",
+            "expr": "floor((time() - max((timestamp(binary_sensor_kittysense_bed2_occupied) or max_over_time(timestamp(binary_sensor_kittysense_bed2_occupied)[1d:2m])) and on() (last_over_time(binary_sensor_kittysense_bed2_occupied[1d]) and on() (present_over_time(sensor_kittysense_bed2_seq[90s]) unless on() (last_over_time(binary_sensor_kittysense_bed2_online[1d]) == 0))))) / 60) * 60 or vector(-1)",
             "instant": true,
             "range": false,
             "legendFormat": "Age"
@@ -788,7 +223,7 @@
               "type": "prometheus",
               "uid": "grafanacloud-prom"
             },
-            "expr": "1000 * max((timestamp(binary_sensor_kittysense_bed2_occupied) or max_over_time(timestamp(binary_sensor_kittysense_bed2_occupied)[1d:1m])) and on() (last_over_time(binary_sensor_kittysense_bed2_occupied[1d]) and on() (present_over_time(sensor_kittysense_bed2_seq[90s]) unless on() (last_over_time(binary_sensor_kittysense_bed2_online[1d]) == 0)))) or vector(-1)",
+            "expr": "1000 * max((timestamp(binary_sensor_kittysense_bed2_occupied) or max_over_time(timestamp(binary_sensor_kittysense_bed2_occupied)[1d:2m])) and on() (last_over_time(binary_sensor_kittysense_bed2_occupied[1d]) and on() (present_over_time(sensor_kittysense_bed2_seq[90s]) unless on() (last_over_time(binary_sensor_kittysense_bed2_online[1d]) == 0)))) or vector(-1)",
             "instant": true,
             "range": false,
             "legendFormat": "Since"
@@ -813,18 +248,7 @@
             "expr": "max(floor(((changes(binary_sensor_kittysense_bed2_occupied[${__range_s}s]) + (abs(first_over_time(binary_sensor_kittysense_bed2_occupied[${__range_s}s]) - last_over_time(binary_sensor_kittysense_bed2_occupied[1d] offset ${__range_s}s)) or 0 * first_over_time(binary_sensor_kittysense_bed2_occupied[${__range_s}s]))) + last_over_time(binary_sensor_kittysense_bed2_occupied[${__range_s}s])) / 2)) or (0 * max((last_over_time(binary_sensor_kittysense_bed2_occupied[1d]) and on() (present_over_time(sensor_kittysense_bed2_seq[90s]) unless on() (last_over_time(binary_sensor_kittysense_bed2_online[1d]) == 0))))) or vector(-1)",
             "instant": true,
             "range": false,
-            "legendFormat": "Arrivals"
-          },
-          {
-            "refId": "F",
-            "datasource": {
-              "type": "prometheus",
-              "uid": "grafanacloud-prom"
-            },
-            "expr": "max(floor(((changes(binary_sensor_kittysense_bed2_occupied[${__range_s}s]) + (abs(first_over_time(binary_sensor_kittysense_bed2_occupied[${__range_s}s]) - last_over_time(binary_sensor_kittysense_bed2_occupied[1d] offset ${__range_s}s)) or 0 * first_over_time(binary_sensor_kittysense_bed2_occupied[${__range_s}s]))) + (1 - last_over_time(binary_sensor_kittysense_bed2_occupied[${__range_s}s]))) / 2)) or (0 * max((last_over_time(binary_sensor_kittysense_bed2_occupied[1d]) and on() (present_over_time(sensor_kittysense_bed2_seq[90s]) unless on() (last_over_time(binary_sensor_kittysense_bed2_online[1d]) == 0))))) or vector(-1)",
-            "instant": true,
-            "range": false,
-            "legendFormat": "Departures"
+            "legendFormat": "Visits started"
           }
         ],
         "fieldConfig": {
@@ -849,7 +273,7 @@
                           "index": 0
                         },
                         "1": {
-                          "text": "Occupied for",
+                          "text": "Current visit",
                           "index": 1
                         },
                         "2": {
@@ -915,7 +339,7 @@
                 },
                 {
                   "id": "unit",
-                  "value": "time:[since ]HH:mm"
+                  "value": "time:HH:mm"
                 }
               ]
             },
@@ -951,28 +375,7 @@
             {
               "matcher": {
                 "id": "byName",
-                "options": "Arrivals"
-              },
-              "properties": [
-                {
-                  "id": "mappings",
-                  "value": [
-                    {
-                      "type": "value",
-                      "options": {
-                        "-1": {
-                          "text": "—"
-                        }
-                      }
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "matcher": {
-                "id": "byName",
-                "options": "Departures"
+                "options": "Visits started"
               },
               "properties": [
                 {
@@ -1006,13 +409,13 @@
             },
             "elements": [
               {
-                "name": "Bed",
-                "type": "text",
+                "name": "Status",
+                "type": "metric-value",
                 "placement": {
-                  "left": 5,
-                  "right": 73,
-                  "top": 9,
-                  "bottom": 68
+                  "left": 0,
+                  "right": 75,
+                  "top": 11,
+                  "bottom": 59
                 },
                 "constraint": {
                   "horizontal": "scale",
@@ -1022,43 +425,9 @@
                   "align": "center",
                   "valign": "middle",
                   "color": {
-                    "fixed": "#14182E"
-                  },
-                  "size": 21,
-                  "text": {
-                    "mode": "fixed",
-                    "fixed": "bed 2"
-                  }
-                },
-                "background": {
-                  "color": {
-                    "fixed": "#E87946"
-                  }
-                },
-                "border": {
-                  "radius": 14
-                }
-              },
-              {
-                "name": "Status",
-                "type": "metric-value",
-                "placement": {
-                  "left": 29,
-                  "right": 43,
-                  "top": 9,
-                  "bottom": 68
-                },
-                "constraint": {
-                  "horizontal": "scale",
-                  "vertical": "scale"
-                },
-                "config": {
-                  "align": "right",
-                  "valign": "middle",
-                  "color": {
                     "fixed": "text"
                   },
-                  "size": 18,
+                  "size": 17,
                   "text": {
                     "mode": "field",
                     "field": "Status"
@@ -1069,22 +438,22 @@
                 "name": "Age",
                 "type": "metric-value",
                 "placement": {
-                  "left": 58,
-                  "right": 24,
-                  "top": 9,
-                  "bottom": 68
+                  "left": 0,
+                  "right": 75,
+                  "top": 40,
+                  "bottom": 13
                 },
                 "constraint": {
                   "horizontal": "scale",
                   "vertical": "scale"
                 },
                 "config": {
-                  "align": "left",
+                  "align": "center",
                   "valign": "middle",
                   "color": {
-                    "fixed": "text"
+                    "fixed": "#CB5D2A"
                   },
-                  "size": 18,
+                  "size": 32,
                   "text": {
                     "mode": "field",
                     "field": "Age"
@@ -1092,25 +461,51 @@
                 }
               },
               {
-                "name": "Since",
-                "type": "metric-value",
+                "name": "Since label",
+                "type": "text",
                 "placement": {
-                  "left": 76,
-                  "right": 4,
-                  "top": 9,
-                  "bottom": 68
+                  "left": 25,
+                  "right": 50,
+                  "top": 11,
+                  "bottom": 59
                 },
                 "constraint": {
                   "horizontal": "scale",
                   "vertical": "scale"
                 },
                 "config": {
-                  "align": "right",
+                  "align": "center",
                   "valign": "middle",
                   "color": {
                     "fixed": "text"
                   },
-                  "size": 16,
+                  "size": 17,
+                  "text": {
+                    "mode": "fixed",
+                    "fixed": "Since"
+                  }
+                }
+              },
+              {
+                "name": "Since",
+                "type": "metric-value",
+                "placement": {
+                  "left": 25,
+                  "right": 50,
+                  "top": 40,
+                  "bottom": 13
+                },
+                "constraint": {
+                  "horizontal": "scale",
+                  "vertical": "scale"
+                },
+                "config": {
+                  "align": "center",
+                  "valign": "middle",
+                  "color": {
+                    "fixed": "text"
+                  },
+                  "size": 32,
                   "text": {
                     "mode": "field",
                     "field": "Since"
@@ -1121,10 +516,10 @@
                 "name": "Time in bed label",
                 "type": "text",
                 "placement": {
-                  "left": 1,
-                  "right": 61,
-                  "top": 44,
-                  "bottom": 40
+                  "left": 50,
+                  "right": 25,
+                  "top": 11,
+                  "bottom": 59
                 },
                 "constraint": {
                   "horizontal": "scale",
@@ -1136,10 +531,10 @@
                   "color": {
                     "fixed": "text"
                   },
-                  "size": 15,
+                  "size": 17,
                   "text": {
                     "mode": "fixed",
-                    "fixed": "Time in bed"
+                    "fixed": "Total in bed"
                   }
                 }
               },
@@ -1147,10 +542,10 @@
                 "name": "Time in bed",
                 "type": "metric-value",
                 "placement": {
-                  "left": 1,
-                  "right": 61,
-                  "top": 61,
-                  "bottom": 9
+                  "left": 50,
+                  "right": 25,
+                  "top": 40,
+                  "bottom": 13
                 },
                 "constraint": {
                   "horizontal": "scale",
@@ -1162,7 +557,7 @@
                   "color": {
                     "fixed": "text"
                   },
-                  "size": 31,
+                  "size": 32,
                   "text": {
                     "mode": "field",
                     "field": "Time in bed"
@@ -1170,13 +565,13 @@
                 }
               },
               {
-                "name": "Arrivals label",
+                "name": "Visits started label",
                 "type": "text",
                 "placement": {
-                  "left": 39,
-                  "right": 32,
-                  "top": 44,
-                  "bottom": 40
+                  "left": 75,
+                  "right": 0,
+                  "top": 11,
+                  "bottom": 59
                 },
                 "constraint": {
                   "horizontal": "scale",
@@ -1188,21 +583,21 @@
                   "color": {
                     "fixed": "text"
                   },
-                  "size": 15,
+                  "size": 17,
                   "text": {
                     "mode": "fixed",
-                    "fixed": "Arrivals"
+                    "fixed": "Visits started"
                   }
                 }
               },
               {
-                "name": "Arrivals",
+                "name": "Visits started",
                 "type": "metric-value",
                 "placement": {
-                  "left": 39,
-                  "right": 32,
-                  "top": 61,
-                  "bottom": 9
+                  "left": 75,
+                  "right": 0,
+                  "top": 40,
+                  "bottom": 13
                 },
                 "constraint": {
                   "horizontal": "scale",
@@ -1214,83 +609,31 @@
                   "color": {
                     "fixed": "text"
                   },
-                  "size": 31,
+                  "size": 32,
                   "text": {
                     "mode": "field",
-                    "field": "Arrivals"
-                  }
-                }
-              },
-              {
-                "name": "Departures label",
-                "type": "text",
-                "placement": {
-                  "left": 68,
-                  "right": 2,
-                  "top": 44,
-                  "bottom": 40
-                },
-                "constraint": {
-                  "horizontal": "scale",
-                  "vertical": "scale"
-                },
-                "config": {
-                  "align": "center",
-                  "valign": "middle",
-                  "color": {
-                    "fixed": "text"
-                  },
-                  "size": 15,
-                  "text": {
-                    "mode": "fixed",
-                    "fixed": "Departures"
-                  }
-                }
-              },
-              {
-                "name": "Departures",
-                "type": "metric-value",
-                "placement": {
-                  "left": 68,
-                  "right": 2,
-                  "top": 61,
-                  "bottom": 9
-                },
-                "constraint": {
-                  "horizontal": "scale",
-                  "vertical": "scale"
-                },
-                "config": {
-                  "align": "center",
-                  "valign": "middle",
-                  "color": {
-                    "fixed": "text"
-                  },
-                  "size": 31,
-                  "text": {
-                    "mode": "field",
-                    "field": "Departures"
+                    "field": "Visits started"
                   }
                 }
               }
             ]
           }
         },
-        "description": "State at the end of the range and time since its last report. Totals cover the selected period (today by default). Time in bed is estimated from readings every 10 seconds, rounded to minutes."
+        "description": "Bed 2 only. The first two values describe the state at the end of the range. The totals cover the selected period (today by default). Time in bed is estimated at 10-second intervals, rounded to minutes."
       },
       {
-        "id": 4,
-        "type": "state-timeline",
-        "title": "When were the beds in use?",
+        "id": 3,
+        "type": "table",
+        "title": "Recent activity  ·  bed 2",
         "datasource": {
           "type": "prometheus",
           "uid": "grafanacloud-prom"
         },
         "gridPos": {
-          "x": 0,
-          "y": 10,
-          "w": 24,
-          "h": 5
+          "x": 15,
+          "y": 4,
+          "w": 9,
+          "h": 8
         },
         "targets": [
           {
@@ -1299,18 +642,306 @@
               "type": "prometheus",
               "uid": "grafanacloud-prom"
             },
-            "expr": "1 * max((last_over_time(binary_sensor_kittysense_bed1_occupied[1d]) and on() (present_over_time(sensor_kittysense_bed1_seq[90s]) unless on() (last_over_time(binary_sensor_kittysense_bed1_online[1d]) == 0)))) or vector(-1)",
-            "instant": false,
-            "range": true,
-            "legendFormat": "bed 1"
+            "expr": "binary_sensor_kittysense_bed2_occupied[${__range_s}s]",
+            "instant": true,
+            "range": false,
+            "legendFormat": "State"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "custom": {
+              "align": "left",
+              "cellOptions": {
+                "type": "auto"
+              }
+            }
+          },
+          "overrides": [
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "Time"
+              },
+              "properties": [
+                {
+                  "id": "unit",
+                  "value": "time:HH:mm"
+                },
+                {
+                  "id": "custom.width",
+                  "value": 95
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "Activity"
+              },
+              "properties": [
+                {
+                  "id": "mappings",
+                  "value": [
+                    {
+                      "type": "value",
+                      "options": {
+                        "0": {
+                          "text": "Bed 2 empty"
+                        },
+                        "0.5": {
+                          "text": "Left bed 2"
+                        },
+                        "1.5": {
+                          "text": "Got into bed 2"
+                        },
+                        "2": {
+                          "text": "In bed 2"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "Visit length"
+              },
+              "properties": [
+                {
+                  "id": "unit",
+                  "value": "suffix: min"
+                },
+                {
+                  "id": "decimals",
+                  "value": 0
+                },
+                {
+                  "id": "custom.width",
+                  "value": 130
+                },
+                {
+                  "id": "mappings",
+                  "value": [
+                    {
+                      "type": "range",
+                      "options": {
+                        "from": -1000000000.0,
+                        "to": 0,
+                        "result": {
+                          "text": "—"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "options": {
+          "showHeader": true,
+          "cellHeight": "md"
+        },
+        "transformations": [
+          {
+            "id": "calculateField",
+            "options": {
+              "mode": "windowFunctions",
+              "alias": "Mean Time",
+              "timeSeries": false,
+              "window": {
+                "field": "Time",
+                "reducer": "mean",
+                "windowAlignment": "trailing",
+                "windowSizeMode": "fixed",
+                "windowSize": 2
+              }
+            }
           },
           {
-            "refId": "B",
+            "id": "calculateField",
+            "options": {
+              "mode": "windowFunctions",
+              "alias": "Mean State",
+              "timeSeries": false,
+              "window": {
+                "field": "State",
+                "reducer": "mean",
+                "windowAlignment": "trailing",
+                "windowSizeMode": "fixed",
+                "windowSize": 2
+              }
+            }
+          },
+          {
+            "id": "calculateField",
+            "options": {
+              "mode": "binary",
+              "alias": "Activity",
+              "timeSeries": false,
+              "binary": {
+                "left": {
+                  "matcher": {
+                    "id": "byName",
+                    "options": "Mean State"
+                  }
+                },
+                "operator": "+",
+                "right": {
+                  "matcher": {
+                    "id": "byName",
+                    "options": "State"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "id": "calculateField",
+            "options": {
+              "mode": "binary",
+              "alias": "Half interval",
+              "timeSeries": false,
+              "binary": {
+                "left": {
+                  "matcher": {
+                    "id": "byName",
+                    "options": "Time"
+                  }
+                },
+                "operator": "-",
+                "right": {
+                  "matcher": {
+                    "id": "byName",
+                    "options": "Mean Time"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "id": "calculateField",
+            "options": {
+              "mode": "binary",
+              "alias": "Exit factor",
+              "timeSeries": false,
+              "binary": {
+                "left": {
+                  "matcher": {
+                    "id": "byName",
+                    "options": "Mean State"
+                  }
+                },
+                "operator": "-",
+                "right": {
+                  "matcher": {
+                    "id": "byName",
+                    "options": "State"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "id": "calculateField",
+            "options": {
+              "mode": "binary",
+              "alias": "Signed interval",
+              "timeSeries": false,
+              "binary": {
+                "left": {
+                  "matcher": {
+                    "id": "byName",
+                    "options": "Half interval"
+                  }
+                },
+                "operator": "*",
+                "right": {
+                  "matcher": {
+                    "id": "byName",
+                    "options": "Exit factor"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "id": "calculateField",
+            "options": {
+              "mode": "binary",
+              "alias": "Visit length",
+              "timeSeries": false,
+              "binary": {
+                "left": {
+                  "matcher": {
+                    "id": "byName",
+                    "options": "Signed interval"
+                  }
+                },
+                "operator": "/",
+                "right": {
+                  "fixed": "15000"
+                }
+              }
+            }
+          },
+          {
+            "id": "filterFieldsByName",
+            "options": {
+              "include": {
+                "names": [
+                  "Time",
+                  "Activity",
+                  "Visit length"
+                ]
+              }
+            }
+          },
+          {
+            "id": "sortBy",
+            "options": {
+              "sort": [
+                {
+                  "field": "Time",
+                  "desc": true
+                }
+              ]
+            }
+          },
+          {
+            "id": "limit",
+            "options": {
+              "limitField": 5
+            }
+          }
+        ],
+        "description": "The latest five reports in the selected range. Times are HA detections, not actual cat movements. Only paired arrivals and departures have a duration."
+      },
+      {
+        "id": 4,
+        "type": "state-timeline",
+        "title": "When did Akira use bed 2?",
+        "datasource": {
+          "type": "prometheus",
+          "uid": "grafanacloud-prom"
+        },
+        "gridPos": {
+          "x": 0,
+          "y": 8,
+          "w": 15,
+          "h": 4
+        },
+        "targets": [
+          {
+            "refId": "A",
             "datasource": {
               "type": "prometheus",
               "uid": "grafanacloud-prom"
             },
-            "expr": "2 * max((last_over_time(binary_sensor_kittysense_bed2_occupied[1d]) and on() (present_over_time(sensor_kittysense_bed2_seq[90s]) unless on() (last_over_time(binary_sensor_kittysense_bed2_online[1d]) == 0)))) or vector(-1)",
+            "expr": "max((last_over_time(binary_sensor_kittysense_bed2_occupied[1d]) and on() (present_over_time(sensor_kittysense_bed2_seq[90s]) unless on() (last_over_time(binary_sensor_kittysense_bed2_online[1d]) == 0)))) or vector(-1)",
             "instant": false,
             "range": true,
             "legendFormat": "bed 2"
@@ -1323,24 +954,19 @@
                 "type": "value",
                 "options": {
                   "1": {
-                    "text": "bed 1 in use",
-                    "color": "#11A58F",
-                    "index": 0
-                  },
-                  "2": {
-                    "text": "bed 2 in use",
+                    "text": "In bed",
                     "color": "#E87946",
-                    "index": 1
+                    "index": 0
                   },
                   "0": {
                     "text": "Empty",
                     "color": "#C7CAD9",
-                    "index": 2
+                    "index": 1
                   },
                   "-1": {
                     "text": "Unknown",
                     "color": "#747990",
-                    "index": 3
+                    "index": 2
                   }
                 }
               }
@@ -1373,16 +999,16 @@
       {
         "id": 5,
         "type": "timeseries",
-        "title": "Warmth in each bed",
+        "title": "How bed 2 detects visits  ·  default thresholds",
         "datasource": {
           "type": "prometheus",
           "uid": "grafanacloud-prom"
         },
         "gridPos": {
           "x": 0,
-          "y": 15,
-          "w": 16,
-          "h": 8
+          "y": 12,
+          "w": 15,
+          "h": 6
         },
         "targets": [
           {
@@ -1391,10 +1017,10 @@
               "type": "prometheus",
               "uid": "grafanacloud-prom"
             },
-            "expr": "last_over_time(__C{entity_id=\"kittysense_bed1_temperature\"}[90s]) and on() (present_over_time(sensor_kittysense_bed1_seq[90s]) unless on() (last_over_time(binary_sensor_kittysense_bed1_online[1d]) == 0))",
+            "expr": "last_over_time(__C{entity_id=\"kittysense_bed2_temperature\"}[90s]) and on() (present_over_time(sensor_kittysense_bed2_seq[90s]) unless on() (last_over_time(binary_sensor_kittysense_bed2_online[1d]) == 0))",
             "instant": false,
             "range": true,
-            "legendFormat": "bed 1"
+            "legendFormat": "Temperature"
           },
           {
             "refId": "B",
@@ -1402,10 +1028,32 @@
               "type": "prometheus",
               "uid": "grafanacloud-prom"
             },
-            "expr": "last_over_time(__C{entity_id=\"kittysense_bed2_temperature\"}[90s]) and on() (present_over_time(sensor_kittysense_bed2_seq[90s]) unless on() (last_over_time(binary_sensor_kittysense_bed2_online[1d]) == 0))",
+            "expr": "(last_over_time(__C{entity_id=\"kittysense_bed2_temperature\"}[90s]) and on() (present_over_time(sensor_kittysense_bed2_seq[90s]) unless on() (last_over_time(binary_sensor_kittysense_bed2_online[1d]) == 0))) and on() ((last_over_time(binary_sensor_kittysense_bed2_occupied[1d]) and on() (present_over_time(sensor_kittysense_bed2_seq[90s]) unless on() (last_over_time(binary_sensor_kittysense_bed2_online[1d]) == 0))) == 1)",
             "instant": false,
             "range": true,
-            "legendFormat": "bed 2"
+            "legendFormat": "In bed"
+          },
+          {
+            "refId": "C",
+            "datasource": {
+              "type": "prometheus",
+              "uid": "grafanacloud-prom"
+            },
+            "expr": "vector(27)",
+            "instant": false,
+            "range": true,
+            "legendFormat": "Enter ≥ 27 °C for 30 s"
+          },
+          {
+            "refId": "D",
+            "datasource": {
+              "type": "prometheus",
+              "uid": "grafanacloud-prom"
+            },
+            "expr": "vector(25.5)",
+            "instant": false,
+            "range": true,
+            "legendFormat": "Leave ≤ 25.5 °C for 2 min"
           }
         ],
         "fieldConfig": {
@@ -1415,34 +1063,36 @@
             "custom": {
               "drawStyle": "line",
               "showPoints": "never",
-              "lineWidth": 2,
-              "fillOpacity": 10,
-              "gradientMode": "opacity",
+              "fillOpacity": 0,
               "spanNulls": false,
-              "axisSoftMin": 20,
-              "axisSoftMax": 32
+              "axisSoftMin": 21,
+              "axisSoftMax": 31
             }
           },
           "overrides": [
             {
               "matcher": {
                 "id": "byName",
-                "options": "bed 1"
+                "options": "Temperature"
               },
               "properties": [
                 {
                   "id": "color",
                   "value": {
                     "mode": "fixed",
-                    "fixedColor": "#11A58F"
+                    "fixedColor": "#8E91B7"
                   }
+                },
+                {
+                  "id": "custom.lineWidth",
+                  "value": 2
                 }
               ]
             },
             {
               "matcher": {
                 "id": "byName",
-                "options": "bed 2"
+                "options": "In bed"
               },
               "properties": [
                 {
@@ -1450,6 +1100,68 @@
                   "value": {
                     "mode": "fixed",
                     "fixedColor": "#E87946"
+                  }
+                },
+                {
+                  "id": "custom.lineWidth",
+                  "value": 4
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "Enter ≥ 27 °C for 30 s"
+              },
+              "properties": [
+                {
+                  "id": "color",
+                  "value": {
+                    "mode": "fixed",
+                    "fixedColor": "#D66587"
+                  }
+                },
+                {
+                  "id": "custom.lineWidth",
+                  "value": 2
+                },
+                {
+                  "id": "custom.lineStyle",
+                  "value": {
+                    "fill": "dash",
+                    "dash": [
+                      5,
+                      5
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "Leave ≤ 25.5 °C for 2 min"
+              },
+              "properties": [
+                {
+                  "id": "color",
+                  "value": {
+                    "mode": "fixed",
+                    "fixedColor": "#399ECB"
+                  }
+                },
+                {
+                  "id": "custom.lineWidth",
+                  "value": 2
+                },
+                {
+                  "id": "custom.lineStyle",
+                  "value": {
+                    "fill": "dash",
+                    "dash": [
+                      5,
+                      5
+                    ]
                   }
                 }
               ]
@@ -1463,26 +1175,25 @@
           "legend": {
             "showLegend": true,
             "placement": "bottom",
-            "displayMode": "list",
-            "calcs": [
-              "last"
-            ]
+            "displayMode": "list"
           }
-        }
+        },
+        "timeFrom": "now-90m",
+        "description": "Orange shows when HA reported the bed occupied. Dashed lines show the default thresholds. The temperature must stay past a threshold for the indicated time."
       },
       {
         "id": 6,
         "type": "canvas",
-        "title": "Sensor check",
+        "title": "Signal check",
         "datasource": {
           "type": "prometheus",
           "uid": "grafanacloud-prom"
         },
         "gridPos": {
-          "x": 16,
-          "y": 15,
-          "w": 8,
-          "h": 8
+          "x": 15,
+          "y": 12,
+          "w": 9,
+          "h": 6
         },
         "targets": [
           {
@@ -1491,13 +1202,24 @@
               "type": "prometheus",
               "uid": "grafanacloud-prom"
             },
-            "expr": "max((present_over_time(sensor_kittysense_bed1_seq[90s]) unless on() (last_over_time(binary_sensor_kittysense_bed1_online[1d]) == 0))) or vector(0)",
+            "expr": "(max((present_over_time(sensor_kittysense_bed1_seq[90s]) unless on() (last_over_time(binary_sensor_kittysense_bed1_online[1d]) == 0))) or vector(0)) + 2 * (max((present_over_time(sensor_kittysense_bed2_seq[90s]) unless on() (last_over_time(binary_sensor_kittysense_bed2_online[1d]) == 0))) or vector(0))",
+            "instant": true,
+            "range": false,
+            "legendFormat": "Health"
+          },
+          {
+            "refId": "B",
+            "datasource": {
+              "type": "prometheus",
+              "uid": "grafanacloud-prom"
+            },
+            "expr": "1000 * max((timestamp(sensor_kittysense_bed1_seq) or max_over_time(timestamp(sensor_kittysense_bed1_seq)[1d:2m]))) or vector(-1)",
             "instant": true,
             "range": false,
             "legendFormat": "bed 1"
           },
           {
-            "refId": "B",
+            "refId": "C",
             "datasource": {
               "type": "prometheus",
               "uid": "grafanacloud-prom"
@@ -1508,18 +1230,18 @@
             "legendFormat": "bed 1 count"
           },
           {
-            "refId": "C",
+            "refId": "D",
             "datasource": {
               "type": "prometheus",
               "uid": "grafanacloud-prom"
             },
-            "expr": "max((present_over_time(sensor_kittysense_bed2_seq[90s]) unless on() (last_over_time(binary_sensor_kittysense_bed2_online[1d]) == 0))) or vector(0)",
+            "expr": "1000 * max((timestamp(sensor_kittysense_bed2_seq) or max_over_time(timestamp(sensor_kittysense_bed2_seq)[1d:2m]))) or vector(-1)",
             "instant": true,
             "range": false,
             "legendFormat": "bed 2"
           },
           {
-            "refId": "D",
+            "refId": "E",
             "datasource": {
               "type": "prometheus",
               "uid": "grafanacloud-prom"
@@ -1538,7 +1260,7 @@
             {
               "matcher": {
                 "id": "byName",
-                "options": "bed 1"
+                "options": "Health"
               },
               "properties": [
                 {
@@ -1548,16 +1270,49 @@
                       "type": "value",
                       "options": {
                         "0": {
-                          "text": "No signal",
+                          "text": "Both beds silent",
                           "index": 0
                         },
                         "1": {
-                          "text": "Online",
+                          "text": "Bed 2 silent",
                           "index": 1
+                        },
+                        "2": {
+                          "text": "Bed 1 silent",
+                          "index": 2
+                        },
+                        "3": {
+                          "text": "Both beds reporting",
+                          "index": 3
                         }
                       }
                     }
                   ]
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "bed 1"
+              },
+              "properties": [
+                {
+                  "id": "mappings",
+                  "value": [
+                    {
+                      "type": "value",
+                      "options": {
+                        "-1": {
+                          "text": "—"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "unit",
+                  "value": "time:HH:mm:ss"
                 }
               ]
             },
@@ -1573,17 +1328,16 @@
                     {
                       "type": "value",
                       "options": {
-                        "0": {
-                          "text": "No signal",
-                          "index": 0
-                        },
-                        "1": {
-                          "text": "Online",
-                          "index": 1
+                        "-1": {
+                          "text": "—"
                         }
                       }
                     }
                   ]
+                },
+                {
+                  "id": "unit",
+                  "value": "time:HH:mm:ss"
                 }
               ]
             }
@@ -1603,13 +1357,13 @@
             },
             "elements": [
               {
-                "name": "Connection",
-                "type": "text",
+                "name": "Health",
+                "type": "metric-value",
                 "placement": {
-                  "left": 27,
-                  "right": 38,
-                  "top": 6,
-                  "bottom": 79
+                  "left": 1,
+                  "right": 1,
+                  "top": 0,
+                  "bottom": 75
                 },
                 "constraint": {
                   "horizontal": "scale",
@@ -1621,21 +1375,21 @@
                   "color": {
                     "fixed": "text"
                   },
-                  "size": 14,
+                  "size": 23,
                   "text": {
-                    "mode": "fixed",
-                    "fixed": "Connection"
+                    "mode": "field",
+                    "field": "Health"
                   }
                 }
               },
               {
-                "name": "Readings / 5 min",
+                "name": "Source",
                 "type": "text",
                 "placement": {
-                  "left": 62,
-                  "right": 1,
-                  "top": 6,
-                  "bottom": 79
+                  "left": 2,
+                  "right": 58,
+                  "top": 27,
+                  "bottom": 57
                 },
                 "constraint": {
                   "horizontal": "scale",
@@ -1647,10 +1401,62 @@
                   "color": {
                     "fixed": "text"
                   },
-                  "size": 14,
+                  "size": 15,
                   "text": {
                     "mode": "fixed",
-                    "fixed": "Readings / 5 min"
+                    "fixed": "Source"
+                  }
+                }
+              },
+              {
+                "name": "Last signal",
+                "type": "text",
+                "placement": {
+                  "left": 42,
+                  "right": 30,
+                  "top": 27,
+                  "bottom": 57
+                },
+                "constraint": {
+                  "horizontal": "scale",
+                  "vertical": "scale"
+                },
+                "config": {
+                  "align": "center",
+                  "valign": "middle",
+                  "color": {
+                    "fixed": "text"
+                  },
+                  "size": 15,
+                  "text": {
+                    "mode": "fixed",
+                    "fixed": "Last signal"
+                  }
+                }
+              },
+              {
+                "name": "Reads / 5 min",
+                "type": "text",
+                "placement": {
+                  "left": 70,
+                  "right": 2,
+                  "top": 27,
+                  "bottom": 57
+                },
+                "constraint": {
+                  "horizontal": "scale",
+                  "vertical": "scale"
+                },
+                "config": {
+                  "align": "center",
+                  "valign": "middle",
+                  "color": {
+                    "fixed": "text"
+                  },
+                  "size": 15,
+                  "text": {
+                    "mode": "fixed",
+                    "fixed": "Reads / 5 min"
                   }
                 }
               },
@@ -1658,10 +1464,10 @@
                 "name": "bed 1 label",
                 "type": "text",
                 "placement": {
-                  "left": 4,
-                  "right": 74,
-                  "top": 23,
-                  "bottom": 59
+                  "left": 3,
+                  "right": 59,
+                  "top": 45,
+                  "bottom": 34
                 },
                 "constraint": {
                   "horizontal": "scale",
@@ -1673,10 +1479,10 @@
                   "color": {
                     "fixed": "#14182E"
                   },
-                  "size": 17,
+                  "size": 16,
                   "text": {
                     "mode": "fixed",
-                    "fixed": "bed 1"
+                    "fixed": "bed 1 · Pico W"
                   }
                 },
                 "background": {
@@ -1692,10 +1498,10 @@
                 "name": "bed 1",
                 "type": "metric-value",
                 "placement": {
-                  "left": 27,
-                  "right": 38,
-                  "top": 23,
-                  "bottom": 59
+                  "left": 42,
+                  "right": 30,
+                  "top": 45,
+                  "bottom": 34
                 },
                 "constraint": {
                   "horizontal": "scale",
@@ -1707,7 +1513,7 @@
                   "color": {
                     "fixed": "text"
                   },
-                  "size": 20,
+                  "size": 17,
                   "text": {
                     "mode": "field",
                     "field": "bed 1"
@@ -1718,10 +1524,10 @@
                 "name": "bed 1 count",
                 "type": "metric-value",
                 "placement": {
-                  "left": 62,
-                  "right": 1,
-                  "top": 23,
-                  "bottom": 59
+                  "left": 70,
+                  "right": 2,
+                  "top": 45,
+                  "bottom": 34
                 },
                 "constraint": {
                   "horizontal": "scale",
@@ -1733,7 +1539,7 @@
                   "color": {
                     "fixed": "text"
                   },
-                  "size": 22,
+                  "size": 17,
                   "text": {
                     "mode": "field",
                     "field": "bed 1 count"
@@ -1744,10 +1550,10 @@
                 "name": "bed 2 label",
                 "type": "text",
                 "placement": {
-                  "left": 4,
-                  "right": 74,
-                  "top": 49,
-                  "bottom": 33
+                  "left": 3,
+                  "right": 59,
+                  "top": 71,
+                  "bottom": 8
                 },
                 "constraint": {
                   "horizontal": "scale",
@@ -1759,10 +1565,10 @@
                   "color": {
                     "fixed": "#14182E"
                   },
-                  "size": 17,
+                  "size": 16,
                   "text": {
                     "mode": "fixed",
-                    "fixed": "bed 2"
+                    "fixed": "bed 2 · visits"
                   }
                 },
                 "background": {
@@ -1778,10 +1584,10 @@
                 "name": "bed 2",
                 "type": "metric-value",
                 "placement": {
-                  "left": 27,
-                  "right": 38,
-                  "top": 49,
-                  "bottom": 33
+                  "left": 42,
+                  "right": 30,
+                  "top": 71,
+                  "bottom": 8
                 },
                 "constraint": {
                   "horizontal": "scale",
@@ -1793,7 +1599,7 @@
                   "color": {
                     "fixed": "text"
                   },
-                  "size": 20,
+                  "size": 17,
                   "text": {
                     "mode": "field",
                     "field": "bed 2"
@@ -1804,10 +1610,10 @@
                 "name": "bed 2 count",
                 "type": "metric-value",
                 "placement": {
-                  "left": 62,
-                  "right": 1,
-                  "top": 49,
-                  "bottom": 33
+                  "left": 70,
+                  "right": 2,
+                  "top": 71,
+                  "bottom": 8
                 },
                 "constraint": {
                   "horizontal": "scale",
@@ -1819,42 +1625,17 @@
                   "color": {
                     "fixed": "text"
                   },
-                  "size": 22,
+                  "size": 17,
                   "text": {
                     "mode": "field",
                     "field": "bed 2 count"
                   }
                 }
-              },
-              {
-                "name": "Cadence",
-                "type": "text",
-                "placement": {
-                  "left": 3,
-                  "right": 3,
-                  "top": 76,
-                  "bottom": 6
-                },
-                "constraint": {
-                  "horizontal": "scale",
-                  "vertical": "scale"
-                },
-                "config": {
-                  "align": "center",
-                  "valign": "middle",
-                  "color": {
-                    "fixed": "text"
-                  },
-                  "size": 14,
-                  "text": {
-                    "mode": "fixed",
-                    "fixed": "Usually 30 readings per bed every 5 minutes."
-                  }
-                }
               }
             ]
           }
-        }
+        },
+        "description": "Each bed usually sends 30 readings in five minutes. A bed is silent after 90 seconds without a reading or an explicit offline message."
       }
     ]
   },

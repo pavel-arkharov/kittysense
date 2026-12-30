@@ -49,28 +49,37 @@ HA writes occupancy and online status only when they change, so those queries us
 
 ## Akira's bed diary
 
-`kittysense-home` is a separate dashboard for the owner and the demo. It uses
-Grafana's Canvas, State timeline and Time series panels. The sleeping cat
-(`nap.svg`) is embedded in the dashboard, so it needs no image host. Both
-beds can show as occupied because the Pico's synthetic temperature and the
-simulator's visits are independent.
+`kittysense-home` is a separate dashboard for the owner and the demo.
+**Only bed 2 simulates Akira's visits.** Bed 1 is a Pico W hardware test
+with a synthetic temperature cycle. Its signal appears only in the device
+check, never in the headline, diary, timeline, visit counts or rest time.
+The original sleeping cat illustration (`nap.svg`) is embedded in the
+dashboard. No image host or extra panel installation is needed.
 
 The default period is today so far in Helsinki. Changing the time picker
-updates the totals and charts; the headline, clocks and sensor check refer
-to the **end** of the selected period.
+updates the totals, activity log and timeline; the headline, clocks and
+signal check refer to the **end** of the selected period.
 
 - A bed needs a sequence reading within 90 seconds, no explicit offline
   status and an occupancy report in the past day. Otherwise its state is
   unknown, not empty. The clock uses the last HA occupancy report, not a
-  measured arrival. When both beds are empty, the banner names the last
-  one used only if both have a recorded transition in the past day.
+  measured arrival.
 - Time in bed sums known occupied samples at 10-second intervals, rounded
-  to minutes. It excludes unknown intervals. Arrivals and departures count
-  HA transitions, not actual cat visits. The first state is compared with
-  the last known state before the period, if available. A visit spanning
-  midnight can therefore add a departure without adding an arrival.
-- The sensor check counts sequence points received by Grafana Cloud over
-  five minutes. This is a freshness check, not a packet-loss measurement.
+  to minutes. It excludes unknown intervals. Visits started counts HA
+  transitions from empty to occupied, comparing the first state with the
+  last known state before the period if available. A visit spanning midnight
+  can therefore contribute time without adding another visit.
+- Recent activity uses a Prometheus instant range vector, not a resampled
+  graph. Grafana pairs the original timestamps and states before sorting
+  newest first and keeping five reports. A departure shows the elapsed
+  minutes since its paired arrival. First or repeated states have no
+  inferred duration. Times are HA detections, not actual movements.
+- The temperature chart zooms to 90 minutes on relative ranges; absolute
+  selections keep the chosen range. Orange shows HA occupancy, not just
+  temperature above a threshold. The dashed lines show contract defaults,
+  not live HA helper settings.
+- Signal check uses recent sequence points and explicit offline reports.
+  The clocks and five-minute counts indicate data freshness, not packet loss.
 
 Regenerate from the repository root and check it locally:
 

@@ -1,5 +1,6 @@
 """Offline checks for the Grafana Cloud bed diary."""
 import json
+import operator
 from pathlib import Path
 import subprocess
 import sys
@@ -35,13 +36,48 @@ class HomeDashboardTest(unittest.TestCase):
                     if item["type"] == "text":
                         self.assertTrue(item["config"]["text"]["fixed"].strip())
 
-    def test_unknown_beds_are_not_reported_empty(self):
+    def test_pico_cycles_do_not_count_as_visits(self):
+        for panel in self.dashboard["panels"]:
+            queries = " ".join(target["expr"] for target in panel["targets"])
+            if panel["title"] == "Signal check":
+                self.assertIn("kittysense_bed1_seq", queries)
+            else:
+                self.assertNotIn("kittysense_bed1", queries)
+                self.assertIn("kittysense_bed2", queries)
+
+    def test_no_readings_is_not_empty(self):
         banner = self.dashboard["panels"][0]
         labels = banner["fieldConfig"]["defaults"]["mappings"][0]["options"]
-        for code in (2, 5, 6, 7, 8):
-            text = labels[str(code)]["text"].lower()
-            self.assertNotIn("both", text)
-            self.assertTrue("unknown" in text or "waiting" in text)
-        self.assertIn("both", labels["4"]["text"].lower())
-        self.assertIn("bed 2", labels["9"]["text"])
-        self.assertIn("bed 1", labels["10"]["text"])
+        self.assertIn("empty", labels["0"]["text"].lower())
+        self.assertIn("Akira", labels["1"]["text"])
+        self.assertIn("waiting", labels["2"]["text"].lower())
+
+    def test_visit_length_only_for_paired_departure(self):
+        table = next(panel for panel in self.dashboard["panels"] if panel["type"] == "table")
+        self.assertTrue(table["targets"][0]["instant"])
+        operations = {"+": operator.add, "-": operator.sub, "*": operator.mul, "/": operator.truediv}
+        rows = []
+        for minute, state in [(1, 0), (3, 1), (22, 0), (30, 0)]:
+            row = {"Time": minute * 60_000, "State": state}
+            rows.append(row)
+
+            def value(operand):
+                if "fixed" in operand:
+                    return float(operand["fixed"])
+                return row[operand["matcher"]["options"]]
+
+            for step in table["transformations"]:
+                if step["id"] != "calculateField":
+                    break
+                options = step["options"]
+                if options["mode"] == "windowFunctions":
+                    window = options["window"]
+                    pair = rows[-window["windowSize"]:]
+                    result = sum(item[window["field"]] for item in pair) / len(pair)
+                else:
+                    calc = options["binary"]
+                    result = operations[calc["operator"]](value(calc["left"]), value(calc["right"]))
+                row[options["alias"]] = result
+
+        self.assertEqual([row["Activity"] for row in rows], [0, 1.5, 0.5, 0])
+        self.assertEqual([row["Visit length"] for row in rows if row["Visit length"] > 0], [19])
