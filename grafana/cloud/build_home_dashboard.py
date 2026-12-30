@@ -1,8 +1,10 @@
-"""Generate Akira's simulated bed diary for Grafana Cloud (Prometheus)."""
+"""Generate Akira's bed diary for Grafana Cloud (Prometheus)."""
 import json
 from pathlib import Path
 from urllib.parse import quote
+from xml.etree import ElementTree as ET
 
+DIARY_BED = 2
 DS = {"type": "prometheus", "uid": "grafanacloud-prom"}
 PICO = "#11A58F"
 VISIT = "#E87946"
@@ -58,6 +60,20 @@ def total(bed):
     return f"round(max({samples}) * 10, 60) or vector(-1)"
 
 
+def last_visit(bed):
+    """Find the last departure and the occupied report just before it.
+
+    Apply timestamp to the raw metric first to retain the HA timestamps.
+    Pin the departure to the range end during the search for the arrival.
+    """
+    metric = occupancy(bed)
+    departure = (f"((timestamp({metric} @ end()) and ({metric} @ end() == 0)) or "
+                 f"max_over_time((timestamp({metric}) and ({metric} == 0))[1d:15s] @ end()))")
+    arrival = (f"max_over_time(((timestamp({metric}) and ({metric} == 1)) "
+               f"< {departure})[1d:15s])")
+    return f"round(max({departure} - ({arrival} > (time() - 86400))), 60) or vector(-1)"
+
+
 def mapping(values):
     return {"mappings": [{"type": "value", "options": {
         str(index): {"text": label, "index": index} for index, label in enumerate(values)
@@ -104,53 +120,73 @@ def canvas(items, color="transparent"):
                      "elements": items}}
 
 
+def artwork(occupied):
+    """Reuse the original SVG layers for an empty bed, a visit or missing data."""
+    ET.register_namespace("", "http://www.w3.org/2000/svg")
+    scene = ET.parse(Path(__file__).with_name("nap.svg")).getroot()
+    if occupied != 1:
+        scene.remove(scene.find("./*[@id='tabby']"))
+    if occupied == 2:
+        scene.remove(scene.find("./*[@id='cushion']"))
+    return "data:image/svg+xml," + quote(ET.tostring(scene, encoding="unicode"), safe=":/")
+
+
 def welcome():
-    picture = element("Sleeping tabby", (63, 0, 37, 100), fixed="")
+    bed = DIARY_BED
+    demo = bed == 2
+    headline = f"Akira is in bed {bed}" if demo else f"Akira may be in bed {bed}"
+    vacant = f"Bed {bed} is empty" if demo else f"Bed {bed} appears empty"
+    labels = mapping([vacant, headline, f"Waiting for bed {bed} readings"])
+    for code, option in labels["mappings"][0]["options"].items():
+        option["icon"] = artwork(int(code))
+    picture = element("Bed scene", (63, 0, 37, 100), fixed="")
     picture.update(type="rectangle", config={})
-    svg = Path(__file__).with_name("nap.svg").read_text()
-    picture["background"] = {"image": {"fixed": "data:image/svg+xml," + quote(svg, safe=":/")}, "size": "fill"}
+    picture["background"] = {"image": {"mode": "field", "field": "Headline"}, "size": "fill"}
     items = [
         picture,
         element("Brand", (4, 6, 61, 22), 16, "#FFCC80", align="left",
                 fixed="K I T T Y S E N S E     /     Akira’s bed diary     /     DEMO"),
         element("Headline", (4, 26, 61, 44), 38, CREAM, align="left"),
         element("Demo", (4, 72, 61, 21), 16, "#D6D1F1", align="left",
-                fixed="Bed 2 simulates Akira’s visits. Bed 1 is a separate Pico W test with synthetic readings."),
+                fixed=("Bed 2 simulates Akira’s visits. Bed 1 is a separate Pico W test with synthetic readings."
+                       if demo else "Bed 1 estimates visits from its BMP280 temperature. Bed 2 runs a separate simulation.")),
     ]
-    return panel(1, "canvas", "", (0, 0, 24, 4), {"Headline": status(2)}, canvas(items, INK),
-                 mapping(["Bed 2 is empty", "Akira is in bed 2", "Waiting for bed 2 readings"]))
+    return panel(1, "canvas", "", (0, 0, 24, 4), {"Headline": status(bed)}, canvas(items, INK), labels)
 
 
 def diary():
-    report = f"max({latest(occupancy(2))} and on() {state(2)})"
+    bed = DIARY_BED
+    report = f"max({latest(occupancy(bed))} and on() {state(bed)})"
     queries = {
-        "Status": status(2),
-        "Age": f"floor((time() - {report}) / 60) * 60 or vector(-1)",
-        "Since": f"1000 * {report} or vector(-1)",
-        "Time in bed": total(2),
-        "Visits started": arrivals(2),
+        "Status": status(bed),
+        "Age": f"round(time() - {report}, 60) or vector(-1)",
+        "Last visit": last_visit(bed),
+        "Visits started": arrivals(bed),
+        "Time in bed": total(bed),
+        "Of tracked time": f"100 * max(avg_over_time({state(bed)}[{WINDOW}:10s])) or vector(-1)",
     }
     items = []
-    for index, name in enumerate(["Age", "Since", "Time in bed", "Visits started"]):
-        left = 25 * index
+    for index, name in enumerate(["Age", "Last visit", "Visits started", "Time in bed", "Of tracked time"]):
+        left = 20 * index
         if name == "Age":
-            items.append(element("Status", (left, 11, 25, 30), 17))
+            items.append(element("Status", (left, 10, 20, 30), 16))
         else:
-            label = "Total in bed" if name == "Time in bed" else name
-            items.append(element(name + " label", (left, 11, 25, 30), 17, fixed=label))
-        items.append(element(name, (left, 40, 25, 47), 32, "#CB5D2A" if name == "Age" else "text"))
-    card = panel(2, "canvas", "", (0, 4, 15, 4), queries, canvas(items), {"decimals": 0}, {
+            items.append(element(name + " label", (left, 10, 20, 30), 16, fixed=name))
+        items.append(element(name, (left, 40, 20, 48), 29, "#CB5D2A" if name == "Age" else "text"))
+    duration = {**UNKNOWN, "unit": "dtdurationcompacts", "decimals": 1}
+    card = panel(2, "canvas", "", (0, 4, 15, 3), queries, canvas(items), {"decimals": 0}, {
         "Status": mapping(["Empty for", "Current visit", "Unknown"]),
         "Age": {"unit": "dtdurationcompacts", "decimals": 1, "mappings": [{"type": "value", "options": {
             "-1": {"text": "—"}, "0": {"text": "< 1 min"},
         }}]},
-        "Since": {**UNKNOWN, "unit": "time:HH:mm"},
-        "Time in bed": {**UNKNOWN, "unit": "dtdurationcompacts", "decimals": 1},
+        "Last visit": duration,
+        "Time in bed": duration,
+        "Of tracked time": {**UNKNOWN, "unit": "percent"},
         "Visits started": UNKNOWN,
     })
-    card["description"] = ("Bed 2 only. The first two values describe the state at the end of the range. "
-                           "The totals cover the selected period (today by default). "
-                           "Time in bed is estimated at 10-second intervals, rounded to minutes.")
+    card["description"] = (f"Bed {bed} only. Current state and last completed visit in the past 24 hours. "
+                           "Totals cover the selected period (today by default). Time in bed and its share "
+                           "of tracked time use 10-second samples, excluding unknown intervals.")
     return card
 
 
@@ -158,8 +194,9 @@ def timeline():
     colors = {"1": {"text": "In bed", "color": VISIT, "index": 0},
               "0": {"text": "Empty", "color": "#C7CAD9", "index": 1},
               "-1": {"text": "Unknown", "color": "#747990", "index": 2}}
-    return panel(4, "state-timeline", "When did Akira use bed 2?", (0, 8, 15, 4),
-                 {"bed 2": f"max({state(2)}) or vector(-1)"},
+    title = "When did Akira use bed 2?" if DIARY_BED == 2 else "When did bed 1 detect a visit?"
+    return panel(4, "state-timeline", title, (0, 7, 15, 4),
+                 {f"bed {DIARY_BED}": f"max({state(DIARY_BED)}) or vector(-1)"},
                  {"mergeValues": True, "rowHeight": 0.72, "showValue": "never",
                   "tooltip": {"mode": "single"}, "legend": {"showLegend": True, "placement": "bottom", "displayMode": "list"}},
                  {"mappings": [{"type": "value", "options": colors}], "color": {"mode": "palette-classic"},
@@ -188,39 +225,53 @@ def calculate(alias, left, operator, right):
 
 
 def activity():
-    """Turn adjacent HA reports into events, newest first.
+    """Pair each arrival with the following report in reverse time order.
 
-    Time minus its two-row mean gives half the interval. Mean state minus
-    current is +0.5 for departures, -0.5 for arrivals and zero for the first
-    or repeated state. Divide their product by 60,000 / 4 to get minutes;
-    only departures have a positive visit length.
+    The synthetic end row is -2 while occupied, -1 otherwise. For an
+    arrival, twice the two-row mean state is 1 + the following value.
+    This gives +1 for a departure, -1 for an open visit and 0 if stale.
+    The sign encodes the departure label. Its square masks unknown lengths.
     """
-    actions = {"0": {"text": "Bed 2 empty"}, "0.5": {"text": "Left bed 2"},
-               "1.5": {"text": "Got into bed 2"}, "2": {"text": "In bed 2"}}
-    table = panel(3, "table", "Recent activity  ·  bed 2", (15, 4, 9, 8),
-                  {"State": f"{occupancy(2)}[{WINDOW}]"},
-                  {"showHeader": True, "cellHeight": "md"},
+    bed = DIARY_BED
+    table = panel(3, "table", f"Recent visits  ·  bed {bed}  ·  past 24 h", (15, 4, 9, 7),
+                  {"State": f"{occupancy(bed)}[1d]", "At end": f"-1 - ({status(bed)} == bool 1)"},
+                  {"showHeader": True, "cellHeight": "sm"},
                   {"custom": {"align": "left", "cellOptions": {"type": "auto"}}}, {
-                      "Time": {"unit": "time:HH:mm", "custom.width": 95},
-                      "Activity": {"mappings": [{"type": "value", "options": actions}]},
-                      "Visit length": {"unit": "suffix: min", "decimals": 0, "custom.width": 130,
-                                       "mappings": [{"type": "range", "options": {
-                                           "from": -1e9, "to": 0, "result": {"text": "—"},
-                                       }}]},
+                      "Time": {"unit": "time:DD MMM HH:mm", "displayName": "Arrived", "custom.width": 150},
+                      "Left": {"unit": "time:HH:mm", "mappings": [
+                          {"type": "value", "options": {"0": {"text": "No exit logged"}}},
+                          {"type": "range", "options": {
+                              "from": -1e15, "to": -1, "result": {"text": "In bed now"},
+                          }},
+                      ]},
+                      "Duration": {"unit": "suffix: min", "decimals": 0, "custom.width": 110,
+                                   "mappings": [{"type": "value", "options": {"0": {"text": "—"}}},
+                                                {"type": "range", "options": {
+                                                    "from": 0, "to": 0.5, "result": {"text": "< 1 min"},
+                                                }}]},
                   })
     table["transformations"] = [
-        running_pair("Time"), running_pair("State"),
-        calculate("Activity", "Mean State", "+", "State"),
-        calculate("Half interval", "Time", "-", "Mean Time"),
-        calculate("Exit factor", "Mean State", "-", "State"),
-        calculate("Signed interval", "Half interval", "*", "Exit factor"),
-        calculate("Visit length", "Signed interval", "/", 60_000 // 4),
-        {"id": "filterFieldsByName", "options": {"include": {"names": ["Time", "Activity", "Visit length"]}}},
+        {"id": "seriesToRows", "options": {}},
         {"id": "sortBy", "options": {"sort": [{"field": "Time", "desc": True}]}},
+        running_pair("Time"), running_pair("Value"),
+        {"id": "filterByValue", "options": {"type": "include", "match": "all", "filters": [
+            {"fieldName": "Value", "config": {"id": "equal", "options": {"value": 1}}},
+            {"fieldName": "Mean Value", "config": {"id": "notEqual", "options": {"value": 1}}},
+        ]}},
+        calculate("Factor", "Mean Value", "*", 2),
+        calculate("Sum", "Mean Time", "*", 2),
+        calculate("End", "Sum", "-", "Time"),
+        calculate("Left", "End", "*", "Factor"),
+        calculate("Interval", "End", "-", "Time"),
+        calculate("Known", "Factor", "*", "Factor"),
+        calculate("Elapsed", "Interval", "*", "Known"),
+        calculate("Duration", "Elapsed", "/", 60_000),
+        {"id": "filterFieldsByName", "options": {"include": {"names": ["Time", "Left", "Duration"]}}},
         {"id": "limit", "options": {"limitField": 5}},
     ]
-    table["description"] = ("The latest five reports in the selected range. Times are HA detections, "
-                            "not actual cat movements. Only paired arrivals and departures have a duration.")
+    table["description"] = ("Latest five visits starting in the 24 hours up to the selected end. "
+                            "Times are HA detections. In bed now means occupied at the end of the range. "
+                            "A lost signal without a departure leaves the duration unknown.")
     return table
 
 
@@ -230,7 +281,7 @@ def temperature(bed):
 
 
 def decision():
-    readings = temperature(2)
+    readings = temperature(DIARY_BED)
     entry = "Enter ≥ 27 °C for 30 s"
     exit_label = "Leave ≤ 25.5 °C for 2 min"
 
@@ -240,8 +291,8 @@ def decision():
             result["custom.lineStyle"] = {"fill": "dash", "dash": [5, 5]}
         return result
 
-    chart = panel(5, "timeseries", "How bed 2 detects visits  ·  default thresholds", (0, 12, 15, 6),
-                  {"Temperature": readings, "In bed": f"({readings}) and on() ({state(2)} == 1)",
+    chart = panel(5, "timeseries", f"How bed {DIARY_BED} detects visits  ·  default thresholds", (0, 11, 15, 7),
+                  {"Temperature": readings, "In bed": f"({readings}) and on() ({state(DIARY_BED)} == 1)",
                    entry: "vector(27)", exit_label: "vector(25.5)"},
                   {"tooltip": {"mode": "multi"}, "legend": {"showLegend": True, "placement": "bottom",
                                                            "displayMode": "list"}},
@@ -257,27 +308,52 @@ def decision():
     return chart
 
 
+def hardware():
+    sensor = "synthetic sensor" if DIARY_BED == 2 else "BMP280"
+    queries = {
+        "Temperature": f"max({temperature(1)}) or vector(-100)",
+        "Home Assistant": status(1),
+        "Expected LED": status(1),
+    }
+    items = []
+    for index, name in enumerate(queries):
+        left = index * 33 + 1
+        items.append(element(name + " label", (left, 2, 32, 24), 15, fixed=name))
+        items.append(element(name, (left, 29, 32, 39), 22))
+        if index < 2:
+            items.append(element(name + " arrow", (left + 30, 29, 5, 39), 21, PICO, fixed="→"))
+    items.append(element("LED note", (1, 73, 98, 22), 14,
+                         fixed="LED inferred from occupancy. Actual state unverified."))
+    return panel(7, "canvas", f"Hardware demo · bed 1 (Pico W, {sensor})", (15, 11, 9, 4),
+                 queries, canvas(items), overrides={
+                     "Temperature": {"unit": "celsius", "decimals": 1,
+                                     "mappings": [{"type": "value", "options": {"-100": {"text": "—"}}}]},
+                     "Home Assistant": mapping(["Empty", "Occupied", "Unknown"]),
+                     "Expected LED": mapping(["OFF", "ON", "Unknown"]),
+                 })
+
+
 def health():
     def signal(bed):
         return f"(max({connected(bed)}) or vector(0))"
 
     queries = {"Health": f"{signal(1)} + 2 * {signal(2)}"}
     overrides = {"Health": mapping(["Both beds silent", "Bed 2 silent", "Bed 1 silent", "Both beds reporting"])}
-    items = [element("Health", (1, 0, 98, 25), 23)]
+    items = [element("Health", (1, 1, 98, 24), 19)]
     for label, left, width in [("Source", 2, 40), ("Last signal", 42, 28), ("Reads / 5 min", 70, 28)]:
-        items.append(element(label, (left, 27, width, 16), 15, fixed=label))
-    for bed, source, accent in [(1, "bed 1 · Pico W", PICO), (2, "bed 2 · visits", VISIT)]:
-        top = 45 + (bed - 1) * 26
+        items.append(element(label, (left, 26, width, 16), 13, fixed=label))
+    for bed, source, accent in [(1, "bed 1 · Pico W", PICO), (2, "bed 2 · simulator", VISIT)]:
+        top = 44 + (bed - 1) * 26
         name = f"bed {bed}"
         queries[name] = f"1000 * max({latest(seq(bed))}) or vector(-1)"
         queries[name + " count"] = f"max(count_over_time({seq(bed)}[5m])) or vector(0)"
         overrides[name] = {**UNKNOWN, "unit": "time:HH:mm:ss"}
         items += [
-            element(name + " label", (3, top, 38, 21), 16, "#14182E", fixed=source, fill=accent),
-            element(name, (42, top, 28, 21), 17),
-            element(name + " count", (70, top, 28, 21), 17),
+            element(name + " label", (3, top, 38, 21), 15, "#14182E", fixed=source, fill=accent),
+            element(name, (42, top, 28, 21), 15),
+            element(name + " count", (70, top, 28, 21), 15),
         ]
-    check = panel(6, "canvas", "Signal check", (15, 12, 9, 6), queries, canvas(items),
+    check = panel(6, "canvas", "", (15, 15, 9, 3), queries, canvas(items),
                   {"decimals": 0}, overrides)
     check["description"] = ("Each bed usually sends 30 readings in five minutes. A bed is silent after "
                             "90 seconds without a reading or an explicit offline message.")
@@ -285,12 +361,14 @@ def health():
 
 
 def build():
+    if DIARY_BED not in (1, 2):
+        raise ValueError("DIARY_BED must be 1 or 2")
     return {
         "dashboard": {
             "uid": "kittysense-home", "title": "Kittysense - Akira's bed diary",
             "tags": ["kittysense"], "timezone": "Europe/Helsinki", "schemaVersion": 39,
             "time": {"from": "now/d", "to": "now"}, "refresh": "30s",
-            "panels": [welcome(), diary(), activity(), timeline(), decision(), health()],
+            "panels": [welcome(), diary(), activity(), timeline(), decision(), hardware(), health()],
         },
         "overwrite": False,
     }

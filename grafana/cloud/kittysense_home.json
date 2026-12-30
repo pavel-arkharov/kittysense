@@ -48,15 +48,18 @@
                 "options": {
                   "0": {
                     "text": "Bed 2 is empty",
-                    "index": 0
+                    "index": 0,
+                    "icon": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20viewBox%3D%220%200%20500%20184%22%3E%0A%20%20%3Cg%20fill%3D%22%23fee5a9%22%3E%0A%20%20%20%20%3Cpath%20d%3D%22M398%2013a27%2027%200%201%200%2036%2034%2027%2027%200%200%201-36-34%22%20/%3E%0A%20%20%20%20%3Cpath%20id%3D%22star%22%20d%3D%22M62%2064q2%2011%2011%2012-9%202-11%2012-2-10-11-12%209-1%2011-12%22%20/%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23star%22%20x%3D%22202%22%20y%3D%22-52%22%20/%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23star%22%20x%3D%22382%22%20y%3D%2223%22%20/%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22124%22%20cy%3D%2223%22%20r%3D%222%22%20/%3E%3Ccircle%20cx%3D%22100%22%20cy%3D%22107%22%20r%3D%223%22%20/%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22325%22%20cy%3D%2229%22%20r%3D%223%22%20/%3E%3Ccircle%20cx%3D%22462%22%20cy%3D%2236%22%20r%3D%222.5%22%20/%3E%0A%20%20%3C/g%3E%0A%20%20%3Cg%20fill%3D%22%23a99ee5%22%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22349%22%20cy%3D%2262%22%20r%3D%222.5%22%20/%3E%3Ccircle%20cx%3D%2298%22%20cy%3D%2244%22%20r%3D%223%22%20/%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22241%22%20cy%3D%2249%22%20r%3D%222%22%20/%3E%3Ccircle%20cx%3D%22392%22%20cy%3D%22104%22%20r%3D%223%22%20/%3E%0A%20%20%20%20%3Ccircle%20cx%3D%2220%22%20cy%3D%22113%22%20r%3D%222%22%20/%3E%3Ccircle%20cx%3D%22431%22%20cy%3D%22137%22%20r%3D%222.5%22%20/%3E%0A%20%20%3C/g%3E%0A%20%20%3Cg%20id%3D%22cushion%22%3E%0A%20%20%20%20%3Cellipse%20cx%3D%22249%22%20cy%3D%22163%22%20rx%3D%22161%22%20ry%3D%2212%22%20fill%3D%22%23191936%22%20/%3E%0A%20%20%20%20%3Crect%20x%3D%22101%22%20y%3D%22119%22%20width%3D%22297%22%20height%3D%2246%22%20rx%3D%2223%22%20fill%3D%22%237364bf%22%20/%3E%0A%20%20%20%20%3Crect%20x%3D%2298%22%20y%3D%22112%22%20width%3D%22302%22%20height%3D%2239%22%20rx%3D%2220%22%20fill%3D%22%23b9a7ff%22%20/%3E%0A%20%20%20%20%3Cpath%20d%3D%22M111%20138q143%2016%20276%200%22%20fill%3D%22none%22%20stroke%3D%22%238874db%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%20/%3E%0A%20%20%3C/g%3E%0A%20%20%3C/svg%3E"
                   },
                   "1": {
                     "text": "Akira is in bed 2",
-                    "index": 1
+                    "index": 1,
+                    "icon": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20viewBox%3D%220%200%20500%20184%22%3E%0A%20%20%3Cg%20fill%3D%22%23fee5a9%22%3E%0A%20%20%20%20%3Cpath%20d%3D%22M398%2013a27%2027%200%201%200%2036%2034%2027%2027%200%200%201-36-34%22%20/%3E%0A%20%20%20%20%3Cpath%20id%3D%22star%22%20d%3D%22M62%2064q2%2011%2011%2012-9%202-11%2012-2-10-11-12%209-1%2011-12%22%20/%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23star%22%20x%3D%22202%22%20y%3D%22-52%22%20/%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23star%22%20x%3D%22382%22%20y%3D%2223%22%20/%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22124%22%20cy%3D%2223%22%20r%3D%222%22%20/%3E%3Ccircle%20cx%3D%22100%22%20cy%3D%22107%22%20r%3D%223%22%20/%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22325%22%20cy%3D%2229%22%20r%3D%223%22%20/%3E%3Ccircle%20cx%3D%22462%22%20cy%3D%2236%22%20r%3D%222.5%22%20/%3E%0A%20%20%3C/g%3E%0A%20%20%3Cg%20fill%3D%22%23a99ee5%22%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22349%22%20cy%3D%2262%22%20r%3D%222.5%22%20/%3E%3Ccircle%20cx%3D%2298%22%20cy%3D%2244%22%20r%3D%223%22%20/%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22241%22%20cy%3D%2249%22%20r%3D%222%22%20/%3E%3Ccircle%20cx%3D%22392%22%20cy%3D%22104%22%20r%3D%223%22%20/%3E%0A%20%20%20%20%3Ccircle%20cx%3D%2220%22%20cy%3D%22113%22%20r%3D%222%22%20/%3E%3Ccircle%20cx%3D%22431%22%20cy%3D%22137%22%20r%3D%222.5%22%20/%3E%0A%20%20%3C/g%3E%0A%20%20%3Cg%20id%3D%22cushion%22%3E%0A%20%20%20%20%3Cellipse%20cx%3D%22249%22%20cy%3D%22163%22%20rx%3D%22161%22%20ry%3D%2212%22%20fill%3D%22%23191936%22%20/%3E%0A%20%20%20%20%3Crect%20x%3D%22101%22%20y%3D%22119%22%20width%3D%22297%22%20height%3D%2246%22%20rx%3D%2223%22%20fill%3D%22%237364bf%22%20/%3E%0A%20%20%20%20%3Crect%20x%3D%2298%22%20y%3D%22112%22%20width%3D%22302%22%20height%3D%2239%22%20rx%3D%2220%22%20fill%3D%22%23b9a7ff%22%20/%3E%0A%20%20%20%20%3Cpath%20d%3D%22M111%20138q143%2016%20276%200%22%20fill%3D%22none%22%20stroke%3D%22%238874db%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%20/%3E%0A%20%20%3C/g%3E%0A%20%20%3Cg%20id%3D%22tabby%22%3E%0A%20%20%20%20%3Cpath%20d%3D%22M182%20121C191%2069%20230%2037%20293%2046c44%206%2072%2035%2073%2076Z%22%20fill%3D%22%23ffb562%22%20/%3E%0A%20%20%20%20%3Cpath%20d%3D%22M257%2046q7%2025%2021%2029%205-9%200-30m13%201q14%2029%2029%2030-1-12-9-26m15%207q13%2028%2027%2030-8-18-27-30%22%20fill%3D%22%23ec7b42%22%20/%3E%0A%20%20%20%20%3Cpath%20d%3D%22M300%2088q-42%207-41%2035h72q-1-31-31-35%22%20fill%3D%22%23ffcb89%22%20/%3E%0A%20%20%20%20%3Cpath%20d%3D%22M356%20102c12%2029-34%2034-67%2029-34-5-49%202-60%202%22%20fill%3D%22none%22%20stroke%3D%22%23e97e41%22%20stroke-width%3D%2221%22%20stroke-linecap%3D%22round%22%20/%3E%0A%20%20%20%20%3Cpath%20d%3D%22M357%2095c12%2028-33%2033-68%2029-34-5-49%202-60%202%22%20fill%3D%22none%22%20stroke%3D%22%23ffa455%22%20stroke-width%3D%2220%22%20stroke-linecap%3D%22round%22%20/%3E%0A%20%20%20%20%3Cpath%20d%3D%22M306%20116l-3%2019m23-20%201%2018m19-23%206%2014%22%20stroke%3D%22%23eb773b%22%20stroke-width%3D%227%22%20/%3E%0A%20%20%20%20%3Cpath%20d%3D%22M259%20122q-15%200-30%204%22%20fill%3D%22none%22%20stroke%3D%22%23fff1cd%22%20stroke-width%3D%2220%22%20stroke-linecap%3D%22round%22%20/%3E%0A%20%20%20%20%3Cg%20fill%3D%22%23fff1cd%22%3E%0A%20%20%20%20%20%20%3Cellipse%20cx%3D%22148%22%20cy%3D%22126%22%20rx%3D%2220%22%20ry%3D%2210%22%20/%3E%3Cellipse%20cx%3D%22203%22%20cy%3D%22128%22%20rx%3D%2221%22%20ry%3D%2210%22%20/%3E%0A%20%20%20%20%3C/g%3E%0A%20%20%20%20%3Cpath%20d%3D%22M140%2085l2-36q1-6%207-3l29%2018q10-2%2024%202l27-17q5-2%205%204l-1%2039c6%2018-9%2035-46%2036-39%201-60-17-47-43%22%20fill%3D%22%23ffc174%22%20/%3E%0A%20%20%20%20%3Cpath%20d%3D%22M148%2078l1-23%2019%2014zm63-8%2016-12-1%2022z%22%20fill%3D%22%23ed8865%22%20/%3E%0A%20%20%20%20%3Cpath%20d%3D%22M172%2065q3%2015%209%2014l-1-16m7%200%204%2018q6-2%205-17m5%202%202%2012%206-12%22%20fill%3D%22%23eb7e42%22%20/%3E%0A%20%20%20%20%3Cpath%20d%3D%22M148%20112q10-11%2022-4%207-12%2016-4%209-8%2016%204%2015-6%2024%205-8%2014-40%2015-28%200-38-16%22%20fill%3D%22%23fff0cc%22%20/%3E%0A%20%20%20%20%3Cg%20stroke%3D%22%23432849%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M156%2094q7%209%2015%200m28%200q7%209%2015%200%22%20stroke-width%3D%223.5%22%20/%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M177%20111q4%205%209-1%204%206%209%201m-9-1v-3%22%20stroke-width%3D%222.3%22%20/%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M152%20107l-19-3m20%209-17%203m82-9%2020-3m-20%209%2016%203%22%20stroke-width%3D%222%22%20/%3E%0A%20%20%20%20%3C/g%3E%0A%20%20%20%20%3Cpath%20d%3D%22M181%20104q5-2%2010%200l-5%205z%22%20fill%3D%22%239f5246%22%20/%3E%0A%20%20%20%20%3Cpath%20d%3D%22M170%2043h10l-10%2010h10m5-33h14l-14%2014h14%22%20fill%3D%22none%22%20stroke%3D%22%23f1edff%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20/%3E%0A%20%20%3C/g%3E%0A%3C/svg%3E"
                   },
                   "2": {
                     "text": "Waiting for bed 2 readings",
-                    "index": 2
+                    "index": 2,
+                    "icon": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20viewBox%3D%220%200%20500%20184%22%3E%0A%20%20%3Cg%20fill%3D%22%23fee5a9%22%3E%0A%20%20%20%20%3Cpath%20d%3D%22M398%2013a27%2027%200%201%200%2036%2034%2027%2027%200%200%201-36-34%22%20/%3E%0A%20%20%20%20%3Cpath%20id%3D%22star%22%20d%3D%22M62%2064q2%2011%2011%2012-9%202-11%2012-2-10-11-12%209-1%2011-12%22%20/%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23star%22%20x%3D%22202%22%20y%3D%22-52%22%20/%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23star%22%20x%3D%22382%22%20y%3D%2223%22%20/%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22124%22%20cy%3D%2223%22%20r%3D%222%22%20/%3E%3Ccircle%20cx%3D%22100%22%20cy%3D%22107%22%20r%3D%223%22%20/%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22325%22%20cy%3D%2229%22%20r%3D%223%22%20/%3E%3Ccircle%20cx%3D%22462%22%20cy%3D%2236%22%20r%3D%222.5%22%20/%3E%0A%20%20%3C/g%3E%0A%20%20%3Cg%20fill%3D%22%23a99ee5%22%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22349%22%20cy%3D%2262%22%20r%3D%222.5%22%20/%3E%3Ccircle%20cx%3D%2298%22%20cy%3D%2244%22%20r%3D%223%22%20/%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22241%22%20cy%3D%2249%22%20r%3D%222%22%20/%3E%3Ccircle%20cx%3D%22392%22%20cy%3D%22104%22%20r%3D%223%22%20/%3E%0A%20%20%20%20%3Ccircle%20cx%3D%2220%22%20cy%3D%22113%22%20r%3D%222%22%20/%3E%3Ccircle%20cx%3D%22431%22%20cy%3D%22137%22%20r%3D%222.5%22%20/%3E%0A%20%20%3C/g%3E%0A%20%20%3C/svg%3E"
                   }
                 }
               }
@@ -78,7 +81,7 @@
             },
             "elements": [
               {
-                "name": "Sleeping tabby",
+                "name": "Bed scene",
                 "type": "rectangle",
                 "placement": {
                   "left": 63,
@@ -93,7 +96,8 @@
                 "config": {},
                 "background": {
                   "image": {
-                    "fixed": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20viewBox%3D%220%200%20500%20184%22%3E%0A%20%20%3Cg%20fill%3D%22%23fee5a9%22%3E%0A%20%20%20%20%3Cpath%20d%3D%22M398%2013a27%2027%200%201%200%2036%2034%2027%2027%200%200%201-36-34%22/%3E%0A%20%20%20%20%3Cpath%20id%3D%22star%22%20d%3D%22M62%2064q2%2011%2011%2012-9%202-11%2012-2-10-11-12%209-1%2011-12%22/%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23star%22%20x%3D%22202%22%20y%3D%22-52%22/%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23star%22%20x%3D%22382%22%20y%3D%2223%22/%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22124%22%20cy%3D%2223%22%20r%3D%222%22/%3E%3Ccircle%20cx%3D%22100%22%20cy%3D%22107%22%20r%3D%223%22/%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22325%22%20cy%3D%2229%22%20r%3D%223%22/%3E%3Ccircle%20cx%3D%22462%22%20cy%3D%2236%22%20r%3D%222.5%22/%3E%0A%20%20%3C/g%3E%0A%20%20%3Cg%20fill%3D%22%23a99ee5%22%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22349%22%20cy%3D%2262%22%20r%3D%222.5%22/%3E%3Ccircle%20cx%3D%2298%22%20cy%3D%2244%22%20r%3D%223%22/%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22241%22%20cy%3D%2249%22%20r%3D%222%22/%3E%3Ccircle%20cx%3D%22392%22%20cy%3D%22104%22%20r%3D%223%22/%3E%0A%20%20%20%20%3Ccircle%20cx%3D%2220%22%20cy%3D%22113%22%20r%3D%222%22/%3E%3Ccircle%20cx%3D%22431%22%20cy%3D%22137%22%20r%3D%222.5%22/%3E%0A%20%20%3C/g%3E%0A%20%20%3Cellipse%20cx%3D%22249%22%20cy%3D%22163%22%20rx%3D%22161%22%20ry%3D%2212%22%20fill%3D%22%23191936%22/%3E%0A%20%20%3Crect%20x%3D%22101%22%20y%3D%22119%22%20width%3D%22297%22%20height%3D%2246%22%20rx%3D%2223%22%20fill%3D%22%237364bf%22/%3E%0A%20%20%3Crect%20x%3D%2298%22%20y%3D%22112%22%20width%3D%22302%22%20height%3D%2239%22%20rx%3D%2220%22%20fill%3D%22%23b9a7ff%22/%3E%0A%20%20%3Cpath%20d%3D%22M111%20138q143%2016%20276%200%22%20fill%3D%22none%22%20stroke%3D%22%238874db%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22/%3E%0A%20%20%3Cpath%20d%3D%22M182%20121C191%2069%20230%2037%20293%2046c44%206%2072%2035%2073%2076Z%22%20fill%3D%22%23ffb562%22/%3E%0A%20%20%3Cpath%20d%3D%22M257%2046q7%2025%2021%2029%205-9%200-30m13%201q14%2029%2029%2030-1-12-9-26m15%207q13%2028%2027%2030-8-18-27-30%22%20fill%3D%22%23ec7b42%22/%3E%0A%20%20%3Cpath%20d%3D%22M300%2088q-42%207-41%2035h72q-1-31-31-35%22%20fill%3D%22%23ffcb89%22/%3E%0A%20%20%3Cpath%20d%3D%22M356%20102c12%2029-34%2034-67%2029-34-5-49%202-60%202%22%20fill%3D%22none%22%20stroke%3D%22%23e97e41%22%20stroke-width%3D%2221%22%20stroke-linecap%3D%22round%22/%3E%0A%20%20%3Cpath%20d%3D%22M357%2095c12%2028-33%2033-68%2029-34-5-49%202-60%202%22%20fill%3D%22none%22%20stroke%3D%22%23ffa455%22%20stroke-width%3D%2220%22%20stroke-linecap%3D%22round%22/%3E%0A%20%20%3Cpath%20d%3D%22M306%20116l-3%2019m23-20%201%2018m19-23%206%2014%22%20stroke%3D%22%23eb773b%22%20stroke-width%3D%227%22/%3E%0A%20%20%3Cpath%20d%3D%22M259%20122q-15%200-30%204%22%20fill%3D%22none%22%20stroke%3D%22%23fff1cd%22%20stroke-width%3D%2220%22%20stroke-linecap%3D%22round%22/%3E%0A%20%20%3Cg%20fill%3D%22%23fff1cd%22%3E%0A%20%20%20%20%3Cellipse%20cx%3D%22148%22%20cy%3D%22126%22%20rx%3D%2220%22%20ry%3D%2210%22/%3E%3Cellipse%20cx%3D%22203%22%20cy%3D%22128%22%20rx%3D%2221%22%20ry%3D%2210%22/%3E%0A%20%20%3C/g%3E%0A%20%20%3Cpath%20d%3D%22M140%2085l2-36q1-6%207-3l29%2018q10-2%2024%202l27-17q5-2%205%204l-1%2039c6%2018-9%2035-46%2036-39%201-60-17-47-43%22%20fill%3D%22%23ffc174%22/%3E%0A%20%20%3Cpath%20d%3D%22M148%2078l1-23%2019%2014zm63-8%2016-12-1%2022z%22%20fill%3D%22%23ed8865%22/%3E%0A%20%20%3Cpath%20d%3D%22M172%2065q3%2015%209%2014l-1-16m7%200%204%2018q6-2%205-17m5%202%202%2012%206-12%22%20fill%3D%22%23eb7e42%22/%3E%0A%20%20%3Cpath%20d%3D%22M148%20112q10-11%2022-4%207-12%2016-4%209-8%2016%204%2015-6%2024%205-8%2014-40%2015-28%200-38-16%22%20fill%3D%22%23fff0cc%22/%3E%0A%20%20%3Cg%20stroke%3D%22%23432849%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%3E%0A%20%20%20%20%3Cpath%20d%3D%22M156%2094q7%209%2015%200m28%200q7%209%2015%200%22%20stroke-width%3D%223.5%22/%3E%0A%20%20%20%20%3Cpath%20d%3D%22M177%20111q4%205%209-1%204%206%209%201m-9-1v-3%22%20stroke-width%3D%222.3%22/%3E%0A%20%20%20%20%3Cpath%20d%3D%22M152%20107l-19-3m20%209-17%203m82-9%2020-3m-20%209%2016%203%22%20stroke-width%3D%222%22/%3E%0A%20%20%3C/g%3E%0A%20%20%3Cpath%20d%3D%22M181%20104q5-2%2010%200l-5%205z%22%20fill%3D%22%239f5246%22/%3E%0A%20%20%3Cpath%20d%3D%22M170%2043h10l-10%2010h10m5-33h14l-14%2014h14%22%20fill%3D%22none%22%20stroke%3D%22%23f1edff%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%0A%3C/svg%3E%0A"
+                    "mode": "field",
+                    "field": "Headline"
                   },
                   "size": "fill"
                 }
@@ -192,7 +196,7 @@
           "x": 0,
           "y": 4,
           "w": 15,
-          "h": 4
+          "h": 3
         },
         "targets": [
           {
@@ -212,7 +216,7 @@
               "type": "prometheus",
               "uid": "grafanacloud-prom"
             },
-            "expr": "floor((time() - max((timestamp(binary_sensor_kittysense_bed2_occupied) or max_over_time(timestamp(binary_sensor_kittysense_bed2_occupied)[1d:2m])) and on() (last_over_time(binary_sensor_kittysense_bed2_occupied[1d]) and on() (present_over_time(sensor_kittysense_bed2_seq[90s]) unless on() (last_over_time(binary_sensor_kittysense_bed2_online[1d]) == 0))))) / 60) * 60 or vector(-1)",
+            "expr": "round(time() - max((timestamp(binary_sensor_kittysense_bed2_occupied) or max_over_time(timestamp(binary_sensor_kittysense_bed2_occupied)[1d:2m])) and on() (last_over_time(binary_sensor_kittysense_bed2_occupied[1d]) and on() (present_over_time(sensor_kittysense_bed2_seq[90s]) unless on() (last_over_time(binary_sensor_kittysense_bed2_online[1d]) == 0)))), 60) or vector(-1)",
             "instant": true,
             "range": false,
             "legendFormat": "Age"
@@ -223,13 +227,24 @@
               "type": "prometheus",
               "uid": "grafanacloud-prom"
             },
-            "expr": "1000 * max((timestamp(binary_sensor_kittysense_bed2_occupied) or max_over_time(timestamp(binary_sensor_kittysense_bed2_occupied)[1d:2m])) and on() (last_over_time(binary_sensor_kittysense_bed2_occupied[1d]) and on() (present_over_time(sensor_kittysense_bed2_seq[90s]) unless on() (last_over_time(binary_sensor_kittysense_bed2_online[1d]) == 0)))) or vector(-1)",
+            "expr": "round(max(((timestamp(binary_sensor_kittysense_bed2_occupied @ end()) and (binary_sensor_kittysense_bed2_occupied @ end() == 0)) or max_over_time((timestamp(binary_sensor_kittysense_bed2_occupied) and (binary_sensor_kittysense_bed2_occupied == 0))[1d:15s] @ end())) - (max_over_time(((timestamp(binary_sensor_kittysense_bed2_occupied) and (binary_sensor_kittysense_bed2_occupied == 1)) < ((timestamp(binary_sensor_kittysense_bed2_occupied @ end()) and (binary_sensor_kittysense_bed2_occupied @ end() == 0)) or max_over_time((timestamp(binary_sensor_kittysense_bed2_occupied) and (binary_sensor_kittysense_bed2_occupied == 0))[1d:15s] @ end())))[1d:15s]) > (time() - 86400))), 60) or vector(-1)",
             "instant": true,
             "range": false,
-            "legendFormat": "Since"
+            "legendFormat": "Last visit"
           },
           {
             "refId": "D",
+            "datasource": {
+              "type": "prometheus",
+              "uid": "grafanacloud-prom"
+            },
+            "expr": "max(floor(((changes(binary_sensor_kittysense_bed2_occupied[${__range_s}s]) + (abs(first_over_time(binary_sensor_kittysense_bed2_occupied[${__range_s}s]) - last_over_time(binary_sensor_kittysense_bed2_occupied[1d] offset ${__range_s}s)) or 0 * first_over_time(binary_sensor_kittysense_bed2_occupied[${__range_s}s]))) + last_over_time(binary_sensor_kittysense_bed2_occupied[${__range_s}s])) / 2)) or (0 * max((last_over_time(binary_sensor_kittysense_bed2_occupied[1d]) and on() (present_over_time(sensor_kittysense_bed2_seq[90s]) unless on() (last_over_time(binary_sensor_kittysense_bed2_online[1d]) == 0))))) or vector(-1)",
+            "instant": true,
+            "range": false,
+            "legendFormat": "Visits started"
+          },
+          {
+            "refId": "E",
             "datasource": {
               "type": "prometheus",
               "uid": "grafanacloud-prom"
@@ -240,15 +255,15 @@
             "legendFormat": "Time in bed"
           },
           {
-            "refId": "E",
+            "refId": "F",
             "datasource": {
               "type": "prometheus",
               "uid": "grafanacloud-prom"
             },
-            "expr": "max(floor(((changes(binary_sensor_kittysense_bed2_occupied[${__range_s}s]) + (abs(first_over_time(binary_sensor_kittysense_bed2_occupied[${__range_s}s]) - last_over_time(binary_sensor_kittysense_bed2_occupied[1d] offset ${__range_s}s)) or 0 * first_over_time(binary_sensor_kittysense_bed2_occupied[${__range_s}s]))) + last_over_time(binary_sensor_kittysense_bed2_occupied[${__range_s}s])) / 2)) or (0 * max((last_over_time(binary_sensor_kittysense_bed2_occupied[1d]) and on() (present_over_time(sensor_kittysense_bed2_seq[90s]) unless on() (last_over_time(binary_sensor_kittysense_bed2_online[1d]) == 0))))) or vector(-1)",
+            "expr": "100 * max(avg_over_time((last_over_time(binary_sensor_kittysense_bed2_occupied[1d]) and on() (present_over_time(sensor_kittysense_bed2_seq[90s]) unless on() (last_over_time(binary_sensor_kittysense_bed2_online[1d]) == 0)))[${__range_s}s:10s])) or vector(-1)",
             "instant": true,
             "range": false,
-            "legendFormat": "Visits started"
+            "legendFormat": "Of tracked time"
           }
         ],
         "fieldConfig": {
@@ -321,7 +336,7 @@
             {
               "matcher": {
                 "id": "byName",
-                "options": "Since"
+                "options": "Last visit"
               },
               "properties": [
                 {
@@ -339,7 +354,11 @@
                 },
                 {
                   "id": "unit",
-                  "value": "time:HH:mm"
+                  "value": "dtdurationcompacts"
+                },
+                {
+                  "id": "decimals",
+                  "value": 1
                 }
               ]
             },
@@ -369,6 +388,31 @@
                 {
                   "id": "decimals",
                   "value": 1
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "Of tracked time"
+              },
+              "properties": [
+                {
+                  "id": "mappings",
+                  "value": [
+                    {
+                      "type": "value",
+                      "options": {
+                        "-1": {
+                          "text": "—"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "unit",
+                  "value": "percent"
                 }
               ]
             },
@@ -413,9 +457,9 @@
                 "type": "metric-value",
                 "placement": {
                   "left": 0,
-                  "right": 75,
-                  "top": 11,
-                  "bottom": 59
+                  "right": 80,
+                  "top": 10,
+                  "bottom": 60
                 },
                 "constraint": {
                   "horizontal": "scale",
@@ -427,7 +471,7 @@
                   "color": {
                     "fixed": "text"
                   },
-                  "size": 17,
+                  "size": 16,
                   "text": {
                     "mode": "field",
                     "field": "Status"
@@ -439,9 +483,9 @@
                 "type": "metric-value",
                 "placement": {
                   "left": 0,
-                  "right": 75,
+                  "right": 80,
                   "top": 40,
-                  "bottom": 13
+                  "bottom": 12
                 },
                 "constraint": {
                   "horizontal": "scale",
@@ -453,7 +497,7 @@
                   "color": {
                     "fixed": "#CB5D2A"
                   },
-                  "size": 32,
+                  "size": 29,
                   "text": {
                     "mode": "field",
                     "field": "Age"
@@ -461,13 +505,13 @@
                 }
               },
               {
-                "name": "Since label",
+                "name": "Last visit label",
                 "type": "text",
                 "placement": {
-                  "left": 25,
-                  "right": 50,
-                  "top": 11,
-                  "bottom": 59
+                  "left": 20,
+                  "right": 60,
+                  "top": 10,
+                  "bottom": 60
                 },
                 "constraint": {
                   "horizontal": "scale",
@@ -479,21 +523,21 @@
                   "color": {
                     "fixed": "text"
                   },
-                  "size": 17,
+                  "size": 16,
                   "text": {
                     "mode": "fixed",
-                    "fixed": "Since"
+                    "fixed": "Last visit"
                   }
                 }
               },
               {
-                "name": "Since",
+                "name": "Last visit",
                 "type": "metric-value",
                 "placement": {
-                  "left": 25,
-                  "right": 50,
+                  "left": 20,
+                  "right": 60,
                   "top": 40,
-                  "bottom": 13
+                  "bottom": 12
                 },
                 "constraint": {
                   "horizontal": "scale",
@@ -505,62 +549,10 @@
                   "color": {
                     "fixed": "text"
                   },
-                  "size": 32,
+                  "size": 29,
                   "text": {
                     "mode": "field",
-                    "field": "Since"
-                  }
-                }
-              },
-              {
-                "name": "Time in bed label",
-                "type": "text",
-                "placement": {
-                  "left": 50,
-                  "right": 25,
-                  "top": 11,
-                  "bottom": 59
-                },
-                "constraint": {
-                  "horizontal": "scale",
-                  "vertical": "scale"
-                },
-                "config": {
-                  "align": "center",
-                  "valign": "middle",
-                  "color": {
-                    "fixed": "text"
-                  },
-                  "size": 17,
-                  "text": {
-                    "mode": "fixed",
-                    "fixed": "Total in bed"
-                  }
-                }
-              },
-              {
-                "name": "Time in bed",
-                "type": "metric-value",
-                "placement": {
-                  "left": 50,
-                  "right": 25,
-                  "top": 40,
-                  "bottom": 13
-                },
-                "constraint": {
-                  "horizontal": "scale",
-                  "vertical": "scale"
-                },
-                "config": {
-                  "align": "center",
-                  "valign": "middle",
-                  "color": {
-                    "fixed": "text"
-                  },
-                  "size": 32,
-                  "text": {
-                    "mode": "field",
-                    "field": "Time in bed"
+                    "field": "Last visit"
                   }
                 }
               },
@@ -568,10 +560,10 @@
                 "name": "Visits started label",
                 "type": "text",
                 "placement": {
-                  "left": 75,
-                  "right": 0,
-                  "top": 11,
-                  "bottom": 59
+                  "left": 40,
+                  "right": 40,
+                  "top": 10,
+                  "bottom": 60
                 },
                 "constraint": {
                   "horizontal": "scale",
@@ -583,7 +575,7 @@
                   "color": {
                     "fixed": "text"
                   },
-                  "size": 17,
+                  "size": 16,
                   "text": {
                     "mode": "fixed",
                     "fixed": "Visits started"
@@ -594,10 +586,10 @@
                 "name": "Visits started",
                 "type": "metric-value",
                 "placement": {
-                  "left": 75,
-                  "right": 0,
+                  "left": 40,
+                  "right": 40,
                   "top": 40,
-                  "bottom": 13
+                  "bottom": 12
                 },
                 "constraint": {
                   "horizontal": "scale",
@@ -609,22 +601,126 @@
                   "color": {
                     "fixed": "text"
                   },
-                  "size": 32,
+                  "size": 29,
                   "text": {
                     "mode": "field",
                     "field": "Visits started"
+                  }
+                }
+              },
+              {
+                "name": "Time in bed label",
+                "type": "text",
+                "placement": {
+                  "left": 60,
+                  "right": 20,
+                  "top": 10,
+                  "bottom": 60
+                },
+                "constraint": {
+                  "horizontal": "scale",
+                  "vertical": "scale"
+                },
+                "config": {
+                  "align": "center",
+                  "valign": "middle",
+                  "color": {
+                    "fixed": "text"
+                  },
+                  "size": 16,
+                  "text": {
+                    "mode": "fixed",
+                    "fixed": "Time in bed"
+                  }
+                }
+              },
+              {
+                "name": "Time in bed",
+                "type": "metric-value",
+                "placement": {
+                  "left": 60,
+                  "right": 20,
+                  "top": 40,
+                  "bottom": 12
+                },
+                "constraint": {
+                  "horizontal": "scale",
+                  "vertical": "scale"
+                },
+                "config": {
+                  "align": "center",
+                  "valign": "middle",
+                  "color": {
+                    "fixed": "text"
+                  },
+                  "size": 29,
+                  "text": {
+                    "mode": "field",
+                    "field": "Time in bed"
+                  }
+                }
+              },
+              {
+                "name": "Of tracked time label",
+                "type": "text",
+                "placement": {
+                  "left": 80,
+                  "right": 0,
+                  "top": 10,
+                  "bottom": 60
+                },
+                "constraint": {
+                  "horizontal": "scale",
+                  "vertical": "scale"
+                },
+                "config": {
+                  "align": "center",
+                  "valign": "middle",
+                  "color": {
+                    "fixed": "text"
+                  },
+                  "size": 16,
+                  "text": {
+                    "mode": "fixed",
+                    "fixed": "Of tracked time"
+                  }
+                }
+              },
+              {
+                "name": "Of tracked time",
+                "type": "metric-value",
+                "placement": {
+                  "left": 80,
+                  "right": 0,
+                  "top": 40,
+                  "bottom": 12
+                },
+                "constraint": {
+                  "horizontal": "scale",
+                  "vertical": "scale"
+                },
+                "config": {
+                  "align": "center",
+                  "valign": "middle",
+                  "color": {
+                    "fixed": "text"
+                  },
+                  "size": 29,
+                  "text": {
+                    "mode": "field",
+                    "field": "Of tracked time"
                   }
                 }
               }
             ]
           }
         },
-        "description": "Bed 2 only. The first two values describe the state at the end of the range. The totals cover the selected period (today by default). Time in bed is estimated at 10-second intervals, rounded to minutes."
+        "description": "Bed 2 only. Current state and last completed visit in the past 24 hours. Totals cover the selected period (today by default). Time in bed and its share of tracked time use 10-second samples, excluding unknown intervals."
       },
       {
         "id": 3,
         "type": "table",
-        "title": "Recent activity  ·  bed 2",
+        "title": "Recent visits  ·  bed 2  ·  past 24 h",
         "datasource": {
           "type": "prometheus",
           "uid": "grafanacloud-prom"
@@ -633,7 +729,7 @@
           "x": 15,
           "y": 4,
           "w": 9,
-          "h": 8
+          "h": 7
         },
         "targets": [
           {
@@ -642,10 +738,21 @@
               "type": "prometheus",
               "uid": "grafanacloud-prom"
             },
-            "expr": "binary_sensor_kittysense_bed2_occupied[${__range_s}s]",
+            "expr": "binary_sensor_kittysense_bed2_occupied[1d]",
             "instant": true,
             "range": false,
             "legendFormat": "State"
+          },
+          {
+            "refId": "B",
+            "datasource": {
+              "type": "prometheus",
+              "uid": "grafanacloud-prom"
+            },
+            "expr": "-1 - ((max((last_over_time(binary_sensor_kittysense_bed2_occupied[1d]) and on() (present_over_time(sensor_kittysense_bed2_seq[90s]) unless on() (last_over_time(binary_sensor_kittysense_bed2_online[1d]) == 0)))) or vector(2)) == bool 1)",
+            "instant": true,
+            "range": false,
+            "legendFormat": "At end"
           }
         ],
         "fieldConfig": {
@@ -666,20 +773,28 @@
               "properties": [
                 {
                   "id": "unit",
-                  "value": "time:HH:mm"
+                  "value": "time:DD MMM HH:mm"
+                },
+                {
+                  "id": "displayName",
+                  "value": "Arrived"
                 },
                 {
                   "id": "custom.width",
-                  "value": 95
+                  "value": 150
                 }
               ]
             },
             {
               "matcher": {
                 "id": "byName",
-                "options": "Activity"
+                "options": "Left"
               },
               "properties": [
+                {
+                  "id": "unit",
+                  "value": "time:HH:mm"
+                },
                 {
                   "id": "mappings",
                   "value": [
@@ -687,16 +802,17 @@
                       "type": "value",
                       "options": {
                         "0": {
-                          "text": "Bed 2 empty"
-                        },
-                        "0.5": {
-                          "text": "Left bed 2"
-                        },
-                        "1.5": {
-                          "text": "Got into bed 2"
-                        },
-                        "2": {
-                          "text": "In bed 2"
+                          "text": "No exit logged"
+                        }
+                      }
+                    },
+                    {
+                      "type": "range",
+                      "options": {
+                        "from": -1000000000000000.0,
+                        "to": -1,
+                        "result": {
+                          "text": "In bed now"
                         }
                       }
                     }
@@ -707,7 +823,7 @@
             {
               "matcher": {
                 "id": "byName",
-                "options": "Visit length"
+                "options": "Duration"
               },
               "properties": [
                 {
@@ -720,18 +836,26 @@
                 },
                 {
                   "id": "custom.width",
-                  "value": 130
+                  "value": 110
                 },
                 {
                   "id": "mappings",
                   "value": [
                     {
+                      "type": "value",
+                      "options": {
+                        "0": {
+                          "text": "—"
+                        }
+                      }
+                    },
+                    {
                       "type": "range",
                       "options": {
-                        "from": -1000000000.0,
-                        "to": 0,
+                        "from": 0,
+                        "to": 0.5,
                         "result": {
-                          "text": "—"
+                          "text": "< 1 min"
                         }
                       }
                     }
@@ -743,9 +867,24 @@
         },
         "options": {
           "showHeader": true,
-          "cellHeight": "md"
+          "cellHeight": "sm"
         },
         "transformations": [
+          {
+            "id": "seriesToRows",
+            "options": {}
+          },
+          {
+            "id": "sortBy",
+            "options": {
+              "sort": [
+                {
+                  "field": "Time",
+                  "desc": true
+                }
+              ]
+            }
+          },
           {
             "id": "calculateField",
             "options": {
@@ -765,10 +904,10 @@
             "id": "calculateField",
             "options": {
               "mode": "windowFunctions",
-              "alias": "Mean State",
+              "alias": "Mean Value",
               "timeSeries": false,
               "window": {
-                "field": "State",
+                "field": "Value",
                 "reducer": "mean",
                 "windowAlignment": "trailing",
                 "windowSizeMode": "fixed",
@@ -777,24 +916,48 @@
             }
           },
           {
+            "id": "filterByValue",
+            "options": {
+              "type": "include",
+              "match": "all",
+              "filters": [
+                {
+                  "fieldName": "Value",
+                  "config": {
+                    "id": "equal",
+                    "options": {
+                      "value": 1
+                    }
+                  }
+                },
+                {
+                  "fieldName": "Mean Value",
+                  "config": {
+                    "id": "notEqual",
+                    "options": {
+                      "value": 1
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
             "id": "calculateField",
             "options": {
               "mode": "binary",
-              "alias": "Activity",
+              "alias": "Factor",
               "timeSeries": false,
               "binary": {
                 "left": {
                   "matcher": {
                     "id": "byName",
-                    "options": "Mean State"
+                    "options": "Mean Value"
                   }
                 },
-                "operator": "+",
+                "operator": "*",
                 "right": {
-                  "matcher": {
-                    "id": "byName",
-                    "options": "State"
-                  }
+                  "fixed": "2"
                 }
               }
             }
@@ -803,21 +966,18 @@
             "id": "calculateField",
             "options": {
               "mode": "binary",
-              "alias": "Half interval",
+              "alias": "Sum",
               "timeSeries": false,
               "binary": {
                 "left": {
-                  "matcher": {
-                    "id": "byName",
-                    "options": "Time"
-                  }
-                },
-                "operator": "-",
-                "right": {
                   "matcher": {
                     "id": "byName",
                     "options": "Mean Time"
                   }
+                },
+                "operator": "*",
+                "right": {
+                  "fixed": "2"
                 }
               }
             }
@@ -826,20 +986,20 @@
             "id": "calculateField",
             "options": {
               "mode": "binary",
-              "alias": "Exit factor",
+              "alias": "End",
               "timeSeries": false,
               "binary": {
                 "left": {
                   "matcher": {
                     "id": "byName",
-                    "options": "Mean State"
+                    "options": "Sum"
                   }
                 },
                 "operator": "-",
                 "right": {
                   "matcher": {
                     "id": "byName",
-                    "options": "State"
+                    "options": "Time"
                   }
                 }
               }
@@ -849,20 +1009,20 @@
             "id": "calculateField",
             "options": {
               "mode": "binary",
-              "alias": "Signed interval",
+              "alias": "Left",
               "timeSeries": false,
               "binary": {
                 "left": {
                   "matcher": {
                     "id": "byName",
-                    "options": "Half interval"
+                    "options": "End"
                   }
                 },
                 "operator": "*",
                 "right": {
                   "matcher": {
                     "id": "byName",
-                    "options": "Exit factor"
+                    "options": "Factor"
                   }
                 }
               }
@@ -872,18 +1032,87 @@
             "id": "calculateField",
             "options": {
               "mode": "binary",
-              "alias": "Visit length",
+              "alias": "Interval",
               "timeSeries": false,
               "binary": {
                 "left": {
                   "matcher": {
                     "id": "byName",
-                    "options": "Signed interval"
+                    "options": "End"
+                  }
+                },
+                "operator": "-",
+                "right": {
+                  "matcher": {
+                    "id": "byName",
+                    "options": "Time"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "id": "calculateField",
+            "options": {
+              "mode": "binary",
+              "alias": "Known",
+              "timeSeries": false,
+              "binary": {
+                "left": {
+                  "matcher": {
+                    "id": "byName",
+                    "options": "Factor"
+                  }
+                },
+                "operator": "*",
+                "right": {
+                  "matcher": {
+                    "id": "byName",
+                    "options": "Factor"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "id": "calculateField",
+            "options": {
+              "mode": "binary",
+              "alias": "Elapsed",
+              "timeSeries": false,
+              "binary": {
+                "left": {
+                  "matcher": {
+                    "id": "byName",
+                    "options": "Interval"
+                  }
+                },
+                "operator": "*",
+                "right": {
+                  "matcher": {
+                    "id": "byName",
+                    "options": "Known"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "id": "calculateField",
+            "options": {
+              "mode": "binary",
+              "alias": "Duration",
+              "timeSeries": false,
+              "binary": {
+                "left": {
+                  "matcher": {
+                    "id": "byName",
+                    "options": "Elapsed"
                   }
                 },
                 "operator": "/",
                 "right": {
-                  "fixed": "15000"
+                  "fixed": "60000"
                 }
               }
             }
@@ -894,21 +1123,10 @@
               "include": {
                 "names": [
                   "Time",
-                  "Activity",
-                  "Visit length"
+                  "Left",
+                  "Duration"
                 ]
               }
-            }
-          },
-          {
-            "id": "sortBy",
-            "options": {
-              "sort": [
-                {
-                  "field": "Time",
-                  "desc": true
-                }
-              ]
             }
           },
           {
@@ -918,7 +1136,7 @@
             }
           }
         ],
-        "description": "The latest five reports in the selected range. Times are HA detections, not actual cat movements. Only paired arrivals and departures have a duration."
+        "description": "Latest five visits starting in the 24 hours up to the selected end. Times are HA detections. In bed now means occupied at the end of the range. A lost signal without a departure leaves the duration unknown."
       },
       {
         "id": 4,
@@ -930,7 +1148,7 @@
         },
         "gridPos": {
           "x": 0,
-          "y": 8,
+          "y": 7,
           "w": 15,
           "h": 4
         },
@@ -1006,9 +1224,9 @@
         },
         "gridPos": {
           "x": 0,
-          "y": 12,
+          "y": 11,
           "w": 15,
-          "h": 6
+          "h": 7
         },
         "targets": [
           {
@@ -1182,18 +1400,412 @@
         "description": "Orange shows when HA reported the bed occupied. Dashed lines show the default thresholds. The temperature must stay past a threshold for the indicated time."
       },
       {
-        "id": 6,
+        "id": 7,
         "type": "canvas",
-        "title": "Signal check",
+        "title": "Hardware demo · bed 1 (Pico W, synthetic sensor)",
         "datasource": {
           "type": "prometheus",
           "uid": "grafanacloud-prom"
         },
         "gridPos": {
           "x": 15,
-          "y": 12,
+          "y": 11,
           "w": 9,
-          "h": 6
+          "h": 4
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "datasource": {
+              "type": "prometheus",
+              "uid": "grafanacloud-prom"
+            },
+            "expr": "max(last_over_time(__C{entity_id=\"kittysense_bed1_temperature\"}[90s]) and on() (present_over_time(sensor_kittysense_bed1_seq[90s]) unless on() (last_over_time(binary_sensor_kittysense_bed1_online[1d]) == 0))) or vector(-100)",
+            "instant": true,
+            "range": false,
+            "legendFormat": "Temperature"
+          },
+          {
+            "refId": "B",
+            "datasource": {
+              "type": "prometheus",
+              "uid": "grafanacloud-prom"
+            },
+            "expr": "(max((last_over_time(binary_sensor_kittysense_bed1_occupied[1d]) and on() (present_over_time(sensor_kittysense_bed1_seq[90s]) unless on() (last_over_time(binary_sensor_kittysense_bed1_online[1d]) == 0)))) or vector(2))",
+            "instant": true,
+            "range": false,
+            "legendFormat": "Home Assistant"
+          },
+          {
+            "refId": "C",
+            "datasource": {
+              "type": "prometheus",
+              "uid": "grafanacloud-prom"
+            },
+            "expr": "(max((last_over_time(binary_sensor_kittysense_bed1_occupied[1d]) and on() (present_over_time(sensor_kittysense_bed1_seq[90s]) unless on() (last_over_time(binary_sensor_kittysense_bed1_online[1d]) == 0)))) or vector(2))",
+            "instant": true,
+            "range": false,
+            "legendFormat": "Expected LED"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {},
+          "overrides": [
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "Temperature"
+              },
+              "properties": [
+                {
+                  "id": "unit",
+                  "value": "celsius"
+                },
+                {
+                  "id": "decimals",
+                  "value": 1
+                },
+                {
+                  "id": "mappings",
+                  "value": [
+                    {
+                      "type": "value",
+                      "options": {
+                        "-100": {
+                          "text": "—"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "Home Assistant"
+              },
+              "properties": [
+                {
+                  "id": "mappings",
+                  "value": [
+                    {
+                      "type": "value",
+                      "options": {
+                        "0": {
+                          "text": "Empty",
+                          "index": 0
+                        },
+                        "1": {
+                          "text": "Occupied",
+                          "index": 1
+                        },
+                        "2": {
+                          "text": "Unknown",
+                          "index": 2
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "Expected LED"
+              },
+              "properties": [
+                {
+                  "id": "mappings",
+                  "value": [
+                    {
+                      "type": "value",
+                      "options": {
+                        "0": {
+                          "text": "OFF",
+                          "index": 0
+                        },
+                        "1": {
+                          "text": "ON",
+                          "index": 1
+                        },
+                        "2": {
+                          "text": "Unknown",
+                          "index": 2
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "options": {
+          "inlineEditing": false,
+          "panZoom": false,
+          "showAdvancedTypes": false,
+          "root": {
+            "name": "Diary",
+            "type": "frame",
+            "background": {
+              "color": {
+                "fixed": "transparent"
+              }
+            },
+            "elements": [
+              {
+                "name": "Temperature label",
+                "type": "text",
+                "placement": {
+                  "left": 1,
+                  "right": 67,
+                  "top": 2,
+                  "bottom": 74
+                },
+                "constraint": {
+                  "horizontal": "scale",
+                  "vertical": "scale"
+                },
+                "config": {
+                  "align": "center",
+                  "valign": "middle",
+                  "color": {
+                    "fixed": "text"
+                  },
+                  "size": 15,
+                  "text": {
+                    "mode": "fixed",
+                    "fixed": "Temperature"
+                  }
+                }
+              },
+              {
+                "name": "Temperature",
+                "type": "metric-value",
+                "placement": {
+                  "left": 1,
+                  "right": 67,
+                  "top": 29,
+                  "bottom": 32
+                },
+                "constraint": {
+                  "horizontal": "scale",
+                  "vertical": "scale"
+                },
+                "config": {
+                  "align": "center",
+                  "valign": "middle",
+                  "color": {
+                    "fixed": "text"
+                  },
+                  "size": 22,
+                  "text": {
+                    "mode": "field",
+                    "field": "Temperature"
+                  }
+                }
+              },
+              {
+                "name": "Temperature arrow",
+                "type": "text",
+                "placement": {
+                  "left": 31,
+                  "right": 64,
+                  "top": 29,
+                  "bottom": 32
+                },
+                "constraint": {
+                  "horizontal": "scale",
+                  "vertical": "scale"
+                },
+                "config": {
+                  "align": "center",
+                  "valign": "middle",
+                  "color": {
+                    "fixed": "#11A58F"
+                  },
+                  "size": 21,
+                  "text": {
+                    "mode": "fixed",
+                    "fixed": "→"
+                  }
+                }
+              },
+              {
+                "name": "Home Assistant label",
+                "type": "text",
+                "placement": {
+                  "left": 34,
+                  "right": 34,
+                  "top": 2,
+                  "bottom": 74
+                },
+                "constraint": {
+                  "horizontal": "scale",
+                  "vertical": "scale"
+                },
+                "config": {
+                  "align": "center",
+                  "valign": "middle",
+                  "color": {
+                    "fixed": "text"
+                  },
+                  "size": 15,
+                  "text": {
+                    "mode": "fixed",
+                    "fixed": "Home Assistant"
+                  }
+                }
+              },
+              {
+                "name": "Home Assistant",
+                "type": "metric-value",
+                "placement": {
+                  "left": 34,
+                  "right": 34,
+                  "top": 29,
+                  "bottom": 32
+                },
+                "constraint": {
+                  "horizontal": "scale",
+                  "vertical": "scale"
+                },
+                "config": {
+                  "align": "center",
+                  "valign": "middle",
+                  "color": {
+                    "fixed": "text"
+                  },
+                  "size": 22,
+                  "text": {
+                    "mode": "field",
+                    "field": "Home Assistant"
+                  }
+                }
+              },
+              {
+                "name": "Home Assistant arrow",
+                "type": "text",
+                "placement": {
+                  "left": 64,
+                  "right": 31,
+                  "top": 29,
+                  "bottom": 32
+                },
+                "constraint": {
+                  "horizontal": "scale",
+                  "vertical": "scale"
+                },
+                "config": {
+                  "align": "center",
+                  "valign": "middle",
+                  "color": {
+                    "fixed": "#11A58F"
+                  },
+                  "size": 21,
+                  "text": {
+                    "mode": "fixed",
+                    "fixed": "→"
+                  }
+                }
+              },
+              {
+                "name": "Expected LED label",
+                "type": "text",
+                "placement": {
+                  "left": 67,
+                  "right": 1,
+                  "top": 2,
+                  "bottom": 74
+                },
+                "constraint": {
+                  "horizontal": "scale",
+                  "vertical": "scale"
+                },
+                "config": {
+                  "align": "center",
+                  "valign": "middle",
+                  "color": {
+                    "fixed": "text"
+                  },
+                  "size": 15,
+                  "text": {
+                    "mode": "fixed",
+                    "fixed": "Expected LED"
+                  }
+                }
+              },
+              {
+                "name": "Expected LED",
+                "type": "metric-value",
+                "placement": {
+                  "left": 67,
+                  "right": 1,
+                  "top": 29,
+                  "bottom": 32
+                },
+                "constraint": {
+                  "horizontal": "scale",
+                  "vertical": "scale"
+                },
+                "config": {
+                  "align": "center",
+                  "valign": "middle",
+                  "color": {
+                    "fixed": "text"
+                  },
+                  "size": 22,
+                  "text": {
+                    "mode": "field",
+                    "field": "Expected LED"
+                  }
+                }
+              },
+              {
+                "name": "LED note",
+                "type": "text",
+                "placement": {
+                  "left": 1,
+                  "right": 1,
+                  "top": 73,
+                  "bottom": 5
+                },
+                "constraint": {
+                  "horizontal": "scale",
+                  "vertical": "scale"
+                },
+                "config": {
+                  "align": "center",
+                  "valign": "middle",
+                  "color": {
+                    "fixed": "text"
+                  },
+                  "size": 14,
+                  "text": {
+                    "mode": "fixed",
+                    "fixed": "LED inferred from occupancy. Actual state unverified."
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": 6,
+        "type": "canvas",
+        "title": "",
+        "datasource": {
+          "type": "prometheus",
+          "uid": "grafanacloud-prom"
+        },
+        "gridPos": {
+          "x": 15,
+          "y": 15,
+          "w": 9,
+          "h": 3
         },
         "targets": [
           {
@@ -1362,7 +1974,7 @@
                 "placement": {
                   "left": 1,
                   "right": 1,
-                  "top": 0,
+                  "top": 1,
                   "bottom": 75
                 },
                 "constraint": {
@@ -1375,7 +1987,7 @@
                   "color": {
                     "fixed": "text"
                   },
-                  "size": 23,
+                  "size": 19,
                   "text": {
                     "mode": "field",
                     "field": "Health"
@@ -1388,8 +2000,8 @@
                 "placement": {
                   "left": 2,
                   "right": 58,
-                  "top": 27,
-                  "bottom": 57
+                  "top": 26,
+                  "bottom": 58
                 },
                 "constraint": {
                   "horizontal": "scale",
@@ -1401,7 +2013,7 @@
                   "color": {
                     "fixed": "text"
                   },
-                  "size": 15,
+                  "size": 13,
                   "text": {
                     "mode": "fixed",
                     "fixed": "Source"
@@ -1414,8 +2026,8 @@
                 "placement": {
                   "left": 42,
                   "right": 30,
-                  "top": 27,
-                  "bottom": 57
+                  "top": 26,
+                  "bottom": 58
                 },
                 "constraint": {
                   "horizontal": "scale",
@@ -1427,7 +2039,7 @@
                   "color": {
                     "fixed": "text"
                   },
-                  "size": 15,
+                  "size": 13,
                   "text": {
                     "mode": "fixed",
                     "fixed": "Last signal"
@@ -1440,8 +2052,8 @@
                 "placement": {
                   "left": 70,
                   "right": 2,
-                  "top": 27,
-                  "bottom": 57
+                  "top": 26,
+                  "bottom": 58
                 },
                 "constraint": {
                   "horizontal": "scale",
@@ -1453,7 +2065,7 @@
                   "color": {
                     "fixed": "text"
                   },
-                  "size": 15,
+                  "size": 13,
                   "text": {
                     "mode": "fixed",
                     "fixed": "Reads / 5 min"
@@ -1466,8 +2078,8 @@
                 "placement": {
                   "left": 3,
                   "right": 59,
-                  "top": 45,
-                  "bottom": 34
+                  "top": 44,
+                  "bottom": 35
                 },
                 "constraint": {
                   "horizontal": "scale",
@@ -1479,7 +2091,7 @@
                   "color": {
                     "fixed": "#14182E"
                   },
-                  "size": 16,
+                  "size": 15,
                   "text": {
                     "mode": "fixed",
                     "fixed": "bed 1 · Pico W"
@@ -1500,8 +2112,8 @@
                 "placement": {
                   "left": 42,
                   "right": 30,
-                  "top": 45,
-                  "bottom": 34
+                  "top": 44,
+                  "bottom": 35
                 },
                 "constraint": {
                   "horizontal": "scale",
@@ -1513,7 +2125,7 @@
                   "color": {
                     "fixed": "text"
                   },
-                  "size": 17,
+                  "size": 15,
                   "text": {
                     "mode": "field",
                     "field": "bed 1"
@@ -1526,8 +2138,8 @@
                 "placement": {
                   "left": 70,
                   "right": 2,
-                  "top": 45,
-                  "bottom": 34
+                  "top": 44,
+                  "bottom": 35
                 },
                 "constraint": {
                   "horizontal": "scale",
@@ -1539,7 +2151,7 @@
                   "color": {
                     "fixed": "text"
                   },
-                  "size": 17,
+                  "size": 15,
                   "text": {
                     "mode": "field",
                     "field": "bed 1 count"
@@ -1552,8 +2164,8 @@
                 "placement": {
                   "left": 3,
                   "right": 59,
-                  "top": 71,
-                  "bottom": 8
+                  "top": 70,
+                  "bottom": 9
                 },
                 "constraint": {
                   "horizontal": "scale",
@@ -1565,10 +2177,10 @@
                   "color": {
                     "fixed": "#14182E"
                   },
-                  "size": 16,
+                  "size": 15,
                   "text": {
                     "mode": "fixed",
-                    "fixed": "bed 2 · visits"
+                    "fixed": "bed 2 · simulator"
                   }
                 },
                 "background": {
@@ -1586,8 +2198,8 @@
                 "placement": {
                   "left": 42,
                   "right": 30,
-                  "top": 71,
-                  "bottom": 8
+                  "top": 70,
+                  "bottom": 9
                 },
                 "constraint": {
                   "horizontal": "scale",
@@ -1599,7 +2211,7 @@
                   "color": {
                     "fixed": "text"
                   },
-                  "size": 17,
+                  "size": 15,
                   "text": {
                     "mode": "field",
                     "field": "bed 2"
@@ -1612,8 +2224,8 @@
                 "placement": {
                   "left": 70,
                   "right": 2,
-                  "top": 71,
-                  "bottom": 8
+                  "top": 70,
+                  "bottom": 9
                 },
                 "constraint": {
                   "horizontal": "scale",
@@ -1625,7 +2237,7 @@
                   "color": {
                     "fixed": "text"
                   },
-                  "size": 17,
+                  "size": 15,
                   "text": {
                     "mode": "field",
                     "field": "bed 2 count"
