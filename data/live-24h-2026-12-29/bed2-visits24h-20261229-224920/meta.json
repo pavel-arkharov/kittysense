@@ -1,0 +1,16 @@
+{
+  "scenario": "visits",
+  "seed": 24,
+  "speed": 1.0,
+  "start_ts": 1798577360.829113,
+  "duration_s": 87000.0,
+  "initial_config": {
+    "interval_s": 10,
+    "mode": "compact",
+    "test": false,
+    "avg_n": 5
+  },
+  "device": "bed2",
+  "client_id": "kittysense-sim-bed2",
+  "contract": "v1.2"
+}

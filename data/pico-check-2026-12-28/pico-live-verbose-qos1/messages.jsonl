@@ -1,0 +1,606 @@
+{"rx": 1798484689.306208, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":334,\"t\":23.30,\"raw\":[23.38,23.33,23.28,23.27,23.26],\"p\":1008.01,\"rssi\":-51,\"up\":561242}"}
+{"rx": 1798484689.3275871, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 334}"}
+{"rx": 1798484690.2985542, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":335,\"t\":23.30,\"raw\":[23.38,23.33,23.28,23.27,23.26],\"p\":1008.01,\"rssi\":-48,\"up\":562234}"}
+{"rx": 1798484690.3118532, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 335}"}
+{"rx": 1798484691.2980301, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":336,\"t\":23.27,\"raw\":[23.33,23.28,23.27,23.26,23.22],\"p\":1008.00,\"rssi\":-48,\"up\":563236}"}
+{"rx": 1798484691.31265, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 336}"}
+{"rx": 1798484692.3017778, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":337,\"t\":23.27,\"raw\":[23.33,23.28,23.27,23.26,23.22],\"p\":1008.00,\"rssi\":-48,\"up\":564238}"}
+{"rx": 1798484692.31252, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 337}"}
+{"rx": 1798484693.302835, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":338,\"t\":23.25,\"raw\":[23.28,23.27,23.26,23.22,23.20],\"p\":1008.00,\"rssi\":-48,\"up\":565241}"}
+{"rx": 1798484693.313535, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 338}"}
+{"rx": 1798484694.2958562, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":339,\"t\":23.25,\"raw\":[23.28,23.27,23.26,23.22,23.20],\"p\":1008.00,\"rssi\":-49,\"up\":566233}"}
+{"rx": 1798484694.307926, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 339}"}
+{"rx": 1798484695.2971451, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":340,\"t\":23.22,\"raw\":[23.27,23.26,23.22,23.20,23.17],\"p\":1007.99,\"rssi\":-48,\"up\":567235}"}
+{"rx": 1798484695.3153331, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 340}"}
+{"rx": 1798484696.3000681, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":341,\"t\":23.22,\"raw\":[23.27,23.26,23.22,23.20,23.17],\"p\":1007.99,\"rssi\":-48,\"up\":568237}"}
+{"rx": 1798484696.319116, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 341}"}
+{"rx": 1798484697.301458, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":342,\"t\":23.20,\"raw\":[23.26,23.22,23.20,23.17,23.15],\"p\":1007.99,\"rssi\":-48,\"up\":569240}"}
+{"rx": 1798484697.3182862, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 342}"}
+{"rx": 1798484698.303209, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":343,\"t\":23.20,\"raw\":[23.26,23.22,23.20,23.17,23.15],\"p\":1007.99,\"rssi\":-48,\"up\":570242}"}
+{"rx": 1798484698.3152928, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 343}"}
+{"rx": 1798484699.296774, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":344,\"t\":23.18,\"raw\":[23.22,23.20,23.17,23.15,23.15],\"p\":1008.01,\"rssi\":-47,\"up\":571234}"}
+{"rx": 1798484699.314338, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 344}"}
+{"rx": 1798484700.298045, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":345,\"t\":23.18,\"raw\":[23.22,23.20,23.17,23.15,23.15],\"p\":1008.01,\"rssi\":-48,\"up\":572236}"}
+{"rx": 1798484700.3131058, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 345}"}
+{"rx": 1798484701.301188, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":346,\"t\":23.16,\"raw\":[23.20,23.17,23.15,23.15,23.11],\"p\":1007.99,\"rssi\":-52,\"up\":573238}"}
+{"rx": 1798484701.3190022, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 346}"}
+{"rx": 1798484702.309622, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":347,\"t\":23.16,\"raw\":[23.20,23.17,23.15,23.15,23.11],\"p\":1007.99,\"rssi\":-49,\"up\":574241}"}
+{"rx": 1798484702.324822, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 347}"}
+{"rx": 1798484703.294554, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":348,\"t\":23.15,\"raw\":[23.17,23.15,23.15,23.11,23.15],\"p\":1008.04,\"rssi\":-48,\"up\":575233}"}
+{"rx": 1798484703.319582, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 348}"}
+{"rx": 1798484704.2991621, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":349,\"t\":23.15,\"raw\":[23.17,23.15,23.15,23.11,23.15],\"p\":1008.04,\"rssi\":-47,\"up\":576235}"}
+{"rx": 1798484704.311819, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 349}"}
+{"rx": 1798484705.300164, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":350,\"t\":23.13,\"raw\":[23.15,23.15,23.11,23.15,23.08],\"p\":1007.99,\"rssi\":-49,\"up\":577237}"}
+{"rx": 1798484705.3082082, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 350}"}
+{"rx": 1798484706.30654, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":351,\"t\":23.13,\"raw\":[23.15,23.15,23.11,23.15,23.08],\"p\":1007.99,\"rssi\":-47,\"up\":578239}"}
+{"rx": 1798484706.324408, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 351}"}
+{"rx": 1798484707.312115, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":352,\"t\":23.11,\"raw\":[23.15,23.11,23.15,23.08,23.06],\"p\":1007.98,\"rssi\":-48,\"up\":579242}"}
+{"rx": 1798484707.325508, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 352}"}
+{"rx": 1798484708.295488, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":353,\"t\":23.11,\"raw\":[23.15,23.11,23.15,23.08,23.06],\"p\":1007.98,\"rssi\":-48,\"up\":580234}"}
+{"rx": 1798484708.306705, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 353}"}
+{"rx": 1798484709.3004448, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":354,\"t\":23.09,\"raw\":[23.11,23.15,23.08,23.06,23.04],\"p\":1007.98,\"rssi\":-48,\"up\":581236}"}
+{"rx": 1798484709.314553, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 354}"}
+{"rx": 1798484710.303, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":355,\"t\":23.09,\"raw\":[23.11,23.15,23.08,23.06,23.04],\"p\":1007.98,\"rssi\":-48,\"up\":582238}"}
+{"rx": 1798484710.312732, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 355}"}
+{"rx": 1798484711.302409, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":356,\"t\":23.08,\"raw\":[23.15,23.08,23.06,23.04,23.06],\"p\":1008.01,\"rssi\":-47,\"up\":583241}"}
+{"rx": 1798484711.322251, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 356}"}
+{"rx": 1798484712.299978, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":357,\"t\":23.08,\"raw\":[23.15,23.08,23.06,23.04,23.06],\"p\":1008.01,\"rssi\":-48,\"up\":584233}"}
+{"rx": 1798484712.312211, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 357}"}
+{"rx": 1798484713.301014, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":358,\"t\":23.05,\"raw\":[23.08,23.06,23.04,23.06,23.00],\"p\":1007.96,\"rssi\":-48,\"up\":585235}"}
+{"rx": 1798484713.31516, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 358}"}
+{"rx": 1798484714.3018901, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":359,\"t\":23.05,\"raw\":[23.08,23.06,23.04,23.06,23.00],\"p\":1007.96,\"rssi\":-48,\"up\":586238}"}
+{"rx": 1798484714.322369, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 359}"}
+{"rx": 1798484715.304965, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":360,\"t\":23.03,\"raw\":[23.06,23.04,23.06,23.00,23.01],\"p\":1007.98,\"rssi\":-49,\"up\":587240}"}
+{"rx": 1798484715.3190029, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 360}"}
+{"rx": 1798484716.3050518, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":361,\"t\":23.03,\"raw\":[23.06,23.04,23.06,23.00,23.01],\"p\":1007.98,\"rssi\":-49,\"up\":588242}"}
+{"rx": 1798484716.315903, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 361}"}
+{"rx": 1798484717.295684, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":362,\"t\":23.03,\"raw\":[23.04,23.06,23.00,23.01,23.05],\"p\":1008.03,\"rssi\":-48,\"up\":589234}"}
+{"rx": 1798484717.31149, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 362}"}
+{"rx": 1798484718.3022861, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":363,\"t\":23.03,\"raw\":[23.04,23.06,23.00,23.01,23.05],\"p\":1008.03,\"rssi\":-48,\"up\":590236}"}
+{"rx": 1798484718.313333, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 363}"}
+{"rx": 1798484719.3009431, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":364,\"t\":23.02,\"raw\":[23.06,23.00,23.01,23.05,22.96],\"p\":1007.95,\"rssi\":-48,\"up\":591239}"}
+{"rx": 1798484719.3170931, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 364}"}
+{"rx": 1798484719.3496, "topic": "kittysense/bed1/occupancy", "qos": 1, "retain": false, "payload": "vacant"}
+{"rx": 1798484719.357912, "topic": "kittysense/bed1/led/set", "qos": 1, "retain": false, "payload": "OFF"}
+{"rx": 1798484719.485635, "topic": "kittysense/bed1/led/state", "qos": 1, "retain": false, "payload": "OFF"}
+{"rx": 1798484720.309929, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":365,\"t\":23.02,\"raw\":[23.06,23.00,23.01,23.05,22.96],\"p\":1007.95,\"rssi\":-48,\"up\":592242}"}
+{"rx": 1798484720.325821, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 365}"}
+{"rx": 1798484721.302059, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":366,\"t\":23.02,\"raw\":[23.00,23.01,23.05,22.96,23.06],\"p\":1008.05,\"rssi\":-48,\"up\":593234}"}
+{"rx": 1798484721.316582, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 366}"}
+{"rx": 1798484722.302277, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":367,\"t\":23.02,\"raw\":[23.00,23.01,23.05,22.96,23.06],\"p\":1008.05,\"rssi\":-47,\"up\":594237}"}
+{"rx": 1798484722.317893, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 367}"}
+{"rx": 1798484723.309251, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":368,\"t\":23.02,\"raw\":[23.01,23.05,22.96,23.06,23.03],\"p\":1008.02,\"rssi\":-48,\"up\":595239}"}
+{"rx": 1798484723.325793, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 368}"}
+{"rx": 1798484724.309831, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":369,\"t\":23.02,\"raw\":[23.01,23.05,22.96,23.06,23.03],\"p\":1008.02,\"rssi\":-48,\"up\":596241}"}
+{"rx": 1798484724.320353, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 369}"}
+{"rx": 1798484725.30345, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":370,\"t\":23.02,\"raw\":[23.05,22.96,23.06,23.03,23.01],\"p\":1008.01,\"rssi\":-49,\"up\":597233}"}
+{"rx": 1798484725.321609, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 370}"}
+{"rx": 1798484726.315553, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":371,\"t\":23.02,\"raw\":[23.05,22.96,23.06,23.03,23.01],\"p\":1008.01,\"rssi\":-47,\"up\":598235}"}
+{"rx": 1798484726.318615, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 371}"}
+{"rx": 1798484727.350772, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":372,\"t\":23.01,\"raw\":[22.96,23.06,23.03,23.01,22.98],\"p\":1007.98,\"rssi\":-49,\"up\":599238}"}
+{"rx": 1798484727.3546848, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 372}"}
+{"rx": 1798484728.3132129, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":373,\"t\":23.01,\"raw\":[22.96,23.06,23.03,23.01,22.98],\"p\":1007.98,\"rssi\":-48,\"up\":600240}"}
+{"rx": 1798484728.329673, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 373}"}
+{"rx": 1798484729.3149471, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":374,\"t\":23.02,\"raw\":[23.06,23.03,23.01,22.98,23.02],\"p\":1008.02,\"rssi\":-48,\"up\":601242}"}
+{"rx": 1798484729.326904, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 374}"}
+{"rx": 1798484730.3076391, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":375,\"t\":23.02,\"raw\":[23.06,23.03,23.01,22.98,23.02],\"p\":1008.02,\"rssi\":-48,\"up\":602234}"}
+{"rx": 1798484730.319294, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 375}"}
+{"rx": 1798484731.311268, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":376,\"t\":23.01,\"raw\":[23.03,23.01,22.98,23.02,22.99],\"p\":1007.99,\"rssi\":-47,\"up\":603237}"}
+{"rx": 1798484731.328578, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 376}"}
+{"rx": 1798484732.31345, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":377,\"t\":23.01,\"raw\":[23.03,23.01,22.98,23.02,22.99],\"p\":1007.99,\"rssi\":-48,\"up\":604239}"}
+{"rx": 1798484732.3308449, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 377}"}
+{"rx": 1798484733.329101, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":378,\"t\":22.99,\"raw\":[23.01,22.98,23.02,22.99,22.96],\"p\":1007.96,\"rssi\":-49,\"up\":605241}"}
+{"rx": 1798484733.3315022, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 378}"}
+{"rx": 1798484734.309076, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":379,\"t\":22.99,\"raw\":[23.01,22.98,23.02,22.99,22.96],\"p\":1007.96,\"rssi\":-48,\"up\":606233}"}
+{"rx": 1798484734.32459, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 379}"}
+{"rx": 1798484735.312709, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":380,\"t\":23.00,\"raw\":[22.98,23.02,22.99,22.96,23.03],\"p\":1008.02,\"rssi\":-47,\"up\":607235}"}
+{"rx": 1798484735.329803, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 380}"}
+{"rx": 1798484736.315698, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":381,\"t\":23.00,\"raw\":[22.98,23.02,22.99,22.96,23.03],\"p\":1008.02,\"rssi\":-48,\"up\":608238}"}
+{"rx": 1798484736.330174, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 381}"}
+{"rx": 1798484737.320294, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":382,\"t\":23.00,\"raw\":[23.02,22.99,22.96,23.03,22.98],\"p\":1007.97,\"rssi\":-49,\"up\":609240}"}
+{"rx": 1798484737.33038, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 382}"}
+{"rx": 1798484738.321003, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":383,\"t\":23.00,\"raw\":[23.02,22.99,22.96,23.03,22.98],\"p\":1007.97,\"rssi\":-49,\"up\":610242}"}
+{"rx": 1798484738.3322601, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 383}"}
+{"rx": 1798484739.3122501, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":384,\"t\":23.00,\"raw\":[22.99,22.96,23.03,22.98,23.05],\"p\":1008.03,\"rssi\":-48,\"up\":611234}"}
+{"rx": 1798484739.328094, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 384}"}
+{"rx": 1798484740.320642, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":385,\"t\":23.00,\"raw\":[22.99,22.96,23.03,22.98,23.05],\"p\":1008.03,\"rssi\":-48,\"up\":612236}"}
+{"rx": 1798484740.333148, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 385}"}
+{"rx": 1798484741.3200178, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":386,\"t\":23.00,\"raw\":[22.96,23.03,22.98,23.05,22.98],\"p\":1007.96,\"rssi\":-49,\"up\":613239}"}
+{"rx": 1798484741.330467, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 386}"}
+{"rx": 1798484742.320704, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":387,\"t\":23.00,\"raw\":[22.96,23.03,22.98,23.05,22.98],\"p\":1007.96,\"rssi\":-48,\"up\":614241}"}
+{"rx": 1798484742.338702, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 387}"}
+{"rx": 1798484743.313356, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":388,\"t\":23.03,\"raw\":[23.03,22.98,23.05,22.98,23.09],\"p\":1008.05,\"rssi\":-48,\"up\":615233}"}
+{"rx": 1798484743.330146, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 388}"}
+{"rx": 1798484744.3188758, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":389,\"t\":23.03,\"raw\":[23.03,22.98,23.05,22.98,23.09],\"p\":1008.05,\"rssi\":-48,\"up\":616235}"}
+{"rx": 1798484744.331468, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 389}"}
+{"rx": 1798484745.319018, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":390,\"t\":23.03,\"raw\":[22.98,23.05,22.98,23.09,23.07],\"p\":1008.02,\"rssi\":-49,\"up\":617238}"}
+{"rx": 1798484745.342873, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 390}"}
+{"rx": 1798484746.320965, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":391,\"t\":23.03,\"raw\":[22.98,23.05,22.98,23.09,23.07],\"p\":1008.02,\"rssi\":-47,\"up\":618240}"}
+{"rx": 1798484746.342837, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 391}"}
+{"rx": 1798484747.324762, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":392,\"t\":23.05,\"raw\":[23.05,22.98,23.09,23.07,23.04],\"p\":1007.98,\"rssi\":-49,\"up\":619242}"}
+{"rx": 1798484747.335994, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 392}"}
+{"rx": 1798484748.3150048, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":393,\"t\":23.05,\"raw\":[23.05,22.98,23.09,23.07,23.04],\"p\":1007.98,\"rssi\":-48,\"up\":620234}"}
+{"rx": 1798484748.3311172, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 393}"}
+{"rx": 1798484749.319392, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":394,\"t\":23.05,\"raw\":[22.98,23.09,23.07,23.04,23.05],\"p\":1007.98,\"rssi\":-49,\"up\":621236}"}
+{"rx": 1798484749.33492, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 394}"}
+{"rx": 1798484750.321276, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":395,\"t\":23.05,\"raw\":[22.98,23.09,23.07,23.04,23.05],\"p\":1007.98,\"rssi\":-48,\"up\":622239}"}
+{"rx": 1798484750.332473, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 395}"}
+{"rx": 1798484751.323393, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":396,\"t\":23.06,\"raw\":[23.09,23.07,23.04,23.05,23.05],\"p\":1007.96,\"rssi\":-48,\"up\":623241}"}
+{"rx": 1798484751.3454232, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 396}"}
+{"rx": 1798484752.3152618, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":397,\"t\":23.06,\"raw\":[23.09,23.07,23.04,23.05,23.05],\"p\":1007.96,\"rssi\":-48,\"up\":624233}"}
+{"rx": 1798484752.32739, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 397}"}
+{"rx": 1798484753.319681, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":398,\"t\":23.06,\"raw\":[23.07,23.04,23.05,23.05,23.10],\"p\":1008.00,\"rssi\":-47,\"up\":625235}"}
+{"rx": 1798484753.333908, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 398}"}
+{"rx": 1798484754.324932, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":399,\"t\":23.06,\"raw\":[23.07,23.04,23.05,23.05,23.10],\"p\":1008.00,\"rssi\":-48,\"up\":626237}"}
+{"rx": 1798484754.3346329, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 399}"}
+{"rx": 1798484755.322825, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":400,\"t\":23.06,\"raw\":[23.04,23.05,23.05,23.10,23.07],\"p\":1007.95,\"rssi\":-47,\"up\":627240}"}
+{"rx": 1798484755.33985, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 400}"}
+{"rx": 1798484756.3247979, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":401,\"t\":23.06,\"raw\":[23.04,23.05,23.05,23.10,23.07],\"p\":1007.95,\"rssi\":-49,\"up\":628242}"}
+{"rx": 1798484756.349992, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 401}"}
+{"rx": 1798484757.323144, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":402,\"t\":23.08,\"raw\":[23.05,23.05,23.10,23.07,23.14],\"p\":1008.01,\"rssi\":-47,\"up\":629234}"}
+{"rx": 1798484757.346377, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 402}"}
+{"rx": 1798484758.322886, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":403,\"t\":23.08,\"raw\":[23.05,23.05,23.10,23.07,23.14],\"p\":1008.01,\"rssi\":-48,\"up\":630237}"}
+{"rx": 1798484758.337312, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 403}"}
+{"rx": 1798484759.327617, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":404,\"t\":23.10,\"raw\":[23.05,23.10,23.07,23.14,23.12],\"p\":1007.97,\"rssi\":-48,\"up\":631239}"}
+{"rx": 1798484759.338424, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 404}"}
+{"rx": 1798484760.326087, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":405,\"t\":23.10,\"raw\":[23.05,23.10,23.07,23.14,23.12],\"p\":1007.97,\"rssi\":-48,\"up\":632241}"}
+{"rx": 1798484760.337234, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 405}"}
+{"rx": 1798484761.3209448, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":406,\"t\":23.12,\"raw\":[23.10,23.07,23.14,23.12,23.18],\"p\":1008.01,\"rssi\":-50,\"up\":633233}"}
+{"rx": 1798484761.372753, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 406}"}
+{"rx": 1798484762.323303, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":407,\"t\":23.12,\"raw\":[23.10,23.07,23.14,23.12,23.18],\"p\":1008.01,\"rssi\":-49,\"up\":634235}"}
+{"rx": 1798484762.335849, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 407}"}
+{"rx": 1798484763.324251, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":408,\"t\":23.14,\"raw\":[23.07,23.14,23.12,23.18,23.20],\"p\":1008.00,\"rssi\":-48,\"up\":635238}"}
+{"rx": 1798484763.334831, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 408}"}
+{"rx": 1798484764.3235788, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":409,\"t\":23.14,\"raw\":[23.07,23.14,23.12,23.18,23.20],\"p\":1008.00,\"rssi\":-48,\"up\":636240}"}
+{"rx": 1798484764.3405418, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 409}"}
+{"rx": 1798484765.325579, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":410,\"t\":23.17,\"raw\":[23.14,23.12,23.18,23.20,23.23],\"p\":1008.01,\"rssi\":-48,\"up\":637242}"}
+{"rx": 1798484765.3385139, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 410}"}
+{"rx": 1798484766.3351989, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":411,\"t\":23.17,\"raw\":[23.14,23.12,23.18,23.20,23.23],\"p\":1008.01,\"rssi\":-48,\"up\":638234}"}
+{"rx": 1798484766.338157, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 411}"}
+{"rx": 1798484767.320609, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":412,\"t\":23.20,\"raw\":[23.12,23.18,23.20,23.23,23.27],\"p\":1008.03,\"rssi\":-48,\"up\":639236}"}
+{"rx": 1798484767.338388, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 412}"}
+{"rx": 1798484768.32303, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":413,\"t\":23.20,\"raw\":[23.12,23.18,23.20,23.23,23.27],\"p\":1008.03,\"rssi\":-48,\"up\":640239}"}
+{"rx": 1798484768.3387132, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 413}"}
+{"rx": 1798484769.32654, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":414,\"t\":23.24,\"raw\":[23.18,23.20,23.23,23.27,23.30],\"p\":1008.03,\"rssi\":-47,\"up\":641241}"}
+{"rx": 1798484769.3429, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 414}"}
+{"rx": 1798484770.3181021, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":415,\"t\":23.24,\"raw\":[23.18,23.20,23.23,23.27,23.30],\"p\":1008.03,\"rssi\":-47,\"up\":642233}"}
+{"rx": 1798484770.329726, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 415}"}
+{"rx": 1798484771.319731, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":416,\"t\":23.26,\"raw\":[23.20,23.23,23.27,23.30,23.32],\"p\":1008.03,\"rssi\":-48,\"up\":643235}"}
+{"rx": 1798484771.3353212, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 416}"}
+{"rx": 1798484772.323918, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":417,\"t\":23.26,\"raw\":[23.20,23.23,23.27,23.30,23.32],\"p\":1008.03,\"rssi\":-47,\"up\":644238}"}
+{"rx": 1798484772.338697, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 417}"}
+{"rx": 1798484773.3277812, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":418,\"t\":23.29,\"raw\":[23.23,23.27,23.30,23.32,23.34],\"p\":1008.01,\"rssi\":-49,\"up\":645240}"}
+{"rx": 1798484773.340655, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 418}"}
+{"rx": 1798484774.330435, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":419,\"t\":23.29,\"raw\":[23.23,23.27,23.30,23.32,23.34],\"p\":1008.01,\"rssi\":-49,\"up\":646242}"}
+{"rx": 1798484774.3449962, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 419}"}
+{"rx": 1798484775.3275552, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":420,\"t\":23.32,\"raw\":[23.27,23.30,23.32,23.34,23.34],\"p\":1007.99,\"rssi\":-49,\"up\":647234}"}
+{"rx": 1798484775.33554, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 420}"}
+{"rx": 1798484776.320566, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":421,\"t\":23.32,\"raw\":[23.27,23.30,23.32,23.34,23.34],\"p\":1007.99,\"rssi\":-48,\"up\":648236}"}
+{"rx": 1798484776.341981, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 421}"}
+{"rx": 1798484777.324388, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":422,\"t\":23.33,\"raw\":[23.30,23.32,23.34,23.34,23.36],\"p\":1007.98,\"rssi\":-48,\"up\":649238}"}
+{"rx": 1798484777.340805, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 422}"}
+{"rx": 1798484778.3256419, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":423,\"t\":23.33,\"raw\":[23.30,23.32,23.34,23.34,23.36],\"p\":1007.98,\"rssi\":-48,\"up\":650240}"}
+{"rx": 1798484778.3471549, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 423}"}
+{"rx": 1798484779.317547, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":424,\"t\":23.35,\"raw\":[23.32,23.34,23.34,23.36,23.36],\"p\":1007.95,\"rssi\":-47,\"up\":651233}"}
+{"rx": 1798484779.330485, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 424}"}
+{"rx": 1798484780.319846, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":425,\"t\":23.35,\"raw\":[23.32,23.34,23.34,23.36,23.36],\"p\":1007.95,\"rssi\":-49,\"up\":652235}"}
+{"rx": 1798484780.335032, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 425}"}
+{"rx": 1798484781.322356, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":426,\"t\":23.37,\"raw\":[23.34,23.34,23.36,23.36,23.42],\"p\":1007.97,\"rssi\":-47,\"up\":653237}"}
+{"rx": 1798484781.337829, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 426}"}
+{"rx": 1798484782.324623, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":427,\"t\":23.37,\"raw\":[23.34,23.34,23.36,23.36,23.42],\"p\":1007.97,\"rssi\":-48,\"up\":654239}"}
+{"rx": 1798484782.3402188, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 427}"}
+{"rx": 1798484783.33409, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":428,\"t\":23.39,\"raw\":[23.34,23.36,23.36,23.42,23.45],\"p\":1007.97,\"rssi\":-48,\"up\":655241}"}
+{"rx": 1798484783.354209, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 428}"}
+{"rx": 1798484784.323461, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":429,\"t\":23.39,\"raw\":[23.34,23.36,23.36,23.42,23.45],\"p\":1007.97,\"rssi\":-48,\"up\":656234}"}
+{"rx": 1798484784.334347, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 429}"}
+{"rx": 1798484785.325365, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":430,\"t\":23.43,\"raw\":[23.36,23.36,23.42,23.45,23.53],\"p\":1008.02,\"rssi\":-50,\"up\":657236}"}
+{"rx": 1798484785.346004, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 430}"}
+{"rx": 1798484786.326338, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":431,\"t\":23.43,\"raw\":[23.36,23.36,23.42,23.45,23.53],\"p\":1008.02,\"rssi\":-47,\"up\":658238}"}
+{"rx": 1798484786.340139, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 431}"}
+{"rx": 1798484787.332316, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":432,\"t\":23.47,\"raw\":[23.36,23.42,23.45,23.53,23.58],\"p\":1008.02,\"rssi\":-47,\"up\":659240}"}
+{"rx": 1798484787.3463051, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 432}"}
+{"rx": 1798484788.3179011, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":433,\"t\":23.47,\"raw\":[23.36,23.42,23.45,23.53,23.58],\"p\":1008.02,\"rssi\":-48,\"up\":660232}"}
+{"rx": 1798484788.332247, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 433}"}
+{"rx": 1798484789.32036, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":434,\"t\":23.52,\"raw\":[23.42,23.45,23.53,23.58,23.63],\"p\":1008.04,\"rssi\":-48,\"up\":661235}"}
+{"rx": 1798484789.337769, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 434}"}
+{"rx": 1798484790.3226612, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":435,\"t\":23.52,\"raw\":[23.42,23.45,23.53,23.58,23.63],\"p\":1008.04,\"rssi\":-48,\"up\":662237}"}
+{"rx": 1798484790.338071, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 435}"}
+{"rx": 1798484791.3254652, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":436,\"t\":23.55,\"raw\":[23.45,23.53,23.58,23.63,23.58],\"p\":1007.95,\"rssi\":-47,\"up\":663239}"}
+{"rx": 1798484791.341902, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 436}"}
+{"rx": 1798484792.3266969, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":437,\"t\":23.55,\"raw\":[23.45,23.53,23.58,23.63,23.58],\"p\":1007.95,\"rssi\":-48,\"up\":664241}"}
+{"rx": 1798484792.3423302, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 437}"}
+{"rx": 1798484793.3192902, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":438,\"t\":23.59,\"raw\":[23.53,23.58,23.63,23.58,23.62],\"p\":1007.96,\"rssi\":-48,\"up\":665234}"}
+{"rx": 1798484793.337213, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 438}"}
+{"rx": 1798484794.321919, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":439,\"t\":23.59,\"raw\":[23.53,23.58,23.63,23.58,23.62],\"p\":1007.96,\"rssi\":-47,\"up\":666236}"}
+{"rx": 1798484794.3376698, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 439}"}
+{"rx": 1798484795.323613, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":440,\"t\":23.61,\"raw\":[23.58,23.63,23.58,23.62,23.66],\"p\":1007.96,\"rssi\":-49,\"up\":667238}"}
+{"rx": 1798484795.3454652, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 440}"}
+{"rx": 1798484796.326796, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":441,\"t\":23.61,\"raw\":[23.58,23.63,23.58,23.62,23.66],\"p\":1007.96,\"rssi\":-48,\"up\":668240}"}
+{"rx": 1798484796.339371, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 441}"}
+{"rx": 1798484797.335756, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":442,\"t\":23.65,\"raw\":[23.63,23.58,23.62,23.66,23.76],\"p\":1008.01,\"rssi\":-49,\"up\":669242}"}
+{"rx": 1798484797.351978, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 442}"}
+{"rx": 1798484798.32576, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":443,\"t\":23.65,\"raw\":[23.63,23.58,23.62,23.66,23.76],\"p\":1008.01,\"rssi\":-48,\"up\":670234}"}
+{"rx": 1798484798.336677, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 443}"}
+{"rx": 1798484799.328817, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":444,\"t\":23.68,\"raw\":[23.58,23.62,23.66,23.76,23.79],\"p\":1008.00,\"rssi\":-48,\"up\":671236}"}
+{"rx": 1798484799.3398411, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 444}"}
+{"rx": 1798484800.3338041, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":445,\"t\":23.68,\"raw\":[23.58,23.62,23.66,23.76,23.79],\"p\":1008.00,\"rssi\":-47,\"up\":672238}"}
+{"rx": 1798484800.3589242, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 445}"}
+{"rx": 1798484801.328114, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":446,\"t\":23.72,\"raw\":[23.62,23.66,23.76,23.79,23.79],\"p\":1007.96,\"rssi\":-49,\"up\":673241}"}
+{"rx": 1798484801.344447, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 446}"}
+{"rx": 1798484802.3257332, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":447,\"t\":23.72,\"raw\":[23.62,23.66,23.76,23.79,23.79],\"p\":1007.96,\"rssi\":-48,\"up\":674233}"}
+{"rx": 1798484802.329001, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 447}"}
+{"rx": 1798484803.320728, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":448,\"t\":23.77,\"raw\":[23.66,23.76,23.79,23.79,23.88],\"p\":1008.00,\"rssi\":-48,\"up\":675235}"}
+{"rx": 1798484803.3372061, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 448}"}
+{"rx": 1798484804.327633, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":449,\"t\":23.77,\"raw\":[23.66,23.76,23.79,23.79,23.88],\"p\":1008.00,\"rssi\":-47,\"up\":676237}"}
+{"rx": 1798484804.3482518, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 449}"}
+{"rx": 1798484805.327662, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":450,\"t\":23.83,\"raw\":[23.76,23.79,23.79,23.88,23.95],\"p\":1008.03,\"rssi\":-48,\"up\":677239}"}
+{"rx": 1798484805.3417962, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 450}"}
+{"rx": 1798484806.328189, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":451,\"t\":23.83,\"raw\":[23.76,23.79,23.79,23.88,23.95],\"p\":1008.03,\"rssi\":-48,\"up\":678241}"}
+{"rx": 1798484806.340209, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 451}"}
+{"rx": 1798484807.319676, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":452,\"t\":23.88,\"raw\":[23.79,23.79,23.88,23.95,23.98],\"p\":1008.01,\"rssi\":-47,\"up\":679234}"}
+{"rx": 1798484807.331063, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 452}"}
+{"rx": 1798484808.330611, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":453,\"t\":23.88,\"raw\":[23.79,23.79,23.88,23.95,23.98],\"p\":1008.01,\"rssi\":-48,\"up\":680236}"}
+{"rx": 1798484808.3475142, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 453}"}
+{"rx": 1798484809.32547, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":454,\"t\":23.92,\"raw\":[23.79,23.88,23.95,23.98,24.00],\"p\":1007.99,\"rssi\":-48,\"up\":681238}"}
+{"rx": 1798484809.340977, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 454}"}
+{"rx": 1798484810.3265889, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":455,\"t\":23.92,\"raw\":[23.79,23.88,23.95,23.98,24.00],\"p\":1007.99,\"rssi\":-49,\"up\":682240}"}
+{"rx": 1798484810.3425689, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 455}"}
+{"rx": 1798484811.318016, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":456,\"t\":23.97,\"raw\":[23.88,23.95,23.98,24.00,24.06],\"p\":1008.00,\"rssi\":-48,\"up\":683233}"}
+{"rx": 1798484811.3324878, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 456}"}
+{"rx": 1798484812.3205938, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":457,\"t\":23.97,\"raw\":[23.88,23.95,23.98,24.00,24.06],\"p\":1008.00,\"rssi\":-47,\"up\":684235}"}
+{"rx": 1798484812.3367438, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 457}"}
+{"rx": 1798484813.381441, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":458,\"t\":24.02,\"raw\":[23.95,23.98,24.00,24.06,24.11],\"p\":1008.00,\"rssi\":-48,\"up\":685237}"}
+{"rx": 1798484813.384544, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 458}"}
+{"rx": 1798484814.3499641, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":459,\"t\":24.02,\"raw\":[23.95,23.98,24.00,24.06,24.11],\"p\":1008.00,\"rssi\":-48,\"up\":686239}"}
+{"rx": 1798484814.374764, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 459}"}
+{"rx": 1798484815.328154, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":460,\"t\":24.06,\"raw\":[23.98,24.00,24.06,24.11,24.17],\"p\":1008.01,\"rssi\":-47,\"up\":687241}"}
+{"rx": 1798484815.340535, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 460}"}
+{"rx": 1798484816.320158, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":461,\"t\":24.06,\"raw\":[23.98,24.00,24.06,24.11,24.17],\"p\":1008.01,\"rssi\":-48,\"up\":688233}"}
+{"rx": 1798484816.337418, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 461}"}
+{"rx": 1798484817.323963, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":462,\"t\":24.11,\"raw\":[24.00,24.06,24.11,24.17,24.23],\"p\":1008.02,\"rssi\":-48,\"up\":689235}"}
+{"rx": 1798484817.33709, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 462}"}
+{"rx": 1798484818.333492, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":463,\"t\":24.11,\"raw\":[24.00,24.06,24.11,24.17,24.23],\"p\":1008.02,\"rssi\":-47,\"up\":690238}"}
+{"rx": 1798484818.340829, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 463}"}
+{"rx": 1798484819.3259661, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":464,\"t\":24.15,\"raw\":[24.06,24.11,24.17,24.23,24.21],\"p\":1007.95,\"rssi\":-48,\"up\":691240}"}
+{"rx": 1798484819.343654, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 464}"}
+{"rx": 1798484820.328598, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":465,\"t\":24.15,\"raw\":[24.06,24.11,24.17,24.23,24.21],\"p\":1007.95,\"rssi\":-48,\"up\":692242}"}
+{"rx": 1798484820.346018, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 465}"}
+{"rx": 1798484821.326269, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":466,\"t\":24.21,\"raw\":[24.11,24.17,24.23,24.21,24.34],\"p\":1008.04,\"rssi\":-48,\"up\":693235}"}
+{"rx": 1798484821.339941, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 466}"}
+{"rx": 1798484822.334799, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":467,\"t\":24.21,\"raw\":[24.11,24.17,24.23,24.21,24.34],\"p\":1008.04,\"rssi\":-49,\"up\":694237}"}
+{"rx": 1798484822.341985, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 467}"}
+{"rx": 1798484823.330378, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":468,\"t\":24.26,\"raw\":[24.17,24.23,24.21,24.34,24.37],\"p\":1008.01,\"rssi\":-48,\"up\":695239}"}
+{"rx": 1798484823.343709, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 468}"}
+{"rx": 1798484824.3314009, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":469,\"t\":24.26,\"raw\":[24.17,24.23,24.21,24.34,24.37],\"p\":1008.01,\"rssi\":-47,\"up\":696241}"}
+{"rx": 1798484824.361016, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 469}"}
+{"rx": 1798484825.320343, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":470,\"t\":24.30,\"raw\":[24.23,24.21,24.34,24.37,24.37],\"p\":1007.96,\"rssi\":-49,\"up\":697234}"}
+{"rx": 1798484825.33717, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 470}"}
+{"rx": 1798484826.322015, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":471,\"t\":24.30,\"raw\":[24.23,24.21,24.34,24.37,24.37],\"p\":1007.96,\"rssi\":-48,\"up\":698236}"}
+{"rx": 1798484826.338305, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 471}"}
+{"rx": 1798484827.329057, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":472,\"t\":24.35,\"raw\":[24.21,24.34,24.37,24.37,24.44],\"p\":1007.98,\"rssi\":-47,\"up\":699238}"}
+{"rx": 1798484827.341002, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 472}"}
+{"rx": 1798484828.326835, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":473,\"t\":24.35,\"raw\":[24.21,24.34,24.37,24.37,24.44],\"p\":1007.98,\"rssi\":-49,\"up\":700240}"}
+{"rx": 1798484828.342561, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 473}"}
+{"rx": 1798484829.3205261, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":474,\"t\":24.41,\"raw\":[24.34,24.37,24.37,24.44,24.53],\"p\":1008.00,\"rssi\":-48,\"up\":701233}"}
+{"rx": 1798484829.331062, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 474}"}
+{"rx": 1798484830.3285608, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":475,\"t\":24.41,\"raw\":[24.34,24.37,24.37,24.44,24.53],\"p\":1008.00,\"rssi\":-48,\"up\":702235}"}
+{"rx": 1798484830.332552, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 475}"}
+{"rx": 1798484831.327722, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":476,\"t\":24.45,\"raw\":[24.37,24.37,24.44,24.53,24.53],\"p\":1007.96,\"rssi\":-48,\"up\":703237}"}
+{"rx": 1798484831.332959, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 476}"}
+{"rx": 1798484832.329327, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":477,\"t\":24.45,\"raw\":[24.37,24.37,24.44,24.53,24.53],\"p\":1007.96,\"rssi\":-48,\"up\":704239}"}
+{"rx": 1798484832.342019, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 477}"}
+{"rx": 1798484833.3287559, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":478,\"t\":24.51,\"raw\":[24.37,24.44,24.53,24.53,24.65],\"p\":1008.02,\"rssi\":-50,\"up\":705242}"}
+{"rx": 1798484833.341332, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 478}"}
+{"rx": 1798484834.320378, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":479,\"t\":24.51,\"raw\":[24.37,24.44,24.53,24.53,24.65],\"p\":1008.02,\"rssi\":-48,\"up\":706234}"}
+{"rx": 1798484834.338166, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 479}"}
+{"rx": 1798484835.333087, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":480,\"t\":24.56,\"raw\":[24.44,24.53,24.53,24.65,24.64],\"p\":1007.95,\"rssi\":-48,\"up\":707236}"}
+{"rx": 1798484835.337724, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 480}"}
+{"rx": 1798484836.324948, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":481,\"t\":24.56,\"raw\":[24.44,24.53,24.53,24.65,24.64],\"p\":1007.95,\"rssi\":-48,\"up\":708238}"}
+{"rx": 1798484836.340621, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 481}"}
+{"rx": 1798484837.3283882, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":482,\"t\":24.61,\"raw\":[24.53,24.53,24.65,24.64,24.72],\"p\":1007.97,\"rssi\":-48,\"up\":709241}"}
+{"rx": 1798484837.343246, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 482}"}
+{"rx": 1798484838.3250911, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":483,\"t\":24.61,\"raw\":[24.53,24.53,24.65,24.64,24.72],\"p\":1007.97,\"rssi\":-48,\"up\":710233}"}
+{"rx": 1798484838.336704, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 483}"}
+{"rx": 1798484839.3242931, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":484,\"t\":24.67,\"raw\":[24.53,24.65,24.64,24.72,24.79],\"p\":1007.99,\"rssi\":-48,\"up\":711235}"}
+{"rx": 1798484839.335448, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 484}"}
+{"rx": 1798484840.3286982, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":485,\"t\":24.67,\"raw\":[24.53,24.65,24.64,24.72,24.79],\"p\":1007.99,\"rssi\":-49,\"up\":712237}"}
+{"rx": 1798484840.3402722, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 485}"}
+{"rx": 1798484841.3258119, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":486,\"t\":24.73,\"raw\":[24.65,24.64,24.72,24.79,24.84],\"p\":1007.98,\"rssi\":-47,\"up\":713239}"}
+{"rx": 1798484841.337216, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 486}"}
+{"rx": 1798484842.329528, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":487,\"t\":24.73,\"raw\":[24.65,24.64,24.72,24.79,24.84],\"p\":1007.98,\"rssi\":-48,\"up\":714242}"}
+{"rx": 1798484842.3398988, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 487}"}
+{"rx": 1798484843.3216221, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":488,\"t\":24.79,\"raw\":[24.64,24.72,24.79,24.84,24.95],\"p\":1008.03,\"rssi\":-48,\"up\":715234}"}
+{"rx": 1798484843.333013, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 488}"}
+{"rx": 1798484844.325381, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":489,\"t\":24.79,\"raw\":[24.64,24.72,24.79,24.84,24.95],\"p\":1008.03,\"rssi\":-47,\"up\":716236}"}
+{"rx": 1798484844.3382459, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 489}"}
+{"rx": 1798484845.327557, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":490,\"t\":24.86,\"raw\":[24.72,24.79,24.84,24.95,25.02],\"p\":1008.04,\"rssi\":-49,\"up\":717238}"}
+{"rx": 1798484845.344219, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 490}"}
+{"rx": 1798484846.3294332, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":491,\"t\":24.86,\"raw\":[24.72,24.79,24.84,24.95,25.02],\"p\":1008.04,\"rssi\":-47,\"up\":718241}"}
+{"rx": 1798484846.338885, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 491}"}
+{"rx": 1798484847.326472, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":492,\"t\":24.92,\"raw\":[24.79,24.84,24.95,25.02,25.02],\"p\":1007.98,\"rssi\":-48,\"up\":719233}"}
+{"rx": 1798484847.3364449, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 492}"}
+{"rx": 1798484848.323702, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":493,\"t\":24.92,\"raw\":[24.79,24.84,24.95,25.02,25.02],\"p\":1007.98,\"rssi\":-48,\"up\":720235}"}
+{"rx": 1798484848.337037, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 493}"}
+{"rx": 1798484849.328525, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":494,\"t\":24.99,\"raw\":[24.84,24.95,25.02,25.02,25.11],\"p\":1008.01,\"rssi\":-49,\"up\":721237}"}
+{"rx": 1798484849.340229, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 494}"}
+{"rx": 1798484850.327039, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":495,\"t\":24.99,\"raw\":[24.84,24.95,25.02,25.02,25.11],\"p\":1008.01,\"rssi\":-48,\"up\":722239}"}
+{"rx": 1798484850.337014, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 495}"}
+{"rx": 1798484851.3309472, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":496,\"t\":25.05,\"raw\":[24.95,25.02,25.02,25.11,25.17],\"p\":1008.02,\"rssi\":-47,\"up\":723242}"}
+{"rx": 1798484851.340862, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 496}"}
+{"rx": 1798484852.327422, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":497,\"t\":25.05,\"raw\":[24.95,25.02,25.02,25.11,25.17],\"p\":1008.02,\"rssi\":-49,\"up\":724234}"}
+{"rx": 1798484852.339155, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 497}"}
+{"rx": 1798484853.3254132, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":498,\"t\":25.10,\"raw\":[25.02,25.02,25.11,25.17,25.19],\"p\":1007.98,\"rssi\":-48,\"up\":725236}"}
+{"rx": 1798484853.338899, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 498}"}
+{"rx": 1798484854.325084, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":499,\"t\":25.10,\"raw\":[25.02,25.02,25.11,25.17,25.19],\"p\":1007.98,\"rssi\":-48,\"up\":726238}"}
+{"rx": 1798484854.340341, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 499}"}
+{"rx": 1798484855.327765, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":500,\"t\":25.15,\"raw\":[25.02,25.11,25.17,25.19,25.26],\"p\":1007.98,\"rssi\":-48,\"up\":727241}"}
+{"rx": 1798484855.3394701, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 500}"}
+{"rx": 1798484856.3275268, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":501,\"t\":25.15,\"raw\":[25.02,25.11,25.17,25.19,25.26],\"p\":1007.98,\"rssi\":-49,\"up\":728233}"}
+{"rx": 1798484856.331135, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 501}"}
+{"rx": 1798484857.3260531, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":502,\"t\":25.21,\"raw\":[25.11,25.17,25.19,25.26,25.33],\"p\":1007.99,\"rssi\":-49,\"up\":729235}"}
+{"rx": 1798484857.341878, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 502}"}
+{"rx": 1798484858.326358, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":503,\"t\":25.21,\"raw\":[25.11,25.17,25.19,25.26,25.33],\"p\":1007.99,\"rssi\":-47,\"up\":730237}"}
+{"rx": 1798484858.3412921, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 503}"}
+{"rx": 1798484859.3298, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":504,\"t\":25.28,\"raw\":[25.17,25.19,25.26,25.33,25.44],\"p\":1008.04,\"rssi\":-47,\"up\":731240}"}
+{"rx": 1798484859.340527, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 504}"}
+{"rx": 1798484860.3285172, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":505,\"t\":25.28,\"raw\":[25.17,25.19,25.26,25.33,25.44],\"p\":1008.04,\"rssi\":-48,\"up\":732242}"}
+{"rx": 1798484860.344307, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 505}"}
+{"rx": 1798484861.321097, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":506,\"t\":25.34,\"raw\":[25.19,25.26,25.33,25.44,25.46],\"p\":1008.00,\"rssi\":-48,\"up\":733234}"}
+{"rx": 1798484861.335968, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 506}"}
+{"rx": 1798484862.328762, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":507,\"t\":25.34,\"raw\":[25.19,25.26,25.33,25.44,25.46],\"p\":1008.00,\"rssi\":-47,\"up\":734236}"}
+{"rx": 1798484862.3383691, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 507}"}
+{"rx": 1798484863.325664, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":508,\"t\":25.40,\"raw\":[25.26,25.33,25.44,25.46,25.51],\"p\":1007.99,\"rssi\":-48,\"up\":735239}"}
+{"rx": 1798484863.340845, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 508}"}
+{"rx": 1798484864.3346539, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":509,\"t\":25.40,\"raw\":[25.26,25.33,25.44,25.46,25.51],\"p\":1007.99,\"rssi\":-48,\"up\":736241}"}
+{"rx": 1798484864.3458629, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 509}"}
+{"rx": 1798484865.320544, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":510,\"t\":25.47,\"raw\":[25.33,25.44,25.46,25.51,25.63],\"p\":1008.04,\"rssi\":-49,\"up\":737233}"}
+{"rx": 1798484865.332515, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 510}"}
+{"rx": 1798484866.3229609, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":511,\"t\":25.47,\"raw\":[25.33,25.44,25.46,25.51,25.63],\"p\":1008.04,\"rssi\":-49,\"up\":738235}"}
+{"rx": 1798484866.3405938, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 511}"}
+{"rx": 1798484867.32526, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":512,\"t\":25.53,\"raw\":[25.44,25.46,25.51,25.63,25.60],\"p\":1007.95,\"rssi\":-48,\"up\":739238}"}
+{"rx": 1798484867.342485, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 512}"}
+{"rx": 1798484868.328928, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":513,\"t\":25.53,\"raw\":[25.44,25.46,25.51,25.63,25.60],\"p\":1007.95,\"rssi\":-48,\"up\":740240}"}
+{"rx": 1798484868.340725, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 513}"}
+{"rx": 1798484869.330797, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":514,\"t\":25.57,\"raw\":[25.46,25.51,25.63,25.60,25.67],\"p\":1007.96,\"rssi\":-51,\"up\":741242}"}
+{"rx": 1798484869.3450282, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 514}"}
+{"rx": 1798484870.327105, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":515,\"t\":25.57,\"raw\":[25.46,25.51,25.63,25.60,25.67],\"p\":1007.96,\"rssi\":-48,\"up\":742234}"}
+{"rx": 1798484870.33889, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 515}"}
+{"rx": 1798484871.3260522, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":516,\"t\":25.64,\"raw\":[25.51,25.63,25.60,25.67,25.81],\"p\":1008.04,\"rssi\":-48,\"up\":743236}"}
+{"rx": 1798484871.340538, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 516}"}
+{"rx": 1798484872.330358, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":517,\"t\":25.64,\"raw\":[25.51,25.63,25.60,25.67,25.81],\"p\":1008.04,\"rssi\":-49,\"up\":744239}"}
+{"rx": 1798484872.343334, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 517}"}
+{"rx": 1798484873.329771, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":518,\"t\":25.70,\"raw\":[25.63,25.60,25.67,25.81,25.79],\"p\":1007.96,\"rssi\":-47,\"up\":745241}"}
+{"rx": 1798484873.345886, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 518}"}
+{"rx": 1798484874.3266299, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":519,\"t\":25.70,\"raw\":[25.63,25.60,25.67,25.81,25.79],\"p\":1007.96,\"rssi\":-49,\"up\":746233}"}
+{"rx": 1798484874.3329952, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 519}"}
+{"rx": 1798484875.3232708, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":520,\"t\":25.76,\"raw\":[25.60,25.67,25.81,25.79,25.91],\"p\":1008.01,\"rssi\":-48,\"up\":747235}"}
+{"rx": 1798484875.338238, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 520}"}
+{"rx": 1798484876.327786, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":521,\"t\":25.76,\"raw\":[25.60,25.67,25.81,25.79,25.91],\"p\":1008.01,\"rssi\":-48,\"up\":748238}"}
+{"rx": 1798484876.340578, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 521}"}
+{"rx": 1798484877.32799, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":522,\"t\":25.84,\"raw\":[25.67,25.81,25.79,25.91,26.00],\"p\":1008.04,\"rssi\":-49,\"up\":749240}"}
+{"rx": 1798484877.342454, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 522}"}
+{"rx": 1798484878.3293598, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":523,\"t\":25.84,\"raw\":[25.67,25.81,25.79,25.91,26.00],\"p\":1008.04,\"rssi\":-49,\"up\":750242}"}
+{"rx": 1798484878.34103, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 523}"}
+{"rx": 1798484879.3242009, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":524,\"t\":25.90,\"raw\":[25.81,25.79,25.91,26.00,25.99],\"p\":1007.96,\"rssi\":-48,\"up\":751234}"}
+{"rx": 1798484879.33583, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 524}"}
+{"rx": 1798484880.3245509, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":525,\"t\":25.90,\"raw\":[25.81,25.79,25.91,26.00,25.99],\"p\":1007.96,\"rssi\":-48,\"up\":752237}"}
+{"rx": 1798484880.34096, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 525}"}
+{"rx": 1798484881.3342102, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":526,\"t\":25.95,\"raw\":[25.79,25.91,26.00,25.99,26.05],\"p\":1007.97,\"rssi\":-51,\"up\":753239}"}
+{"rx": 1798484881.350374, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 526}"}
+{"rx": 1798484882.329333, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":527,\"t\":25.95,\"raw\":[25.79,25.91,26.00,25.99,26.05],\"p\":1007.97,\"rssi\":-49,\"up\":754241}"}
+{"rx": 1798484882.3405702, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 527}"}
+{"rx": 1798484883.321161, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":528,\"t\":26.02,\"raw\":[25.91,26.00,25.99,26.05,26.14],\"p\":1007.99,\"rssi\":-48,\"up\":755234}"}
+{"rx": 1798484883.3367429, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 528}"}
+{"rx": 1798484884.327064, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":529,\"t\":26.02,\"raw\":[25.91,26.00,25.99,26.05,26.14],\"p\":1007.99,\"rssi\":-48,\"up\":756236}"}
+{"rx": 1798484884.341325, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 529}"}
+{"rx": 1798484885.3272069, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":530,\"t\":26.09,\"raw\":[26.00,25.99,26.05,26.14,26.25],\"p\":1008.04,\"rssi\":-47,\"up\":757238}"}
+{"rx": 1798484885.337871, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 530}"}
+{"rx": 1798484886.3280268, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":531,\"t\":26.09,\"raw\":[26.00,25.99,26.05,26.14,26.25],\"p\":1008.04,\"rssi\":-48,\"up\":758240}"}
+{"rx": 1798484886.3458948, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 531}"}
+{"rx": 1798484887.3284018, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":532,\"t\":26.14,\"raw\":[25.99,26.05,26.14,26.25,26.26],\"p\":1007.99,\"rssi\":-49,\"up\":759233}"}
+{"rx": 1798484887.334782, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 532}"}
+{"rx": 1798484888.324352, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":533,\"t\":26.14,\"raw\":[25.99,26.05,26.14,26.25,26.26],\"p\":1007.99,\"rssi\":-48,\"up\":760235}"}
+{"rx": 1798484888.3376179, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 533}"}
+{"rx": 1798484889.43645, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":534,\"t\":26.20,\"raw\":[26.05,26.14,26.25,26.26,26.32],\"p\":1007.98,\"rssi\":-48,\"up\":761237}"}
+{"rx": 1798484889.443053, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 534}"}
+{"rx": 1798484890.327189, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":535,\"t\":26.20,\"raw\":[26.05,26.14,26.25,26.26,26.32],\"p\":1007.98,\"rssi\":-48,\"up\":762239}"}
+{"rx": 1798484890.339487, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 535}"}
+{"rx": 1798484891.330776, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":536,\"t\":26.27,\"raw\":[26.14,26.25,26.26,26.32,26.39],\"p\":1007.99,\"rssi\":-48,\"up\":763241}"}
+{"rx": 1798484891.3417149, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 536}"}
+{"rx": 1798484892.322281, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":537,\"t\":26.27,\"raw\":[26.14,26.25,26.26,26.32,26.39],\"p\":1007.99,\"rssi\":-48,\"up\":764234}"}
+{"rx": 1798484892.333159, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 537}"}
+{"rx": 1798484893.329367, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":538,\"t\":26.34,\"raw\":[26.25,26.26,26.32,26.39,26.46],\"p\":1007.99,\"rssi\":-48,\"up\":765236}"}
+{"rx": 1798484893.341133, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 538}"}
+{"rx": 1798484894.327287, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":539,\"t\":26.34,\"raw\":[26.25,26.26,26.32,26.39,26.46],\"p\":1007.99,\"rssi\":-48,\"up\":766238}"}
+{"rx": 1798484894.342396, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 539}"}
+{"rx": 1798484895.329623, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":540,\"t\":26.38,\"raw\":[26.26,26.32,26.39,26.46,26.48],\"p\":1007.96,\"rssi\":-48,\"up\":767241}"}
+{"rx": 1798484895.343501, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 540}"}
+{"rx": 1798484896.3256981, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":541,\"t\":26.38,\"raw\":[26.26,26.32,26.39,26.46,26.48],\"p\":1007.96,\"rssi\":-48,\"up\":768233}"}
+{"rx": 1798484896.336138, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 541}"}
+{"rx": 1798484897.3286998, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":542,\"t\":26.45,\"raw\":[26.32,26.39,26.46,26.48,26.62],\"p\":1008.04,\"rssi\":-48,\"up\":769235}"}
+{"rx": 1798484897.342071, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 542}"}
+{"rx": 1798484898.330422, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":543,\"t\":26.45,\"raw\":[26.32,26.39,26.46,26.48,26.62],\"p\":1008.04,\"rssi\":-48,\"up\":770237}"}
+{"rx": 1798484898.348499, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 543}"}
+{"rx": 1798484899.327657, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":544,\"t\":26.51,\"raw\":[26.39,26.46,26.48,26.62,26.60],\"p\":1007.95,\"rssi\":-48,\"up\":771240}"}
+{"rx": 1798484899.3442502, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 544}"}
+{"rx": 1798484900.330506, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":545,\"t\":26.51,\"raw\":[26.39,26.46,26.48,26.62,26.60],\"p\":1007.95,\"rssi\":-49,\"up\":772242}"}
+{"rx": 1798484900.3403552, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 545}"}
+{"rx": 1798484901.323571, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":546,\"t\":26.57,\"raw\":[26.46,26.48,26.62,26.60,26.71],\"p\":1008.00,\"rssi\":-47,\"up\":773234}"}
+{"rx": 1798484901.3363972, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 546}"}
+{"rx": 1798484902.33067, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":547,\"t\":26.57,\"raw\":[26.46,26.48,26.62,26.60,26.71],\"p\":1008.00,\"rssi\":-48,\"up\":774236}"}
+{"rx": 1798484902.340001, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 547}"}
+{"rx": 1798484903.3287811, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":548,\"t\":26.63,\"raw\":[26.48,26.62,26.60,26.71,26.75],\"p\":1007.98,\"rssi\":-49,\"up\":775239}"}
+{"rx": 1798484903.350692, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 548}"}
+{"rx": 1798484904.328088, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":549,\"t\":26.63,\"raw\":[26.48,26.62,26.60,26.71,26.75],\"p\":1007.98,\"rssi\":-47,\"up\":776241}"}
+{"rx": 1798484904.34434, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 549}"}
+{"rx": 1798484905.3304121, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":550,\"t\":26.70,\"raw\":[26.62,26.60,26.71,26.75,26.83],\"p\":1007.99,\"rssi\":-49,\"up\":777233}"}
+{"rx": 1798484905.339946, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 550}"}
+{"rx": 1798484906.324505, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":551,\"t\":26.70,\"raw\":[26.62,26.60,26.71,26.75,26.83],\"p\":1007.99,\"rssi\":-48,\"up\":778235}"}
+{"rx": 1798484906.342007, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 551}"}
+{"rx": 1798484907.327004, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":552,\"t\":26.75,\"raw\":[26.60,26.71,26.75,26.83,26.87],\"p\":1007.98,\"rssi\":-49,\"up\":779237}"}
+{"rx": 1798484907.346776, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 552}"}
+{"rx": 1798484908.335757, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":553,\"t\":26.75,\"raw\":[26.60,26.71,26.75,26.83,26.87],\"p\":1007.98,\"rssi\":-48,\"up\":780240}"}
+{"rx": 1798484908.345991, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 553}"}
+{"rx": 1798484909.331267, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":554,\"t\":26.83,\"raw\":[26.71,26.75,26.83,26.87,26.99],\"p\":1008.04,\"rssi\":-47,\"up\":781242}"}
+{"rx": 1798484909.347502, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 554}"}
+{"rx": 1798484910.325206, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":555,\"t\":26.83,\"raw\":[26.71,26.75,26.83,26.87,26.99],\"p\":1008.04,\"rssi\":-48,\"up\":782234}"}
+{"rx": 1798484910.341001, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 555}"}
+{"rx": 1798484911.3250408, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":556,\"t\":26.89,\"raw\":[26.75,26.83,26.87,26.99,27.02],\"p\":1008.01,\"rssi\":-48,\"up\":783236}"}
+{"rx": 1798484911.352333, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 556}"}
+{"rx": 1798484912.326294, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":557,\"t\":26.89,\"raw\":[26.75,26.83,26.87,26.99,27.02],\"p\":1008.01,\"rssi\":-48,\"up\":784239}"}
+{"rx": 1798484912.3439429, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 557}"}
+{"rx": 1798484913.329708, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":558,\"t\":26.96,\"raw\":[26.83,26.87,26.99,27.02,27.10],\"p\":1008.03,\"rssi\":-48,\"up\":785241}"}
+{"rx": 1798484913.3473659, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 558}"}
+{"rx": 1798484914.322419, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":559,\"t\":26.96,\"raw\":[26.83,26.87,26.99,27.02,27.10],\"p\":1008.03,\"rssi\":-47,\"up\":786233}"}
+{"rx": 1798484914.338791, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 559}"}
+{"rx": 1798484915.335926, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":560,\"t\":27.02,\"raw\":[26.87,26.99,27.02,27.10,27.13],\"p\":1008.00,\"rssi\":-48,\"up\":787235}"}
+{"rx": 1798484915.3474681, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 560}"}
+{"rx": 1798484916.3277729, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":561,\"t\":27.02,\"raw\":[26.87,26.99,27.02,27.10,27.13],\"p\":1008.00,\"rssi\":-49,\"up\":788237}"}
+{"rx": 1798484916.3410869, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 561}"}
+{"rx": 1798484917.328444, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":562,\"t\":27.07,\"raw\":[26.99,27.02,27.10,27.13,27.15],\"p\":1007.96,\"rssi\":-50,\"up\":789240}"}
+{"rx": 1798484917.343323, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 562}"}
+{"rx": 1798484918.330375, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":563,\"t\":27.07,\"raw\":[26.99,27.02,27.10,27.13,27.15],\"p\":1007.96,\"rssi\":-49,\"up\":790242}"}
+{"rx": 1798484918.341653, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 563}"}
+{"rx": 1798484919.3278, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":564,\"t\":27.13,\"raw\":[27.02,27.10,27.13,27.15,27.27],\"p\":1008.03,\"rssi\":-48,\"up\":791234}"}
+{"rx": 1798484919.3386712, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 564}"}
+{"rx": 1798484920.328307, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":565,\"t\":27.13,\"raw\":[27.02,27.10,27.13,27.15,27.27],\"p\":1008.03,\"rssi\":-48,\"up\":792236}"}
+{"rx": 1798484920.339849, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 565}"}
+{"rx": 1798484921.3297322, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":566,\"t\":27.18,\"raw\":[27.10,27.13,27.15,27.27,27.25],\"p\":1007.95,\"rssi\":-49,\"up\":793239}"}
+{"rx": 1798484921.346276, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 566}"}
+{"rx": 1798484922.329456, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":567,\"t\":27.18,\"raw\":[27.10,27.13,27.15,27.27,27.25],\"p\":1007.95,\"rssi\":-47,\"up\":794241}"}
+{"rx": 1798484922.341341, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 567}"}
+{"rx": 1798484923.321292, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":568,\"t\":27.23,\"raw\":[27.13,27.15,27.27,27.25,27.33],\"p\":1007.97,\"rssi\":-49,\"up\":795233}"}
+{"rx": 1798484923.338021, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 568}"}
+{"rx": 1798484924.327852, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":569,\"t\":27.23,\"raw\":[27.13,27.15,27.27,27.25,27.33],\"p\":1007.97,\"rssi\":-48,\"up\":796235}"}
+{"rx": 1798484924.338644, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 569}"}
+{"rx": 1798484925.326186, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":570,\"t\":27.29,\"raw\":[27.15,27.27,27.25,27.33,27.45],\"p\":1008.04,\"rssi\":-49,\"up\":797238}"}
+{"rx": 1798484925.344011, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 570}"}
+{"rx": 1798484926.3287308, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":571,\"t\":27.29,\"raw\":[27.15,27.27,27.25,27.33,27.45],\"p\":1008.04,\"rssi\":-48,\"up\":798240}"}
+{"rx": 1798484926.340259, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 571}"}
+{"rx": 1798484927.330275, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":572,\"t\":27.36,\"raw\":[27.27,27.25,27.33,27.45,27.47],\"p\":1008.01,\"rssi\":-47,\"up\":799242}"}
+{"rx": 1798484927.348048, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 572}"}
+{"rx": 1798484928.3224819, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":573,\"t\":27.36,\"raw\":[27.27,27.25,27.33,27.45,27.47],\"p\":1008.01,\"rssi\":-48,\"up\":800234}"}
+{"rx": 1798484928.3400261, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 573}"}
+{"rx": 1798484929.325826, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":574,\"t\":27.40,\"raw\":[27.25,27.33,27.45,27.47,27.52],\"p\":1007.99,\"rssi\":-49,\"up\":801236}"}
+{"rx": 1798484929.342079, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 574}"}
+{"rx": 1798484930.329581, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":575,\"t\":27.40,\"raw\":[27.25,27.33,27.45,27.47,27.52],\"p\":1007.99,\"rssi\":-48,\"up\":802239}"}
+{"rx": 1798484930.344914, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 575}"}
+{"rx": 1798484931.3293529, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":576,\"t\":27.46,\"raw\":[27.33,27.45,27.47,27.52,27.55],\"p\":1007.98,\"rssi\":-48,\"up\":803241}"}
+{"rx": 1798484931.345005, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 576}"}
+{"rx": 1798484932.328147, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":577,\"t\":27.46,\"raw\":[27.33,27.45,27.47,27.52,27.55],\"p\":1007.98,\"rssi\":-47,\"up\":804233}"}
+{"rx": 1798484932.336611, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 577}"}
+{"rx": 1798484933.3253188, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":578,\"t\":27.52,\"raw\":[27.45,27.47,27.52,27.55,27.62],\"p\":1007.99,\"rssi\":-49,\"up\":805235}"}
+{"rx": 1798484933.339846, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 578}"}
+{"rx": 1798484934.326008, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":579,\"t\":27.52,\"raw\":[27.45,27.47,27.52,27.55,27.62],\"p\":1007.99,\"rssi\":-48,\"up\":806238}"}
+{"rx": 1798484934.337572, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 579}"}
+{"rx": 1798484935.3313348, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":580,\"t\":27.57,\"raw\":[27.47,27.52,27.55,27.62,27.67],\"p\":1007.99,\"rssi\":-48,\"up\":807240}"}
+{"rx": 1798484935.343559, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 580}"}
+{"rx": 1798484936.330374, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":581,\"t\":27.57,\"raw\":[27.47,27.52,27.55,27.62,27.67],\"p\":1007.99,\"rssi\":-48,\"up\":808242}"}
+{"rx": 1798484936.3461518, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 581}"}
+{"rx": 1798484937.3273768, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":582,\"t\":27.61,\"raw\":[27.52,27.55,27.62,27.67,27.68],\"p\":1007.95,\"rssi\":-48,\"up\":809234}"}
+{"rx": 1798484937.3392808, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 582}"}
+{"rx": 1798484938.32533, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":583,\"t\":27.61,\"raw\":[27.52,27.55,27.62,27.67,27.68],\"p\":1007.95,\"rssi\":-48,\"up\":810237}"}
+{"rx": 1798484938.3371289, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 583}"}
+{"rx": 1798484939.3305018, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":584,\"t\":27.65,\"raw\":[27.55,27.62,27.67,27.68,27.74],\"p\":1007.95,\"rssi\":-48,\"up\":811239}"}
+{"rx": 1798484939.341568, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 584}"}
+{"rx": 1798484940.3319428, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":585,\"t\":27.65,\"raw\":[27.55,27.62,27.67,27.68,27.74],\"p\":1007.95,\"rssi\":-48,\"up\":812241}"}
+{"rx": 1798484940.348015, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 585}"}
+{"rx": 1798484941.32215, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":586,\"t\":27.71,\"raw\":[27.62,27.67,27.68,27.74,27.85],\"p\":1008.02,\"rssi\":-49,\"up\":813233}"}
+{"rx": 1798484941.340636, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 586}"}
+{"rx": 1798484942.325967, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":587,\"t\":27.71,\"raw\":[27.62,27.67,27.68,27.74,27.85],\"p\":1008.02,\"rssi\":-49,\"up\":814236}"}
+{"rx": 1798484942.3348238, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 587}"}
+{"rx": 1798484943.326606, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":588,\"t\":27.77,\"raw\":[27.67,27.68,27.74,27.85,27.92],\"p\":1008.04,\"rssi\":-47,\"up\":815238}"}
+{"rx": 1798484943.3421152, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 588}"}
+{"rx": 1798484944.3307211, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":589,\"t\":27.77,\"raw\":[27.67,27.68,27.74,27.85,27.92],\"p\":1008.04,\"rssi\":-49,\"up\":816240}"}
+{"rx": 1798484944.350571, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 589}"}
+{"rx": 1798484945.33491, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":590,\"t\":27.83,\"raw\":[27.68,27.74,27.85,27.92,27.95],\"p\":1008.02,\"rssi\":-48,\"up\":817242}"}
+{"rx": 1798484945.356062, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 590}"}
+{"rx": 1798484945.392129, "topic": "kittysense/bed1/occupancy", "qos": 1, "retain": false, "payload": "occupied"}
+{"rx": 1798484945.404973, "topic": "kittysense/bed1/led/set", "qos": 1, "retain": false, "payload": "ON"}
+{"rx": 1798484945.565859, "topic": "kittysense/bed1/led/state", "qos": 1, "retain": false, "payload": "ON"}
+{"rx": 1798484946.331466, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":591,\"t\":27.83,\"raw\":[27.68,27.74,27.85,27.92,27.95],\"p\":1008.02,\"rssi\":-49,\"up\":818236}"}
+{"rx": 1798484946.344488, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 591}"}
+{"rx": 1798484947.329108, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":592,\"t\":27.88,\"raw\":[27.74,27.85,27.92,27.95,27.94],\"p\":1007.96,\"rssi\":-48,\"up\":819238}"}
+{"rx": 1798484947.339293, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 592}"}
+{"rx": 1798484948.3342872, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":593,\"t\":27.88,\"raw\":[27.74,27.85,27.92,27.95,27.94],\"p\":1007.96,\"rssi\":-48,\"up\":820240}"}
+{"rx": 1798484948.344225, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 593}"}
+{"rx": 1798484949.328506, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":594,\"t\":27.93,\"raw\":[27.85,27.92,27.95,27.94,28.00],\"p\":1007.97,\"rssi\":-48,\"up\":821233}"}
+{"rx": 1798484949.341862, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 594}"}
+{"rx": 1798484950.324285, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":595,\"t\":27.93,\"raw\":[27.85,27.92,27.95,27.94,28.00],\"p\":1007.97,\"rssi\":-48,\"up\":822235}"}
+{"rx": 1798484950.335434, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 595}"}
+{"rx": 1798484951.326359, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":596,\"t\":27.97,\"raw\":[27.92,27.95,27.94,28.00,28.05],\"p\":1007.98,\"rssi\":-48,\"up\":823237}"}
+{"rx": 1798484951.3441842, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 596}"}
+{"rx": 1798484952.328274, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":597,\"t\":27.97,\"raw\":[27.92,27.95,27.94,28.00,28.05],\"p\":1007.98,\"rssi\":-48,\"up\":824239}"}
+{"rx": 1798484952.3463318, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 597}"}
+{"rx": 1798484953.331672, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":598,\"t\":28.01,\"raw\":[27.95,27.94,28.00,28.05,28.12],\"p\":1008.00,\"rssi\":-49,\"up\":825242}"}
+{"rx": 1798484953.343287, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 598}"}
+{"rx": 1798484954.323471, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":599,\"t\":28.01,\"raw\":[27.95,27.94,28.00,28.05,28.12],\"p\":1008.00,\"rssi\":-49,\"up\":826234}"}
+{"rx": 1798484954.339477, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 599}"}
+{"rx": 1798484955.325632, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":600,\"t\":28.05,\"raw\":[27.94,28.00,28.05,28.12,28.15],\"p\":1007.99,\"rssi\":-49,\"up\":827236}"}
+{"rx": 1798484955.343272, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 600}"}
+{"rx": 1798484956.328521, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":601,\"t\":28.05,\"raw\":[27.94,28.00,28.05,28.12,28.15],\"p\":1007.99,\"rssi\":-49,\"up\":828238}"}
+{"rx": 1798484956.344255, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 601}"}
+{"rx": 1798484957.329209, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":602,\"t\":28.10,\"raw\":[28.00,28.05,28.12,28.15,28.19],\"p\":1007.98,\"rssi\":-48,\"up\":829240}"}
+{"rx": 1798484957.345203, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 602}"}
+{"rx": 1798484958.324585, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":603,\"t\":28.10,\"raw\":[28.00,28.05,28.12,28.15,28.19],\"p\":1007.98,\"rssi\":-48,\"up\":830233}"}
+{"rx": 1798484958.338402, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 603}"}
+{"rx": 1798484959.3308249, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":604,\"t\":28.14,\"raw\":[28.05,28.12,28.15,28.19,28.20],\"p\":1007.95,\"rssi\":-48,\"up\":831235}"}
+{"rx": 1798484959.3369758, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 604}"}
+{"rx": 1798484960.326565, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":605,\"t\":28.14,\"raw\":[28.05,28.12,28.15,28.19,28.20],\"p\":1007.95,\"rssi\":-48,\"up\":832237}"}
+{"rx": 1798484960.341985, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 605}"}
+{"rx": 1798484961.3287401, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":606,\"t\":28.18,\"raw\":[28.12,28.15,28.19,28.20,28.26],\"p\":1007.97,\"rssi\":-48,\"up\":833239}"}
+{"rx": 1798484961.339929, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 606}"}
+{"rx": 1798484962.333618, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":607,\"t\":28.18,\"raw\":[28.12,28.15,28.19,28.20,28.26],\"p\":1007.97,\"rssi\":-47,\"up\":834242}"}
+{"rx": 1798484962.349962, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 607}"}
+{"rx": 1798484963.322714, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":608,\"t\":28.23,\"raw\":[28.15,28.19,28.20,28.26,28.35],\"p\":1008.03,\"rssi\":-48,\"up\":835234}"}
+{"rx": 1798484963.34064, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 608}"}
+{"rx": 1798484964.32934, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":609,\"t\":28.23,\"raw\":[28.15,28.19,28.20,28.26,28.35],\"p\":1008.03,\"rssi\":-48,\"up\":836236}"}
+{"rx": 1798484964.3453472, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 609}"}
+{"rx": 1798484965.327913, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":610,\"t\":28.27,\"raw\":[28.19,28.20,28.26,28.35,28.34],\"p\":1007.97,\"rssi\":-49,\"up\":837238}"}
+{"rx": 1798484965.3490062, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 610}"}
+{"rx": 1798484966.3307872, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":611,\"t\":28.27,\"raw\":[28.19,28.20,28.26,28.35,28.34],\"p\":1007.97,\"rssi\":-49,\"up\":838240}"}
+{"rx": 1798484966.341536, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 611}"}
+{"rx": 1798484967.322901, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":612,\"t\":28.32,\"raw\":[28.20,28.26,28.35,28.34,28.44],\"p\":1008.04,\"rssi\":-48,\"up\":839233}"}
+{"rx": 1798484967.3372412, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 612}"}
+{"rx": 1798484968.324296, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":613,\"t\":28.32,\"raw\":[28.20,28.26,28.35,28.34,28.44],\"p\":1008.04,\"rssi\":-48,\"up\":840235}"}
+{"rx": 1798484968.340281, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 613}"}
+{"rx": 1798484969.3293629, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":614,\"t\":28.36,\"raw\":[28.26,28.35,28.34,28.44,28.40],\"p\":1007.96,\"rssi\":-49,\"up\":841237}"}
+{"rx": 1798484969.341804, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 614}"}
+{"rx": 1798484970.3283, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":615,\"t\":28.36,\"raw\":[28.26,28.35,28.34,28.44,28.40],\"p\":1007.96,\"rssi\":-48,\"up\":842239}"}
+{"rx": 1798484970.343422, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 615}"}
+{"rx": 1798484971.333335, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":616,\"t\":28.41,\"raw\":[28.35,28.34,28.44,28.40,28.51],\"p\":1008.03,\"rssi\":-48,\"up\":843242}"}
+{"rx": 1798484971.350146, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 616}"}
+{"rx": 1798484972.3222651, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":617,\"t\":28.41,\"raw\":[28.35,28.34,28.44,28.40,28.51],\"p\":1008.03,\"rssi\":-47,\"up\":844233}"}
+{"rx": 1798484972.333914, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 617}"}
+{"rx": 1798484973.328105, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":618,\"t\":28.43,\"raw\":[28.34,28.44,28.40,28.51,28.48],\"p\":1007.97,\"rssi\":-47,\"up\":845236}"}
+{"rx": 1798484973.3418398, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 618}"}
+{"rx": 1798484974.329151, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":619,\"t\":28.43,\"raw\":[28.34,28.44,28.40,28.51,28.48],\"p\":1007.97,\"rssi\":-49,\"up\":846238}"}
+{"rx": 1798484974.352105, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 619}"}
+{"rx": 1798484975.338877, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":620,\"t\":28.47,\"raw\":[28.44,28.40,28.51,28.48,28.51],\"p\":1007.97,\"rssi\":-48,\"up\":847240}"}
+{"rx": 1798484975.3511198, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 620}"}
+{"rx": 1798484976.332607, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":621,\"t\":28.47,\"raw\":[28.44,28.40,28.51,28.48,28.51],\"p\":1007.97,\"rssi\":-47,\"up\":848242}"}
+{"rx": 1798484976.345868, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 621}"}
+{"rx": 1798484977.331645, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":622,\"t\":28.50,\"raw\":[28.40,28.51,28.48,28.51,28.62],\"p\":1008.04,\"rssi\":-50,\"up\":849234}"}
+{"rx": 1798484977.369164, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 622}"}
+{"rx": 1798484978.3308768, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":623,\"t\":28.50,\"raw\":[28.40,28.51,28.48,28.51,28.62],\"p\":1008.04,\"rssi\":-48,\"up\":850236}"}
+{"rx": 1798484978.3418748, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 623}"}
+{"rx": 1798484979.332811, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":624,\"t\":28.54,\"raw\":[28.51,28.48,28.51,28.62,28.58],\"p\":1007.97,\"rssi\":-48,\"up\":851238}"}
+{"rx": 1798484979.3485298, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 624}"}
+{"rx": 1798484980.331904, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":625,\"t\":28.54,\"raw\":[28.51,28.48,28.51,28.62,28.58],\"p\":1007.97,\"rssi\":-48,\"up\":852240}"}
+{"rx": 1798484980.343731, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 625}"}
+{"rx": 1798484981.322483, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":626,\"t\":28.56,\"raw\":[28.48,28.51,28.62,28.58,28.60],\"p\":1007.96,\"rssi\":-48,\"up\":853233}"}
+{"rx": 1798484981.338052, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 626}"}
+{"rx": 1798484982.347622, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":627,\"t\":28.56,\"raw\":[28.48,28.51,28.62,28.58,28.60],\"p\":1007.96,\"rssi\":-47,\"up\":854235}"}
+{"rx": 1798484982.349355, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 627}"}
+{"rx": 1798484983.329216, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":628,\"t\":28.59,\"raw\":[28.51,28.62,28.58,28.60,28.65],\"p\":1007.98,\"rssi\":-48,\"up\":855237}"}
+{"rx": 1798484983.351031, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 628}"}
+{"rx": 1798484984.328567, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":629,\"t\":28.59,\"raw\":[28.51,28.62,28.58,28.60,28.65],\"p\":1007.98,\"rssi\":-47,\"up\":856239}"}
+{"rx": 1798484984.339697, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 629}"}
+{"rx": 1798484985.3307352, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":630,\"t\":28.63,\"raw\":[28.62,28.58,28.60,28.65,28.68],\"p\":1007.99,\"rssi\":-48,\"up\":857242}"}
+{"rx": 1798484985.3503811, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 630}"}
+{"rx": 1798484986.323143, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":631,\"t\":28.63,\"raw\":[28.62,28.58,28.60,28.65,28.68],\"p\":1007.99,\"rssi\":-48,\"up\":858234}"}
+{"rx": 1798484986.340367, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 631}"}
+{"rx": 1798484987.3283641, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":632,\"t\":28.65,\"raw\":[28.58,28.60,28.65,28.68,28.74],\"p\":1008.02,\"rssi\":-47,\"up\":859236}"}
+{"rx": 1798484987.34386, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 632}"}
+{"rx": 1798484988.328521, "topic": "kittysense/bed1/state", "qos": 1, "retain": false, "payload": "{\"seq\":633,\"t\":28.65,\"raw\":[28.58,28.60,28.65,28.68,28.74],\"p\":1008.02,\"rssi\":-48,\"up\":860238}"}
+{"rx": 1798484988.3458319, "topic": "kittysense/bed1/echo", "qos": 0, "retain": false, "payload": "{\"seq\": 633}"}

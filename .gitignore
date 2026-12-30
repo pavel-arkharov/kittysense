@@ -10,3 +10,4 @@ eval/*.log
 wokwi/.bridge_state/
 wokwi/build/
 wokwi/secrets.h
+data/**/analysis/

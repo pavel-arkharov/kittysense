@@ -1,0 +1,15 @@
+{
+  "device": "bed1",
+  "scenario": "payload",
+  "variant": "verbose-qos1",
+  "config": {
+    "interval_s": 1,
+    "mode": "verbose",
+    "test": true
+  },
+  "broker": "broker.lan:1883",
+  "duration_s": 300.0,
+  "start": 1798484689.244056,
+  "end": 1798484989.281264,
+  "messages": 606
+}
