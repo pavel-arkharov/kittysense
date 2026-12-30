@@ -215,7 +215,16 @@ def occupancy_accuracy(truth, pred, tol_s: float = 300.0, end: float | None = No
     groups: dict[int, list[tuple[float, float]]] = {}
     rows = []
     for ts, te in truth:
-        m = next((i for i, (ps, pe) in enumerate(pred) if ps <= te + tol_s and pe >= ts - tol_s), None)
+        # pair with the HA period that overlaps this visit most; only if none overlaps,
+        # fall back to the nearest period within the tolerance
+        ov = [(min(te, pe) - max(ts, ps), i) for i, (ps, pe) in enumerate(pred)]
+        best = max(ov, default=(0.0, None))
+        if best[0] > 0:
+            m = best[1]
+        else:
+            near = [(min(abs(ps - te), abs(ts - pe)), i) for i, (ps, pe) in enumerate(pred)
+                    if ps <= te + tol_s and pe >= ts - tol_s]
+            m = min(near)[1] if near else None
         if m is None:
             rows.append({"true_start": ts, "true_end": te, "detected": False, "merged": False})
             continue

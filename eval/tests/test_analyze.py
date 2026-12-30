@@ -256,3 +256,12 @@ def test_time_accuracy():
     assert t["ha_occupied_cat_absent_s"] == pytest.approx(60)
     assert t["correct_pct"] == pytest.approx(100 * (400 - 90) / 400)
     assert t["true_occupied_s"] == pytest.approx(100) and t["ha_occupied_s"] == pytest.approx(130)
+
+
+def test_occupancy_accuracy_prefers_overlapping_period():
+    # previous HA period ends 100 s before the next visit (within tolerance) -> must not steal it
+    truth = [(0, 500), (700, 1200)]
+    pred = [(90, 600), (790, 1400)]
+    oc = A.occupancy_accuracy(truth, pred, tol_s=300)
+    assert oc["detected"] == 2 and oc["merged"] == 0 and oc["false_detections"] == 0
+    assert oc["entry_delay"]["mean"] == pytest.approx(90.0)
