@@ -1,0 +1,15 @@
+{
+  "device": "bed1",
+  "scenario": "rate",
+  "variant": "10s",
+  "config": {
+    "interval_s": 10,
+    "mode": "compact",
+    "test": true
+  },
+  "broker": "broker.lan:1883",
+  "duration_s": 1800.0,
+  "start": 1798467913.453908,
+  "end": 1798469713.480648,
+  "messages": 366
+}

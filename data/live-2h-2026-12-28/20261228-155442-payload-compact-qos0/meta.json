@@ -1,0 +1,15 @@
+{
+  "device": "bed1",
+  "scenario": "payload",
+  "variant": "compact-qos0",
+  "config": {
+    "interval_s": 1,
+    "mode": "compact",
+    "test": true
+  },
+  "broker": "broker.lan:1883",
+  "duration_s": 1800.0,
+  "start": 1798469720.986996,
+  "end": 1798471521.0143192,
+  "messages": 3606
+}
